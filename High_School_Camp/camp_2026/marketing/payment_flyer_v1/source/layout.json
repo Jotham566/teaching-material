@@ -237,7 +237,7 @@
     {
       "kind": "text",
       "name": "bank-name",
-      "value": "Standard Chartered Bank Uganda Ltd",
+      "value": "ABSA Bank Uganda",
       "x": 50,
       "y": 641,
       "w": 924,
@@ -265,7 +265,7 @@
     {
       "kind": "text",
       "name": "account-number",
-      "value": "0150105384100",
+      "value": "6012651854",
       "x": 365,
       "y": 691,
       "w": 610,
@@ -307,7 +307,7 @@
     {
       "kind": "text",
       "name": "currency-branch",
-      "value": "Currency: UGX     /     Branch: Lugogo",
+      "value": "Currency: UGX     /     Branch: Forest Mall",
       "x": 50,
       "y": 819,
       "w": 924,

@@ -46,13 +46,13 @@
 <tspan x="50" y="619.76">BANK TRANSFER</tspan>
 </text>
 <text id="bank-name" font-family="Arial" font-size="34" font-weight="700" fill="#002540" text-anchor="start" transform="rotate(0 512.0 662.5)">
-<tspan x="50" y="672.28">Standard Chartered Bank Uganda Ltd</tspan>
+<tspan x="50" y="672.28">ABSA Bank Uganda</tspan>
 </text>
 <text id="account-label" font-family="Arial" font-size="25" font-weight="400" fill="#007D9B" text-anchor="start" transform="rotate(0 215.0 719.0)">
 <tspan x="50" y="726.0">Account number</tspan>
 </text>
 <text id="account-number" font-family="Arial" font-size="46" font-weight="700" fill="#002540" text-anchor="start" transform="rotate(0 670.0 719.5)">
-<tspan x="365" y="733.32">0150105384100</tspan>
+<tspan x="365" y="733.32">6012651854</tspan>
 </text>
 <text id="account-name-label" font-family="Arial" font-size="25" font-weight="400" fill="#007D9B" text-anchor="start" transform="rotate(0 180.0 784.0)">
 <tspan x="50" y="791.0">Account name</tspan>
@@ -61,7 +61,7 @@
 <tspan x="365" y="791.44">Jotham Martin Wambi</tspan>
 </text>
 <text id="currency-branch" font-family="Arial" font-size="27" font-weight="400" fill="#002540" text-anchor="start" transform="rotate(0 512.0 836.0)">
-<tspan x="50" y="843.84">Currency: UGX     /     Branch: Lugogo</tspan>
+<tspan x="50" y="843.84">Currency: UGX     /     Branch: Forest Mall</tspan>
 </text>
 <rect id="footer" x="0" y="877" width="1024" height="147" rx="0" fill="#002540"/>
 <text id="confirm" font-family="Arial" font-size="27" font-weight="700" fill="#FFFFFF" text-anchor="middle" transform="rotate(0 512.0 911.5)">
