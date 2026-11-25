@@ -177,13 +177,28 @@ function mlpCollect_(book,a,st,cutoffIso,reason){
  mlpDispatch_(id,rehearsal?'check':'grade');
  return id;
 }
-/** The time trigger, every minute: collect every project attempt whose deadline has passed. */
+/** The time trigger, every minute: collect every project attempt whose deadline has passed.
+ *  25 November 2026: the old sweep re-read the Test windows and Attempt state sheets for every allocation while holding the script lock,
+ *  so with a few hundred attempts it ran 50 to 140 seconds every minute and backups, Check my work and I have finished timed out
+ *  ("the server is busy"). Now each sheet is read once, without the lock, to find what is due; the lock is taken only when something
+ *  is due, each due attempt is checked again under the lock, and a run stops starting new collections after 4 minutes. */
 function mlpSweep(){
- var book=mlpBook_(),lock=LockService.getScriptLock();if(!lock.tryLock(50000))return;
- var done=[];
+ var book=mlpBook_(),now=Date.now(),closes={},states={};
+ book.getSheetByName('Test windows').getDataRange().getValues().slice(1).forEach(function(r){closes[String(r[0])]=Date.parse(String(r[2]));});
+ var stateSheet=book.getSheetByName('Attempt state');
+ if(stateSheet)stateSheet.getDataRange().getValues().slice(1).forEach(function(r){states[String(r[0])]=String(r[3]);});
+ var due=mlpAllocations_(book).filter(function(a){
+  if(mlpRehearsal_(a.key)||!a.started)return false;
+  var d=Date.parse(a.deadline),c=closes[a.key];if(!isFinite(d))return false;
+  if(isFinite(c))d=Math.min(d,c);
+  return now>=d&&(states[a.code]||'OPEN')==='OPEN';
+ });
+ if(!due.length)return [];
+ var lock=LockService.getScriptLock();if(!lock.tryLock(50000))return [];
+ var done=[],began=Date.now();
  try{
-  mlpAllocations_(book).forEach(function(a){
-   if(mlpRehearsal_(a.key)||!a.started)return;
+  due.forEach(function(a){
+   if(Date.now()-began>240000)return;                                  // the rest wait for the next minute
    var deadline=mlpDeadline_(book,a);if(!deadline||Date.now()<Date.parse(deadline))return;
    var st=mlpState_(book,a);if(st.state!=='OPEN')return;
    try{done.push(mlpCollect_(book,a,st,deadline,'deadline'));}catch(err){console.log('collect failed for '+a.code+': '+err);}
