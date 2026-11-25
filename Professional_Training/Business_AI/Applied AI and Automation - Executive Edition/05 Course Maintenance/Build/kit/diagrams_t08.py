@@ -379,7 +379,7 @@ def loop(w, h, **_):
     return s
 
 
-# ----------------------------------------------------------------------------------------------- temperature recalled: worked numbers first, then the formula
+# ----------------------------------------------------------------------------------------------- temperature recalled: worked numbers, then the steps in words
 @fig('x_t08_tempformula')
 def tempformula(w, h, **_):
     import math
@@ -387,26 +387,26 @@ def tempformula(w, h, **_):
     logits = [('days', 3), ('weeks', 2), ('minutes', 0)]
     pw = (w - 0.3) / 2
     ph = 2.55
+    num = lambda v: f'{v:g}'
     for k, T in enumerate((1, 2)):
         x0 = 0.05 + k * (pw + 0.2)
         ez = [math.exp(z / T) for _, z in logits]
         tot = sum(ez)
         y0 = h - 0.05 - ph
         s.box(x0, y0, pw, ph, '', fill=PAPER, edge=INK, lw=1.8, r=0.06)
-        s.text(x0 + 0.2, y0 + ph - 0.32, 'T = 1: logits as they are' if T == 1 else 'T = 2: halve the logits first', size=17, weight='bold', ha='left', color=INK if T == 1 else RED)
+        s.text(x0 + 0.2, y0 + ph - 0.32, 'Temperature 1: logits as they are' if T == 1 else 'Temperature 2: halve the logits first', size=17, weight='bold', ha='left', color=INK if T == 1 else RED)
+        xb = x0 + pw - 1.75
         for i, ((nm, z), e) in enumerate(zip(logits, ez)):
             yc = y0 + ph - 0.85 - 0.45 * i
-            s.text(x0 + 1.25, yc, nm, size=16, ha='right')
-            s.text(x0 + 1.35, yc, f'z = {z}:  e^({z}÷{T}) = {e:.2f}', size=15, color=BODY, ha='left')
+            s.text(x0 + 1.05, yc, nm, size=15, ha='right')
+            step = f'logit {z}:  e to the {z} = {e:.2f}' if T == 1 else f'{z} ÷ {T} = {num(z / T)}:  e to the {num(z / T)} = {e:.2f}'
+            s.text(x0 + 1.15, yc, step, size=14, color=BODY, ha='left')
             p = e / tot
-            s.rect(x0 + 3.75, yc - 0.14, max(1.3 * p / 0.75, 0.03), 0.28, fill=GOLD if i == 0 else GREY, edge=INK, lw=1.0)
-            s.text(x0 + 3.85 + 1.3 * p / 0.75, yc, f'{100 * p:.1f}%', size=15, ha='left', weight='bold' if i == 0 else 'normal')
+            s.rect(xb, yc - 0.14, max(1.0 * p / 0.75, 0.03), 0.28, fill=GOLD if i == 0 else GREY, edge=INK, lw=1.0)
+            s.text(xb + 0.1 + 1.0 * p / 0.75, yc, f'{100 * p:.1f}%', size=15, ha='left', weight='bold' if i == 0 else 'normal')
         s.text(x0 + 0.2, y0 + 0.28, f'Add: total {tot:.2f}. Divide each by the total.', size=15, color=BODY, ha='left')
-    s.text(0.3, 0.7, r'$p_i = \dfrac{e^{z_i / T}}{\sum_j e^{z_j / T}}$', size=24, ha='left')
-    lab = ['pᵢ: probability of token i (i counts the tokens)', 'zᵢ: its logit, the raw score;  T: the temperature',
-           'e ≈ 2.72;  Σ: add up, one term for each token j']
-    for i, tx in enumerate(lab):
-        s.text(4.0, 1.12 - 0.37 * i, tx, size=15, ha='left', color=INK)
+    _lt(s, 0.2, 0.95, w - 0.4, 'In words: divide each logit by the temperature, raise e (about 2.72) to each result, add the results, then divide each by the total. The shares add up to 100%.', 15, weight='bold')
+    s.text(0.2, 0.28, 'Low temperature: the top token takes a bigger share. High temperature: the shares even out.', size=15, ha='left', color=BODY)
     return s
 
 

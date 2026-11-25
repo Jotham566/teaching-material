@@ -295,11 +295,11 @@ def recall2(w, h, **_):
     x0 = 3.95
     rows = [['', 'Ana (3, 4) to Ben (6, 8)', 'Ana (3, 4) to Chloe (4, 3)'],
             ['Gap on each film', '3 and 4', '1 and 1'],
-            ['Euclidean (red line):\n√(gap₁² + gap₂²)', '√(9 + 16) = √25 = 5', '√(1 + 1) = √2 = 1.41'],
-            ['Manhattan (gold path):\ngap₁ + gap₂', '3 + 4 = 7', '1 + 1 = 2']]
+            ['Euclidean (red line): square\neach gap, add, square root', '9 + 16 = 25, √25 = 5', '1 + 1 = 2, √2 = 1.41'],
+            ['Manhattan (gold path):\nadd the gaps', '3 + 4 = 7', '1 + 1 = 2']]
     cw = [3.05, 2.4, 2.45]
     s.table(x0, h - 0.05, cw, 0.8, rows, size=15, align=['left', 'center', 'center'], hl_cells={(2, 2): GOLD, (3, 2): GOLD})
-    _col(s, x0, h - 3.35, [('gap₁ is the gap on Film 1, counted as a positive number. Both distances: smaller is closer, so Chloe is closer to Ana.', 15, 'normal', BODY, 0)], sum(cw))
+    _col(s, x0, h - 3.35, [('A gap is the difference between two ratings of the same film, counted as a positive number. Both distances: smaller is closer, so Chloe is closer to Ana.', 15, 'normal', BODY, 0)], sum(cw))
     return s
 
 
@@ -316,9 +316,9 @@ def dotw(w, h, **_):
     s.text(x0 + 2.25, 3.25, '3 × 6 = 18,   4 × 8 = 32,   18 + 32 = 50', size=17, weight='bold', ha='left')
     s.text(x0 + 0.15, 2.8, 'Ana with Chloe:', size=17, weight='bold', ha='left')
     s.text(x0 + 2.25, 2.8, '3 × 4 = 12,   4 × 3 = 12,   12 + 12 = 24', size=17, weight='bold', ha='left')
-    s.text(x0, 2.05, 'The formula:   a · b = a₁b₁ + a₂b₂', size=21, weight='bold', ha='left')
-    _col(s, x0, 1.65, [('a = (a₁, a₂) is Ana, b = (b₁, b₂) is Ben. a₁b₁ means a₁ × b₁.', 14, 'normal', BODY, 0.06),
-                       ('Longer lists: a · b = Σ aᵢbᵢ. Σ means add up, one term for each position i.', 14, 'normal', BODY, 0.06),
+    s.text(x0, 2.05, 'In words:   first × first, plus second × second', size=21, weight='bold', ha='left')
+    _col(s, x0, 1.65, [('Pair up the numbers that sit in the same position, multiply each pair, then add the results.', 14, 'normal', BODY, 0.06),
+                       ('Longer lists work the same way: one multiplication for each position, then one sum.', 14, 'normal', BODY, 0.06),
                        ('Session 1\'s weighted sum (inputs times weights, added) is a dot product.', 14, 'normal', BODY, 0)], pw)
     return s
 
@@ -328,9 +328,9 @@ def dotw(w, h, **_):
 def dotread(w, h, **_):
     s = Scene(w, h)
     pw = (w - 0.2) / 3
-    cases = [('Same mix', [(BEN, GREY), (ANA, INK)], ['Ana with Ben', '3 × 6 + 4 × 8'], '= 50, big'),
+    cases = [('Same mix', [(BEN, GREY), (ANA, INK)], ['Ana with Ben', '3 × 6 + 4 × 8'], '= 50, high'),
              ('Nothing shared', [((5, 0), INK), ((0, 5), RED)], ['(5, 0) with (0, 5)', '5 × 0 + 0 × 5'], '= 0'),
-             ('Long arrows win', [(BEN, GREY), (ANA, INK)], ['Ana with Ana: 25', 'Ana with Ben: 50'], 'Ben beats Ana')]
+             ('Length counts too', [(BEN, GREY), (ANA, INK)], ['Ana with Ana: 25', 'Ana with Ben: 50'], 'Ben scores higher')]
     for i, (head, arrows, calc, res) in enumerate(cases):
         x = 0.05 + i * (pw + 0.05)
         s.box(x, 0.05, pw, h - 0.1, '', fill=PAPER, edge=HAIR, lw=1.4)
@@ -362,14 +362,14 @@ def length(w, h, **_):
     pw = w - x0 - 0.1
     s.text(x0, h - 0.25, 'Square each number, add, then take the square root.', size=17, weight='bold', ha='left')
     s.box(x0, 2.05, pw, 1.6, '', fill=PAPER, edge=INK, lw=2)
-    for k, (nm, line) in enumerate((('Ana (3, 4):', '3² + 4² = 9 + 16 = 25,    √25 = 5'), ('Ben (6, 8):', '6² + 8² = 36 + 64 = 100,    √100 = 10'),
-                                    ('Chloe (4, 3):', '4² + 3² = 16 + 9 = 25,    √25 = 5'))):
+    for k, (nm, line) in enumerate((('Ana (3, 4):', '3 × 3 + 4 × 4 = 9 + 16 = 25,    √25 = 5'), ('Ben (6, 8):', '6 × 6 + 8 × 8 = 36 + 64 = 100,    √100 = 10'),
+                                    ('Chloe (4, 3):', '4 × 4 + 3 × 3 = 16 + 9 = 25,    √25 = 5'))):
         s.text(x0 + 0.15, 3.3 - k * 0.45, nm, size=17, weight='bold', ha='left')
         s.text(x0 + 1.85, 3.3 - k * 0.45, line, size=17, weight='bold', ha='left')
-    s.text(x0, 1.65, 'The formula:   ‖a‖ = √(a₁² + a₂²)', size=21, weight='bold', ha='left')
-    _col(s, x0, 1.25, [('‖a‖ is read "the length of a". a₁² (a₁ squared) means a₁ × a₁.', 14, 'normal', BODY, 0.06),
+    s.text(x0, 1.65, 'In words:   square, add, square root', size=21, weight='bold', ha='left')
+    _col(s, x0, 1.25, [('Squaring a number means multiplying it by itself: 3 squared is 3 × 3 = 9.', 14, 'normal', BODY, 0.06),
                        ('√ is the square root: √25 = 5 because 5 × 5 = 25.', 14, 'normal', BODY, 0.06),
-                       ('It is the Euclidean distance from 0 to the tip. Longer lists: ‖a‖ = √Σ aᵢ².', 14, 'normal', BODY, 0)], pw)
+                       ('The length is the Euclidean distance from 0 to the tip. Longer lists: square every number.', 14, 'normal', BODY, 0)], pw)
     return s
 
 
@@ -413,10 +413,10 @@ def cosw(w, h, **_):
     s.text(x0 + 2.25, 3.25, '50 ÷ (5 × 10) = 50 ÷ 50 = 1.00', size=17, weight='bold', ha='left')
     s.text(x0 + 0.15, 2.8, 'Ana with Chloe:', size=17, weight='bold', ha='left')
     s.text(x0 + 2.25, 2.8, '24 ÷ (5 × 5) = 24 ÷ 25 = 0.96, so 16°', size=17, weight='bold', ha='left')
-    s.text(x0, 2.05, 'The formula:   cos(θ) = (a · b) ÷ (‖a‖ × ‖b‖)', size=21, weight='bold', ha='left')
-    _col(s, x0, 1.65, [('θ (theta) is the angle between the arrows. a · b is the dot product, ‖a‖ and ‖b‖ the lengths.', 14, 'normal', BODY, 0.06),
+    s.text(x0, 2.05, 'In words:   dot product ÷ (length × length)', size=21, weight='bold', ha='left')
+    _col(s, x0, 1.65, [('The answer is the cosine of the angle between the two arrows, with no protractor needed.', 14, 'normal', BODY, 0.06),
                        ('Bigger is closer: 1 same direction, 0 right angle, −1 opposite.', 14, 'normal', BODY, 0.06),
-                       ('Some tools report cosine distance, which is 1 − cos(θ): smaller is closer.', 14, 'normal', BODY, 0)], pw)
+                       ('Some tools report cosine distance, which is 1 minus this score: smaller is closer.', 14, 'normal', BODY, 0)], pw)
     return s
 
 
@@ -438,7 +438,7 @@ def scale(w, h, **_):
 def compare4(w, h, **_):
     s = Scene(w, h)
     rows = [['Measure', 'Ana to Ben', 'Ana to Chloe', 'Closer is', 'Picks'],
-            ['Euclidean distance', '√(3² + 4²) = 5', '√(1² + 1²) = 1.41', 'smaller', 'Chloe'],
+            ['Euclidean distance', '√(9 + 16) = 5', '√(1 + 1) = 1.41', 'smaller', 'Chloe'],
             ['Manhattan distance', '3 + 4 = 7', '1 + 1 = 2', 'smaller', 'Chloe'],
             ['Dot product', '18 + 32 = 50', '12 + 12 = 24', 'bigger', 'Ben'],
             ['Cosine similarity', '50 ÷ (5 × 10) = 1.00', '24 ÷ (5 × 5) = 0.96', 'bigger', 'Ben']]
@@ -463,7 +463,7 @@ def _counts(t):
 @fig('x_t04_bowhand')
 def bowhand(w, h, **_):
     s = Scene(w, h)
-    s.text(0.1, h - 0.25, 'Three tiny messages', size=17, weight='bold', ha='left')
+    s.text(0.1, h - 0.25, 'Three short messages', size=17, weight='bold', ha='left')
     for k, (i, t) in enumerate(TINY):
         s.text(0.1, h - 0.85 - k * 0.55, i, size=17, weight='bold', ha='left')
         s.text(0.65, h - 0.85 - k * 0.55, f'"{t}"', size=17, ha='left')
@@ -539,7 +539,7 @@ def _ln2(x):
 @fig('x_t04_log')
 def logfig(w, h, **_):
     s = Scene(w, h)
-    rows = [['Word', 'df', 'N ÷ df', 'ln(N ÷ df)']]
+    rows = [['Word', 'df', '40 ÷ df', 'its log']]
     for wd in SIX[::-1]:
         d = _M06[wd]['in_messages']
         r = 40 / d
@@ -547,11 +547,11 @@ def logfig(w, h, **_):
     cw = [1.5, 0.75, 2.2, 1.75]
     s.table(0.05, h - 0.05, cw, 0.58, rows, size=16, align=['left', 'center', 'center', 'center'], hl_cells={(1, 3): GOLD})
     x0 = 6.6
-    _col(s, x0, h - 0.1, [('N = 40 messages. N ÷ df runs from 1.8 to 40, so one rare word would outweigh the rest.', 15, 'normal', INK, 0.18),
-                          ('The log grows slowly: 40 becomes 3.69 and 1.8 becomes 0.60. The order stays the same.', 15, 'normal', INK, 0.18),
-                          ('ln x: how many times you multiply by e (about 2.718) to reach x.', 15, 'bold', INK, 0.1),
-                          ('ln 1 = 0,  ln 2.718 = 1,  ln 10 = 2.30,  ln 100 = 4.61', 15, 'bold', RED, 0.18),
-                          ('A word in every message: ln(40 ÷ 40) = ln 1 = 0.', 15, 'normal', BODY, 0)], w - x0 - 0.1)
+    _col(s, x0, h - 0.1, [('40 messages divided by df runs from 1.8 to 40, so one rare word would outweigh all the rest.', 15, 'normal', INK, 0.18),
+                          ('A logarithm compresses large numbers: 40 becomes 3.69 and 1.8 becomes 0.60. The order stays the same.', 15, 'normal', INK, 0.18),
+                          ('The log used here is the ln key on a calculator.', 15, 'bold', INK, 0.1),
+                          ('1 gives 0,   10 gives 2.30,   100 gives 4.61', 15, 'bold', RED, 0.18),
+                          ('A word in every message: 40 ÷ 40 = 1, and the log of 1 is 0. No weight.', 15, 'normal', BODY, 0)], w - x0 - 0.1)
     return s
 
 
@@ -559,7 +559,7 @@ def logfig(w, h, **_):
 @fig('x_t04_tfidf_text')
 def tfidf_text(w, h, **_):
     s = Scene(w, h)
-    rows = [['Word in M06', 'tf', 'df', 'idf = ln(40 ÷ df)', 'tf × idf']]
+    rows = [['Word in M06', 'tf', 'df', 'idf: log of 40 ÷ df', 'tf × idf']]
     for wd in SIX[::-1]:
         m = _M06[wd]
         idf = round(math.log(40 / m['in_messages']), 2)
@@ -567,10 +567,10 @@ def tfidf_text(w, h, **_):
     cw = [1.75, 0.7, 0.7, 2.2, 2.35]
     s.table(0.05, h - 0.05, cw, 0.45, rows, size=16, align=['left', 'center', 'center', 'center', 'center'], hl_cells={(2, 4): GOLD, (1, 4): PALE})
     x0 = 8.15
-    _col(s, x0, h - 0.1, [('invoice wins: it is repeated (tf 2) and rare (df 4).', 16, 'bold', INK, 0.15),
-                          ('jerrycan is rarer but appears once. the is everywhere, so it weighs least.', 15, 'normal', BODY, 0)], w - x0 - 0.1)
-    s.text(0.1, 0.62, 'The formula:   TF-IDF(t, d) = tf(t, d) × ln(N ÷ df(t))', size=20, weight='bold', ha='left')
-    s.text(0.1, 0.2, 't: a word (term). d: a message (document). tf: count of t in d. df: messages containing t. N = 40. Numbers rounded to 2 decimals.', size=14, color=BODY, ha='left')
+    _col(s, x0, h - 0.1, [('invoice comes first: it is repeated (tf 2) and rare (df 4).', 16, 'bold', INK, 0.15),
+                          ('jerrycan is rarer but appears once. The word the is in most messages, so its weight is lowest.', 15, 'normal', BODY, 0)], w - x0 - 0.1)
+    s.text(0.1, 0.62, 'In words:   weight of a word = times it appears here × how rare it is overall', size=20, weight='bold', ha='left')
+    s.text(0.1, 0.2, 'tf: times the word appears in this message. df: how many of the 40 messages contain it. idf: the rarity weight. Rounded to 2 decimals.', size=14, color=BODY, ha='left')
     return s
 
 
@@ -667,5 +667,33 @@ def network(w, h, **_):
     for j, v in enumerate(V[:6]):
         s.box(8.55, cy + 0.95 - j * 0.38, 1.9, 0.34, ('0.00' if abs(v) < 0.005 else f'{v:+.2f}'.replace('-', '−')), size=14, fill=PAPER, lw=1.3, r=0.04)
     s.text(9.5, cy - 1.3, '... and 378 more', size=14, color=MUTE)
-    s.box(0.1, 0.02, w - 0.2, 0.42, 'Fine-tuned on more than a billion pairs of related sentences, so that similar meanings land close (model card).', size=14, fill=PALE, lw=1.2)
+    s.box(0.1, 0.02, w - 0.2, 0.42, 'Fine-tuned on more than a billion pairs of related sentences, so that similar meanings end up close (model card).', size=14, fill=PALE, lw=1.2)
+    return s
+
+
+# ------------------------------------------------------------------ 20 November 2026: one word, two meanings (the "bank" example)
+_BANK = json.loads((Path(__file__).resolve().parent.parent / 'demo_runs' / 's04' / 'bank_results.json').read_text())
+
+
+@fig('x_t04_bank')
+def bank(w, h, **_):
+    """Two sentences share the word "bank" with different meanings; two others say nearly the same without it. Recorded cosines (bank_run.py)."""
+    s = Scene(w, h)
+    S, C = _BANK['sentences'], _BANK['cosine']
+    bw, bh = 4.5, 0.95
+    xl, xr = 0.1, w - 0.1 - bw
+    yt, yb = h - 0.1 - bh, 1.0
+    for x, y, key, edge in ((xl, yt, 'river_bank', INK), (xl, yb, 'money_bank', INK), (xr, yt, 'river_other', HAIR), (xr, yb, 'money_other', HAIR)):
+        s.box(x, y, bw, bh, '"%s"' % S[key], size=16, fill=PAPER, edge=edge, lw=2 if edge == INK else 1.4)
+    xm = (xl + bw + xr) / 2
+    for y, key in ((yt, 'river_bank|river_other'), (yb, 'money_bank|money_other')):
+        s.line(xl + bw + 0.1, y + bh / 2, xr - 0.1, y + bh / 2, color=GOLD, lw=5)
+        s.text(xm, y + bh / 2 + 0.3, 'cosine %.2f' % C[key], size=19, weight='bold')
+        s.text(xm, y + bh / 2 - 0.28, 'no topic word shared', size=14, color=BODY)
+    xv = xl + 0.9
+    s.line(xv, yb + bh + 0.08, xv, yt - 0.08, color=RED, lw=3, dash=True)
+    s.text(xv + 0.2, (yb + bh + yt) / 2 + 0.2, 'cosine %.2f' % C['river_bank|money_bank'], size=19, weight='bold', color=RED, ha='left')
+    s.text(xv + 0.2, (yb + bh + yt) / 2 - 0.2, 'both contain the word "bank"', size=14, color=BODY, ha='left')
+    s.text(0.1, 0.58, 'A keyword search for "bank" returns both sentences on the left. Word counts cannot tell the two meanings apart.', size=15, ha='left')
+    s.text(0.1, 0.2, 'The embedding reads the whole sentence, so each lands nearer the sentence that means the same.', size=15, weight='bold', color=RED, ha='left')
     return s

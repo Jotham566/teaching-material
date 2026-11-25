@@ -3,7 +3,7 @@
 t12_map        a mapped workflow in swim lanes: trigger, steps, handoffs between people, the check
 t12_decide     each step of the map tagged rule, AI step, agent or person
 t12_side       the same twelve customer messages: the rule router and the AI sort side by side (reused records)
-t12_hours      hours saved, worked by hand first (90 - 10 = 80; 4 x 80 = 320; 320 / 60 = 5.3), then the formula with each symbol named
+t12_hours      hours saved, worked by hand first (90 - 10 = 80; 4 x 80 = 320; 320 / 60 = 5.3), then the same sum as one worded line
 t12_assistant  a sketch of a personal email assistant: what goes in, its permissions, what comes out, the approval step
 t12_tea        everyday first: making tea as a workflow (trigger, steps, handoff, check)
 t12_standing   everyday rule-based automation: a bank standing order (trigger date, fixed rule, statement check)
@@ -217,7 +217,7 @@ def x_t12_standing(w, h, **_):
 
 @fig('x_t12_hours')
 def x_t12_hours(w, h, **_):
-    """Minutes per run today and with the new routine, then the hours saved worked step by step, then the formula."""
+    """Minutes per run today and with the new routine, then the hours saved worked step by step, then the same sum in words."""
     s = Scene(w, h)
     x0 = 0.3
     unit = (w - 2.4) / 90
@@ -235,8 +235,8 @@ def x_t12_hours(w, h, **_):
         s.line(x0, y - 0.22, w - 0.3, y - 0.22, color=HAIR, lw=1)
         y -= 0.48
     s.box(0.2, 0.05, w - 0.4, 0.95, '', fill=PAPER, edge=INK, lw=1.8)
-    s.text(w / 2, 0.72, 'Hours saved = n × (t₀ − t₁) ÷ 60', size=17, weight='bold')
-    s.text(w / 2, 0.33, 'n = runs a month (4), t₀ = minutes today (90), t₁ = minutes after (10)', size=14, color=BODY)
+    s.text(w / 2, 0.72, 'Hours saved = runs a month × minutes saved a run ÷ 60', size=15, weight='bold')
+    s.text(w / 2, 0.33, 'Minutes saved a run = minutes today (90) − minutes after (10)', size=14, color=BODY)
     return s
 
 

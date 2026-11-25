@@ -1,0 +1,92 @@
+{
+  "model": "gpt2 (GPT-2 small, 124M parameters)",
+  "transformers": "5.23.0",
+  "date": "2026-11-20",
+  "sentences": {
+    "river_1": {
+      "text": "We had a picnic on the river bank",
+      "tokens": [
+        "We",
+        " had",
+        " a",
+        " picnic",
+        " on",
+        " the",
+        " river",
+        " bank"
+      ],
+      "last_token_id": 3331
+    },
+    "river_2": {
+      "text": "The boat drifted to the river bank",
+      "tokens": [
+        "The",
+        " boat",
+        " drifted",
+        " to",
+        " the",
+        " river",
+        " bank"
+      ],
+      "last_token_id": 3331
+    },
+    "money_1": {
+      "text": "The loan was approved by the bank",
+      "tokens": [
+        "The",
+        " loan",
+        " was",
+        " approved",
+        " by",
+        " the",
+        " bank"
+      ],
+      "last_token_id": 3331
+    },
+    "money_2": {
+      "text": "She paid the money into the bank",
+      "tokens": [
+        "She",
+        " paid",
+        " the",
+        " money",
+        " into",
+        " the",
+        " bank"
+      ],
+      "last_token_id": 3331
+    }
+  },
+  "cosine_of_bank": {
+    "river_1|river_2": {
+      "input": 0.9982,
+      "after_block_6": 0.9758,
+      "after_block_12": 0.9986
+    },
+    "money_1|money_2": {
+      "input": 1.0,
+      "after_block_6": 0.9094,
+      "after_block_12": 0.9971
+    },
+    "river_2|money_1": {
+      "input": 1.0,
+      "after_block_6": 0.7529,
+      "after_block_12": 0.9912
+    },
+    "river_1|money_1": {
+      "input": 0.9982,
+      "after_block_6": 0.7519,
+      "after_block_12": 0.9899
+    },
+    "river_1|money_2": {
+      "input": 0.9982,
+      "after_block_6": 0.776,
+      "after_block_12": 0.9924
+    },
+    "river_2|money_2": {
+      "input": 1.0,
+      "after_block_6": 0.7724,
+      "after_block_12": 0.9923
+    }
+  }
+}

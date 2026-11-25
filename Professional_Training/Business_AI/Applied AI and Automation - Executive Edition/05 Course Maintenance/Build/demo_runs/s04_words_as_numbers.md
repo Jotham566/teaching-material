@@ -110,3 +110,15 @@ Hands-on answer key (A (3, 4), B (3, 1), C (6, 0); lengths 5, 3.16, 6): A to B 3
 
 ## Files
 `demo_runs/s04/`: `s04_corpus.py`, `s04_run.py`, `s04_search.py`, `results.json`, `output_s04_run.txt` (first part of the printed output), `output_s04_search_contracts_Q1.txt`, `output_s04_search_raw_finance_Q7.txt`.
+
+## 7. The word "bank": one word, two meanings (added 20 November 2026)
+Run: `python demo_runs/s04/bank_run.py` (same model, all-MiniLM-L6-v2, sentence-transformers 6.3.0, vectors set to length 1, one run; output in `demo_runs/s04/bank_results.json`). Four invented sentences.
+
+| Pair | Cosine |
+|---|---|
+| "We had a picnic on the river bank." and "The bank approved my loan." (both contain "bank") | 0.28 |
+| "We had a picnic on the river bank." and "We ate lunch on the grass beside the water." | 0.49 |
+| "The bank approved my loan." and "I borrowed money from a lender." | 0.71 |
+| "We ate lunch on the grass beside the water." and "I borrowed money from a lender." | 0.18 |
+
+Note for the lecturer: I tried several wordings before choosing these four. With other wordings the gap was smaller, and for one pair ("We sat on the bank of the river." against "We paid the money into the bank.", 0.53, and against "We rested on the grass beside the water.", 0.52) there was no gap. The slide shows a chosen clear case; say so if asked.

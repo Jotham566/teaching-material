@@ -93,7 +93,7 @@ def overview():
     name = 'Course Overview'
     d = new_doc(name)
     title(d, 'Applied AI and Automation for Executives', '14 sessions of 2 hours  |  28 hours  |  dates and format agreed with you')
-    para(d, 'Session 0 is an introduction with no activities: how AI and machine learning work, the fields and jobs behind them, and a handbook to read before Session 1. Sessions 1 to 11 open the box: how a machine sees, learns, is measured, reads words and predicts the next word, then foundation models, open weights, prompting, giving a model your own knowledge, failures and agents. I demonstrate each idea and you may join in. There is no coding. Sessions 12 to 14 are practical, and you work on your own organisation.', 10.5, after=4)
+    para(d, 'Session 0 is an introduction with no activities: how AI and machine learning work, the fields and jobs behind them, and a handbook to read before Session 1. Sessions 1 to 11 open the box: how a machine sees, learns, is measured, reads words and predicts the next word, then foundation models, open weights, prompting, giving a model your own knowledge, failures and agents. I demonstrate each idea with a recorded run on the slides and a live demo page. There is no coding. Sessions 12 to 14 are practical, and you work on your own organisation.', 10.5, after=4)
     para(d, 'You understand how AI works without needing any maths or computer science background: every idea is taught as a picture, an everyday comparison, a calculation with at most three numbers, the real term, and a demonstration. By the end you have mapped one of your own workflows, written an AI-use policy and a vendor question list, assessed your organisation’s data readiness, and built a data roadmap and a 90-day plan. Every session ends with a one-page take-away you keep. There are no tests and no marks. No coding experience is needed.', 10.5, after=6)
     h2(d, 'The fourteen sessions')
     grid(d, session_table(), [1.0, 6.4, 10.0], header=['No.', 'Session', 'You keep'], size=9, label_cols=(0,))
@@ -106,10 +106,10 @@ def overview():
                 'Set the rules: an AI-use policy, a risk register, and the questions to put to any vendor.',
                 'Assess your organisation’s data readiness and lead a data roadmap and a 90-day plan.'], 10)
     h2(d, 'How we work')
-    para(d, 'Each session pairs short explanations with demonstrations that the instructor runs while you watch, and you may join in. Sessions 1 to 11 include a short paper exercise with no computer. Sessions 12 to 14 are practical and most of the time is yours. Examples come from a fictional company, Nile Valley Foods Ltd, and from finance, operations, customer service, HR, sales, compliance and legal settings, so you never need to share company data in class. Other tools on the market are discussed as options only.', 10.5, after=6)
+    para(d, 'Each session pairs short explanations with demonstrations. The results are recorded runs shown on the slides, and the instructor then opens a live demo page so that you can see each idea at work. Sessions 1 to 11 include a short paper exercise with no computer. Sessions 12 to 14 are practical and most of the time is yours. Examples come from a fictional company, Nile Valley Foods Ltd, and from finance, operations, customer service, HR, sales, compliance and legal settings, so you never need to share company data in class. Other tools on the market are discussed as options only.', 10.5, after=6)
     h2(d, 'Before the first session')
     bullets(d, ['Nothing to prepare. Read the Course Handbook if you can.',
-                'Bring a laptop and one AI assistant account you already use, if you want to join in the demonstrations.',
+                'You need no laptop in Sessions 1 to 11. Bring a laptop to the practical Sessions 12 to 14.',
                 'For Sessions 12 to 14, think of one manual workflow in your work, or the personal email you would like summarised.',
                 'Use only sample or invented data for practice. Never paste personal or confidential data into a tool you have not approved.'], 10)
     h2(d, 'After the course')
@@ -185,15 +185,15 @@ def facilitator():
     d = new_doc(name)
     title(d, 'Facilitator Guide', 'Applied AI and Automation for Executives. For the instructor only: it holds answers and rehearsal notes.')
     h2(d, 'How to teach this course', before=4, after=2)
-    bullets(d, [('Ideas first, practice last.', 'Sessions 1 to 11 teach the technicals through pictures, analogies, hand calculations and demonstrations you run. Sessions 12 to 14 are the practicals where documents and templates are created. Keep asking “where would this help or hurt in your work?”.'),
+    bullets(d, [('Ideas first, practice last.', 'Sessions 1 to 11 teach the technicals through pictures, analogies, hand calculations, recorded demonstrations on the slides and the live demo page. Sessions 12 to 14 are the practicals where documents and templates are created. Keep asking “where would this help or hurt in your work?”.'),
                 ('No tests, no marks.', 'Progress is what the learner builds and keeps. Never rank learners. Give one strength and one next step.'),
                 ('Be honest about AI results.', 'Never describe an AI output as observed unless you ran it. Record real runs in the Rehearsal Record and label saved runs and live runs apart.'),
-                ('Rehearse the demonstrations.', 'Every demonstration has a fallback in this guide. The AI results on the slides are recorded; a live run is optional, and results can differ on another day or product.'),
+                ('Rehearse the demonstrations.', 'The results on the slides are recorded runs. After them, open the live demo page (06 Live Demos/index.html, one tab for each session; it works without internet). Try each tab once before class. If the page fails, the recorded slides carry the session.'),
                 ('Vary the examples.', 'Nile Valley Foods Ltd is the shared case company. Pick the document skin that fits the room: a contract clause, an invoice or finance line, or an HR policy paragraph. Use only sample or invented data.'),
                 ('Keep the keys apart.', 'Answer keys are in this folder only. Do not send them to learners.')], 10)
     h2(d, 'Before you teach', before=4, after=2)
     bullets(d, ['Read the saved results in each scenario and demonstration session (Case Runs folder) so you can explain them, and say whose results they are. If you run a case in your own assistant, note it in Rehearsal Record.docx.',
-                'No learner writes code and no trial accounts are needed. Demonstration results are recorded in advance and kept in 05 Course Maintenance/Build/demo_runs; the scripts there can be re-run live. Rehearse each demonstration once.',
+                'No learner writes code and no trial accounts are needed. Demonstration results are recorded in advance and kept in 05 Course Maintenance/Build/demo_runs. In class you show them on the slides and then use the live demo page in 06 Live Demos; no terminal is needed. Rehearse each demo tab once.',
                 'Check the national AI strategy status and any official guidance on personal data before Session 13, and update the slide if it changed.',
                 'Send each learner the Course Overview and the Course Handbook before Session 1.'], 10)
     h2(d, 'Course map', before=4, after=2)
@@ -202,7 +202,7 @@ def facilitator():
     grid(d, [
         ['Open (first 10 minutes)', 'Greet, say the question of the day, then run the recall. Ask for answers aloud and give the good answer. Say what each learner will leave with. In Sessions 12 to 14, if someone has no workflow in mind, use the NVF example and ask them to choose theirs before the next practical.'],
         ['The ideas (35 minutes in Sessions 1 to 11, 20 in Sessions 12 to 14)', 'Say the point of each slide in one sentence before you read the notes. Stop at every question in the script and wait for a real answer. Link each idea to the learner’s work: “Where would you meet this?”. Never rush past a diagram: ask “what do you see?”.'],
-        ['The demonstration (about 25 minutes in Sessions 1 to 11, 15 in Sessions 12 to 14)', 'Say what you will do and what to watch for, then do it slowly and out loud. Run it once before class. If it fails, say “That is useful: here is what it tells us”, switch to the saved run and say that it is saved. Ask the learners to predict before you press the key.'],
+        ['The demonstration (about 25 minutes in Sessions 1 to 11, 15 in Sessions 12 to 14)', 'Walk through the recorded run on the slides and say that it is recorded. Then open the live demo page at the session’s tab. Say what you will change and ask the learners to predict the result before you move the slider or press the button. If the page fails, return to the recorded slides.'],
         ['The hands-on (25 minutes on paper in Sessions 1 to 11 with the workbook worksheet; 55 minutes of the learner’s own work in Sessions 12 to 14)', 'Read the steps once, then be quiet and walk round. Ask three questions: “What did you choose?”, “How will you check it?”, “What would make you stop?”. Do not do it for them. With a group, ask learners who finish early to swap and check each other’s result.'],
         ['The decision (15 minutes in Sessions 1 to 11, 10 in Sessions 12 to 14)', 'Ask each learner to say the decision and the reason in one sentence, and to write it in the workbook. A decision to stop or revise is a good result: praise the reasoning.'],
         ['The close', 'Answer the cover question together. Point to the artefact each learner keeps. Name the optional step before the next session and the first thing you will ask next time.']],
@@ -314,7 +314,7 @@ def start_here():
              ['05 Course Maintenance', 'The sources that build the decks and documents, checks, and notes for whoever maintains the course.']], [5.0, 12.4], label_cols=(0,), size=9.5)
     h2(d, 'Before the first class')
     bullets(d, ['Send the Course Overview and the Course Handbook.',
-                'Rehearse each demonstration once and complete the Rehearsal Record. The scripts are in 05 Course Maintenance/Build/demo_runs.',
+                'Try each tab of the live demo page (06 Live Demos/index.html) once and complete the Rehearsal Record. The scripts behind the recorded runs are in 05 Course Maintenance/Build/demo_runs.',
                 'Read the Facilitator Guide section “How to teach this course”.'], 10)
     h2(d, 'Rules that keep the course honest')
     bullets(d, ['Never describe an AI result as observed unless you ran it and recorded it.',

@@ -116,7 +116,7 @@ def _matrix(w, h, vals, rows, cols, descs, hl='tp', size=17):
 @fig('x_t03_confusion')
 def confusion(w, h, t=0.2, size=17, **_):
     r = _row(t)
-    return _matrix(w, h, (r['tp'], r['fp'], r['fn'], r['tn']), ('Model said\n“late”', 'Model said\n“on time”'), ('Really late', 'Really on time'),
+    return _matrix(w, h, (r['tp'], r['fp'], r['fn'], r['tn']), ('Model said\n“late”', 'Model said\n“on time”'), ('Truly late', 'Truly on time'),
                    ('caught', 'false alarm', 'missed', 'rightly cleared'), hl='tp', size=size)
 
 
@@ -202,7 +202,7 @@ def f1(w, h, **_):
             y = top - 0.62 - bi * 0.5
             s.rect(x0 + 0.0, y - 0.18, max(0.03, v * (x1 - x0 - 1.3)), 0.36, fill=col, edge=INK, lw=1.3)
             s.text(x0 + v * (x1 - x0 - 1.3) + 0.1, y, f'{nm} {_pct(v)}', size=15, weight='bold', ha='left')
-    s.text(x0, 0.2, 'F1 = 2PR ÷ (P + R) = 2 ÷ (1/P + 1/R).  P: precision.  R: recall.  The harmonic mean.', size=15, color=BODY, ha='left')
+    s.text(x0, 0.2, 'F1, the harmonic mean: turn each number over, average the two, turn the result over.', size=15, color=BODY, ha='left')
     return s
 
 
@@ -227,7 +227,7 @@ def hist(w, h, **_):
     s.line(x0, y0, x0, y1, lw=2)
     for v in (0, 0.2, 0.4, 0.6, 0.8):
         s.text(px(v), y0 - 0.25, f'{v:.1f}', size=14)
-    s.text((x0 + x1) / 2 + 0.3, 0.22, 'score the model gives an invoice (0 = safe, 1 = surely late)', size=14, color=MUTE)
+    s.text((x0 + x1) / 2 + 0.3, 0.22, 'score the model gives an invoice (0 = safe, 1 = certainly late)', size=14, color=MUTE)
     s.text(0.28, (y0 + y1) / 2, 'share of its group', size=14, color=MUTE, rot=90)
     for v, lab, yy in ((0.5, 'flag at 0.50', y1 - 0.05), (0.2, 'flag at 0.20', y1 - 0.62), (0.05, '0.05', y1 - 1.2)):
         s.line(px(v), y0, px(v), yy - 0.18, color=INK, lw=2, dash=True, z=4)
@@ -283,8 +283,8 @@ def roc(w, h, size=15, **_):
     s.text(px(0.43), py(0.66), f"Gold area\nis the AUC\n{_R['auc_logistic']:.2f}", size=size, weight='bold')
     s.text(px(0.84), py(0.50), 'Dashed line:\ncoin flip, 0.50', size=size, color=MUTE)
     r2 = _row(0.2)
-    s.text(px(0.98), py(0.31), f"TPR = TP ÷ (TP + FN) = {r2['tp']} ÷ {r2['tp'] + r2['fn']} = {_pct(r2['recall'])}", size=14, weight='bold', ha='right')
-    s.text(px(0.98), py(0.215), f"FPR = FP ÷ (FP + TN) = {r2['fp']} ÷ {r2['fp'] + r2['tn']} = {_pct(r2['fp'] / (r2['fp'] + r2['tn']))}", size=14, weight='bold', ha='right')
+    s.text(px(0.98), py(0.31), f"TPR: {r2['tp']} of {r2['tp'] + r2['fn']} late invoices flagged = {_pct(r2['recall'])}", size=14, weight='bold', ha='right')
+    s.text(px(0.98), py(0.215), f"FPR: {r2['fp']} of {r2['fp'] + r2['tn']} on-time invoices flagged = {_pct(r2['fp'] / (r2['fp'] + r2['tn']))}", size=14, weight='bold', ha='right')
     return s
 
 
@@ -302,7 +302,7 @@ def cost(w, h, **_):
         s.text(0.1, y + bh / 2, lab, size=15, ha='left', weight='bold' if v == best else 'normal')
         s.rect(x0, y + 0.06, v / mx * (x1 - x0), bh - 0.12, fill=GOLD if v == best else (HAIR if i == 0 else PAPER), edge=INK, lw=1.4)
         s.text(x0 + v / mx * (x1 - x0) + 0.08, y + bh / 2, f'{v / 1e6:.1f}', size=15, weight='bold', ha='left')
-    s.text(0.1, 1.13, 'Cost = (TP + FP) × chase cost + FN × miss cost.  Every flag is chased, right or wrong.', size=14, weight='bold', ha='left')
+    s.text(0.1, 1.13, 'Cost = flags × chase cost + misses × miss cost.  Every flag is chased, right or wrong.', size=14, weight='bold', ha='left')
     s.text(0.1, 0.72, 'Total cost over the 900 test invoices, in UGX million.', size=14, color=BODY, ha='left')
     s.text(0.1, 0.3, 'ASSUMED for the lesson: UGX 20,000 per flag, UGX 300,000 per miss.', size=15, color=RED, weight='bold', ha='left')
     return s
@@ -339,7 +339,7 @@ def memorise(w, h, **_):
 def cases(w, h, size=14, **_):
     s = Scene(w, h)
     C = _R['cases20']
-    heads = ['Case', 'Invoice', 'Amount UGX', 'Score', 'Really late?']
+    heads = ['Case', 'Invoice', 'Amount UGX', 'Score', 'Truly late?']
     cw = [0.75, 1.3, 1.45, 0.9, 1.4]
     half = (w - 0.3) / 2
     sc = half / sum(cw)
@@ -363,8 +363,8 @@ def blank(w, h, size=16, **_):
     lw_, top = 1.7, 0.75
     cw = (w - lw_ - 0.05) / 2
     ch = (h - top - 1.05) / 2
-    s.text(lw_ + cw / 2, h - 0.38, 'Really late', size=size, weight='bold')
-    s.text(lw_ + cw * 1.5, h - 0.38, 'Really on time', size=size, weight='bold')
+    s.text(lw_ + cw / 2, h - 0.38, 'Truly late', size=size, weight='bold')
+    s.text(lw_ + cw * 1.5, h - 0.38, 'Truly on time', size=size, weight='bold')
     s.text(lw_ / 2, 1.05 + ch * 1.5, 'Score 0.20\nor more\n(positive)', size=size, weight='bold')
     s.text(lw_ / 2, 1.05 + ch * 0.5, 'Score under\n0.20\n(negative)', size=size, weight='bold')
     for cx in range(2):
@@ -403,18 +403,18 @@ def formulas(w, h, size=15, **_):
     acc, fpr, f1v = (TP + TN) / (TP + TN + FP + FN), FP / (FP + TN), 2 * P * R / (P + R)
     assert (round(100 * acc, 1), round(100 * P), round(100 * R), round(100 * f1v)) == (96.2, 32, 80, 46) and abs(fpr - 0.0347) < 0.0005
     s = Scene(w, h)
-    rows = [['Measure', 'Formula', 'Alarm numbers', 'The question it answers'],
-            ['Accuracy', '(TP + TN) ÷ (TP + TN + FP + FN)', '(16 + 946) ÷ 1,000 = 96.2%', 'How often is it right?'],
-            ['Precision', 'TP ÷ (TP + FP)', '16 ÷ (16 + 34) = 32%', 'When it rings, is it a fire?'],
-            ['Recall (TPR)', 'TP ÷ (TP + FN)', '16 ÷ (16 + 4) = 80%', 'Of the fires, how many caught?'],
-            ['False positive rate', 'FP ÷ (FP + TN)', '34 ÷ (34 + 946) = 3.5%', 'Of the quiet events, how many rang?'],
-            ['F1 score', '2 × P × R ÷ (P + R)', '2 × 0.32 × 0.80 ÷ 1.12 = 46%', 'Precision and recall in one']]
-    cw = [2.0, 3.3, 3.2, 3.8]
+    rows = [['Measure', 'In words', 'Alarm numbers', 'The question it answers'],
+            ['Accuracy', 'Right answers ÷ all answers', '(16 + 946) ÷ 1,000 = 96.2%', 'How often is it right?'],
+            ['Precision', 'Rings with a real fire ÷ all rings', '16 ÷ (16 + 34) = 32%', 'When it rings, is it a fire?'],
+            ['Recall (TPR)', 'Fires that got a ring ÷ all fires', '16 ÷ (16 + 4) = 80%', 'How many fires were caught?'],
+            ['False positive rate', 'False alarms ÷ all quiet events', '34 ÷ (34 + 946) = 3.5%', 'Do quiet events set it off?'],
+            ['F1 score', 'Turn over, average, turn over', '1 ÷ 2.19 = 46%', 'Precision and recall in one']]
+    cw = [2.0, 3.7, 3.0, 3.6]
     sc = (w - 0.1) / sum(cw)
     cw = [c * sc for c in cw]
     rh = (h - 0.85) / 6
     s.table(0.05, h - 0.05, cw, rh, rows, size=size, hl_cells={(r, 1): GOLD for r in range(1, 6)}, align=['left', 'left', 'left', 'left'])
-    s.text(0.1, 0.4, 'TP, FP, FN, TN: the four counts in the confusion matrix. P: precision. R: recall.', size=15, color=BODY, ha='left')
+    s.text(0.1, 0.4, 'Every rule uses only the four counts in the confusion matrix. F1: the three steps of the harmonic mean.', size=15, color=BODY, ha='left')
     return s
 
 
@@ -469,16 +469,16 @@ def named(w, h, **_):
 _STEPS = {
     'accuracy': (('tp', 'tn'), ('tp', 'fp', 'fn', 'tn'),
                  ['Right answers:', '16 + 946 = 962', 'All events:', '1,000', '962 ÷ 1,000 = 0.962', '= 96.2%'],
-                 'Accuracy =\n(TP + TN) ÷\n(TP + TN + FP + FN)'),
+                 'In words: accuracy =\nright answers ÷\nall answers'),
     'precision': (('tp',), ('tp', 'fp'),
                   ['Times it rang:', '16 + 34 = 50', 'A real fire in:', '16 of them', '16 ÷ 50 = 0.32', '= 32%'],
-                  'Precision =\nTP ÷ (TP + FP)'),
+                  'In words: of the rings,\nhow many had a real fire'),
     'recall': (('tp',), ('tp', 'fn'),
                ['Real fires:', '16 + 4 = 20', 'It rang for:', '16 of them', '16 ÷ 20 = 0.80', '= 80%'],
-               'Recall =\nTP ÷ (TP + FN)'),
+               'In words: of the real fires,\nhow many got a ring'),
     'fpr': (('fp',), ('fp', 'tn'),
             ['Events with no fire:', '34 + 946 = 980', 'It rang anyway:', '34 of them', '34 ÷ 980 = 0.035', '= 3.5%'],
-            'False positive rate =\nFP ÷ (FP + TN)'),
+            'In words: of the quiet events,\nhow many got a ring'),
 }
 
 
@@ -548,8 +548,8 @@ def f1steps(w, h, **_):
     h1, h2 = 1 / ((1 / P1 + 1 / R1) / 2), 1 / ((1 / P2 + 1 / R2) / 2)
     assert round(h1, 2) == 0.46 and round(h2, 2) == 0.18 and abs(h1 - 2 * P1 * R1 / (P1 + R1)) < 1e-12
     rows = [['Step', 'Our alarm', 'Cautious alarm'],
-            ['Precision P and recall R', '0.32 and 0.80', '1.00 and 0.10'],
-            ['1. One over each: 1 ÷ P, 1 ÷ R', '3.125 and 1.25', '1 and 10'],
+            ['Precision and recall', '0.32 and 0.80', '1.00 and 0.10'],
+            ['1. One over each: 1 ÷ the number', '3.125 and 1.25', '1 and 10'],
             ['2. Average the two', '(3.125 + 1.25) ÷ 2 = 2.19', '(1 + 10) ÷ 2 = 5.5'],
             ['3. One over that average', '1 ÷ 2.19 = 0.46', '1 ÷ 5.5 = 0.18'],
             ['F1 score', '46%', '18%']]
@@ -558,8 +558,8 @@ def f1steps(w, h, **_):
     cw = [c * sc for c in cw]
     rh = (h - 1.05) / len(rows)
     s.table(0.05, h - 0.05, cw, rh, rows, size=16, hl_rows=(5,), align=['left', 'center', 'center'])
-    s.text(0.1, 0.62, 'Same steps in one line:  F1 = 2 ÷ (1/P + 1/R) = 2 × P × R ÷ (P + R)', size=17, weight='bold', ha='left')
-    s.text(0.1, 0.2, 'Check, our alarm:  2 × 0.32 × 0.80 ÷ (0.32 + 0.80) = 0.512 ÷ 1.12 = 0.46', size=16, color=BODY, ha='left')
+    s.text(0.1, 0.62, 'In words: turn each number over, average the two, turn the result over.', size=17, weight='bold', ha='left')
+    s.text(0.1, 0.2, 'The result stays near the weaker number: 0.46 is nearer 0.32 than 0.80, and 0.18 is near 0.10.', size=16, color=BODY, ha='left')
     return s
 
 
@@ -570,7 +570,7 @@ ALARM_SET = [('High threshold', 12, 8, 8), ('Our setting', 16, 34, 4), ('Low thr
 def alarm_table(w, h, **_):
     """The alarm at three thresholds: counts, precision and recall worked."""
     s = Scene(w, h)
-    rows = [['Setting', 'Rang', 'Fires caught\n(TP)', 'False alarms\n(FP)', 'Fires missed\n(FN)', 'Precision\nTP ÷ (TP + FP)', 'Recall\nTP ÷ (TP + FN)']]
+    rows = [['Setting', 'Rang', 'Fires caught\n(TP)', 'False alarms\n(FP)', 'Fires missed\n(FN)', 'Precision\ncaught ÷ rang', 'Recall\ncaught ÷ 20 fires']]
     for nm, tp, fp, fn in ALARM_SET:
         assert tp + fn == 20
         p, r = tp / (tp + fp), tp / (tp + fn)
@@ -590,7 +590,7 @@ def roc_build(w, h, **_):
     """The ROC curve built from five alarm settings: a table of points, then the points joined."""
     s = Scene(w, h)
     pts = [('Never rings', 0, 0, 20), ('High threshold', 12, 8, 8), ('Our setting', 16, 34, 4), ('Low threshold', 19, 181, 1), ('Always rings', 20, 980, 0)]
-    rows = [['Setting', 'FPR = FP ÷ 980', 'TPR = TP ÷ 20']]
+    rows = [['Setting', 'FPR: false alarms ÷ 980', 'TPR: caught ÷ 20']]
     P = []
     for nm, tp, fp, fn in pts:
         fpr, tpr = fp / 980, tp / 20
@@ -659,9 +659,9 @@ def costcalc(w, h, **_):
     r = _row(0.2)
     flags, fn = r['tp'] + r['fp'], r['fn']
     assert flags * 20000 + fn * 300000 == r['cost_ugx'] == 16440000
-    lines = [('Flags chased = TP + FP', f"{r['tp']} + {r['fp']} = {flags}", PAPER),
+    lines = [('Flags chased: right and wrong', f"{r['tp']} + {r['fp']} = {flags}", PAPER),
              ('Chasing cost', f'{flags} × UGX 20,000 = UGX {flags * 20000:,}', PAPER),
-             ('Late invoices missed = FN', f'{fn}', PAPER),
+             ('Late invoices missed', f'{fn}', PAPER),
              ('Cost of the misses', f'{fn} × UGX 300,000 = UGX {fn * 300000:,}', PAPER),
              ('Total cost at 0.20', f"UGX {flags * 20000:,} + UGX {fn * 300000:,} = UGX {r['cost_ugx']:,}", GOLD)]
     bh = (h - 1.0) / len(lines)
@@ -670,7 +670,7 @@ def costcalc(w, h, **_):
         s.box(0.05, y + 0.05, w - 0.1, bh - 0.1, '', fill=col, edge=INK, lw=1.6, r=0.05)
         s.text(0.25, y + bh / 2, a, size=16, weight='bold', ha='left')
         s.text(w - 0.25, y + bh / 2, b, size=16, ha='right', weight='bold' if col == GOLD else 'normal')
-    s.text(0.1, 0.45, 'Cost = (TP + FP) × chase cost + FN × miss cost', size=18, weight='bold', ha='left')
+    s.text(0.1, 0.45, 'Cost = flags × chase cost + misses × miss cost', size=18, weight='bold', ha='left')
     return s
 
 

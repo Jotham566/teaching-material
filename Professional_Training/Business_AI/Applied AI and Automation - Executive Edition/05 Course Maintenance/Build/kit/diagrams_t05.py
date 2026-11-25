@@ -67,7 +67,7 @@ def two_runs(w, h, **_):
         put(s, x0 + 0.2, h - 2.05, 'Run %d' % (i + 1), size=18, weight='bold', color=RED, ha='left')
         lines = textwrap.wrap('...' + pt.split()[-1] + txt, 36)
         put(s, x0 + 0.2, 1.45, '\n'.join(lines[:3]), size=18, ha='left', va='center')
-    put(s, w / 2, 0.38, 'Same model, same words in, nothing changed. GPT-2, recorded run, 6 November 2026.', size=15, color=MUTE)
+    put(s, w / 2, 0.38, 'The same model and the same words, with nothing changed. GPT-2, recorded run, 6 November 2026.', size=15, color=MUTE)
     return s
 
 
@@ -181,7 +181,7 @@ def softmax_hand(w, h, **_):
     put(s, 0.1, 1.12, 'Formula (softmax):', size=15, weight='bold', color=RED, ha='left')
     mt(s, 2.15, 1.15, r'$p_i = e^{z_i} \,/\, \sum_j e^{z_j}$', size=20, ha='left')
     put(s, 0.1, 0.5, 'p = probability of token i, z = its logit, e = 2.72 (rounded), \u03a3 = add up over all tokens', size=14, ha='left')
-    put(s, 0.1, 0.17, 'Toy logits 2, 1, 0: 7.39 / 11.11 = 67%. The probabilities add up to 100%.', size=14, color=MUTE, ha='left')
+    put(s, 0.1, 0.17, 'Illustrative logits 2, 1, 0: 7.39 / 11.11 = 67%. The probabilities add up to 100%.', size=14, color=MUTE, ha='left')
     return s
 
 
@@ -253,9 +253,8 @@ def temp_bars(w, h, **_):
             s.rect(x0 + 1.35, yc - rh * 0.3, max(bw, 0.02), rh * 0.6, fill=PAPER if last else (GOLD if i == 0 else GREY), edge=INK, lw=1.0)
             lab = '%.0f%%' % (100 * p) if p >= 0.095 else '%.1f%%' % (100 * p)
             put(s, x0 + 1.45 + bw, yc, lab, size=15, ha='left', weight='bold' if last else 'normal')
-    put(s, 0.1, 0.45, 'Formula (softmax with temperature):', size=15, weight='bold', color=RED, ha='left')
-    mt(s, 4.6, 0.45, r'$p_i = e^{z_i / T} \,/\, \sum_j e^{z_j / T}$', size=19, ha='left')
-    put(s, 8.6, 0.45, 'z = score (logit), T = temperature.\nT = 1 is plain softmax.', size=14, ha='left', color=BODY)
+    put(s, 0.1, 0.45, 'In words:', size=15, weight='bold', color=RED, ha='left')
+    put(s, 1.2, 0.45, 'divide every score by the temperature, then do the three softmax steps. Temperature 1 changes nothing.', size=15, ha='left')
     return s
 
 
@@ -602,16 +601,16 @@ def sampling(w, h, **_):
     return s
 
 
-# ---------------------------------------------------------------------------------------------------------------- the classroom analogy for self-attention
+# ---------------------------------------------------------------------------------------------------------------- the meeting analogy for self-attention
 @fig('x_t05_classroom')
 def classroom(w, h, **_):
     s = Scene(w, h)
-    pupils = [('Amina', 'blue pen', 15), ('Brian', 'red pen', 70), ('Chipo', 'ruler', 5), ('David', 'lunch box', 10)]
+    pupils = [('Amina', 'audit file', 15), ('Brian', 'sales report', 70), ('Chipo', 'staff rota', 5), ('David', 'fleet log', 10)]
     n = len(pupils)
     cw = 1.7
     gap = (w - 0.2 - n * cw) / (n - 1)
     ex, ey, ew, eh = w / 2 - 1.75, h - 1.0, 3.5, 0.85
-    s.box(ex, ey, ew, eh, 'You are Esther. Your query:\n"Who has a red pen?"', size=15, weight='bold', fill=GOLD, lw=2)
+    s.box(ex, ey, ew, eh, 'You are Esther. Your query:\n"Who has the sales report?"', size=15, weight='bold', fill=GOLD, lw=2)
     for i, (nm, item, pct) in enumerate(pupils):
         x0 = 0.1 + i * (cw + gap)
         xc = x0 + cw / 2
@@ -713,7 +712,7 @@ def exp_fig(w, h, **_):
     rh = 0.56
     for j, t_ in enumerate(['x', 'how', '']):
         s.box(xs[j], top - rh, cw[j], rh, t_, size=17, weight='bold', fill=PALE, r=0.02, lw=1.2)
-    mt(s, xs[2] + cw[2] / 2, top - rh / 2, r'$e^x$', size=19, ha='center')
+    put(s, xs[2] + cw[2] / 2, top - rh / 2, 'e to the x', size=16, weight='bold')
     for i, (x, how) in enumerate(rows):
         y = top - (i + 2) * rh
         s.box(xs[0], y, cw[0], rh, num(x, '%d'), size=18, r=0.02, lw=1.1)
@@ -765,7 +764,7 @@ def why_exp(w, h, **_):
     xs = col_x(x1 + 0.3, cw)
     for j, t_ in enumerate(['token', 'score', '']):
         s.box(xs[j], top - rh, cw[j], rh, t_, size=16, weight='bold', fill=PALE, r=0.02, lw=1.1)
-    mt(s, xs[2] + cw[2] / 2, top - rh / 2, r'$e^{\,\mathrm{score}}$', size=17, ha='center')
+    put(s, xs[2] + cw[2] / 2, top - rh / 2, 'e to the score', size=16, weight='bold')
     for i, ((nm, _), v) in enumerate(zip(TOY[::-1], z)):
         y = top - (i + 2) * rh
         s.box(xs[0], y, cw[0], rh, nm, size=16, r=0.02, lw=1.0)
@@ -808,21 +807,20 @@ def softmax_steps(w, h, **_):
 
 @fig('x_t05_softmax_formula')
 def softmax_formula(w, h, **_):
-    """The softmax formula with every symbol named and the worked example fitted in."""
+    """Softmax said in words (20 November 2026: the symbolic formula was removed), with the worked example fitted in."""
     s = Scene(w, h)
-    mt(s, w / 2, h - 0.75, r'$p_i \;=\; \frac{e^{z_i}}{\sum_j \, e^{z_j}}$', size=36, ha='center')
-    rows = [(r'$i,\ j$', 'count the tokens: 1 = days, 2 = weeks, 3 = minutes'),
-            (r'$z_i$', 'the score (logit) of token i'),
-            (r'$e^{z_i}$', 'e to the power of that score (step 1)'),
-            (r'$\sum_j$', 'add up, one term for each token j (step 2)'),
-            (r'$p_i$', 'the probability of token i (step 3)')]
-    y = h - 1.85
-    for sym, txt in rows:
-        mt(s, 0.75, y, sym, size=20, ha='center')
-        put(s, 1.55, y, txt, size=16, ha='left')
-        y -= 0.47
+    s.box(0.1, h - 1.5, w - 0.2, 1.4, '', fill=GOLD, edge=INK, lw=1.6)
+    put(s, w / 2, h - 0.5, 'Probability of a token', size=19, weight='bold')
+    put(s, w / 2, h - 1.05, '= e to its score ÷ the total of e to every score', size=17, weight='bold')
+    rows = [('Step 1', 'e to each score: every number becomes positive'), ('Step 2', 'add them up: the total'),
+            ('Step 3', 'divide each by the total: shares that add up to 100%')]
+    y = h - 2.05
+    for a_, b_ in rows:
+        put(s, 0.2, y, a_, size=16, weight='bold', color=RED, ha='left')
+        put(s, 1.25, y, b_, size=15, ha='left')
+        y -= 0.5
     s.box(0.1, 0.1, w - 0.2, 0.72, '', fill=PALE, edge=INK, lw=1.2)
-    mt(s, w / 2, 0.46, r'Days: $p_1 = e^2 \,/\, (e^2 + e^1 + e^0) = 7.39 \,/\, 11.11 = 0.665$', size=17, ha='center')
+    put(s, w / 2, 0.46, 'Days: 7.39 ÷ (7.39 + 2.72 + 1.00) = 7.39 ÷ 11.11 = 0.665', size=16, weight='bold')
     return s
 
 
@@ -840,13 +838,13 @@ def raffle(w, h, **_):
             s.rect(gx + c_ * cell, gy + (9 - r_) * cell, cell, cell, fill=col, edge=INK, lw=0.8)
             k += 1
     lx = gx + 10 * cell + 0.35
-    put(s, lx, h - 0.4, '100 tickets in a hat', size=18, weight='bold', ha='left')
+    put(s, lx, h - 0.4, '100 tickets in a draw', size=18, weight='bold', ha='left')
     for i, (nm, c, col) in enumerate(counts):
         y = h - 1.05 - i * 0.55
         s.rect(lx, y - 0.17, 0.34, 0.34, fill=col, edge=INK, lw=1.0)
         put(s, lx + 0.5, y, '%s: %d tickets' % (nm, c), size=17, ha='left')
     put(s, lx, h - 2.9, 'Sampling: draw one ticket.', size=16, weight='bold', ha='left', color=RED)
-    put(s, lx, h - 3.3, 'Usually days, sometimes not.', size=16, ha='left')
+    put(s, lx, h - 3.3, 'The result is usually days.', size=16, ha='left')
     put(s, lx, h - 3.85, 'Greedy decoding: always', size=16, weight='bold', ha='left', color=RED)
     put(s, lx, h - 4.25, 'take the top token, days.', size=16, ha='left')
     return s
@@ -931,10 +929,10 @@ def chain(w, h, **_):
             put(s, x0 + bw + 0.225, h - 0.9, '×', size=24, weight='bold')
     put(s, w / 2, h - 2.0, '0.0221 × 0.4271 × 0.2733 × 0.3035 = %.5f, about 8 in 10,000' % ch['product'], size=18, weight='bold')
     losses = ' + '.join('%.2f' % c['loss'] for c in st)
-    put(s, w / 2, h - 2.6, 'Loss of each step (−ln): %s. Average: %.2f' % (losses, ch['average_loss']), size=17)
+    put(s, w / 2, h - 2.6, 'Loss of each step: %s. Average: %.2f' % (losses, ch['average_loss']), size=17)
     s.box(0.1, 0.12, w - 0.2, 0.95, '', fill=PALE, edge=INK, lw=1.2)
-    put(s, w / 2, 0.8, 'P(sentence) = P(token 2 | token 1) × P(token 3 | tokens 1 to 2) × ... and so on to the last token', size=16, weight='bold')
-    put(s, w / 2, 0.38, 'The bar | reads "given": the probability of this token, given the tokens before it. Here "Thank" is given.', size=15, color=BODY)
+    put(s, w / 2, 0.8, 'Probability of the sentence = the probability of each token, given the tokens before it, all multiplied together', size=16, weight='bold')
+    put(s, w / 2, 0.38, 'Given means: knowing the tokens that came before. Here the first word, "Thank", is given.', size=15, color=BODY)
     return s
 
 
@@ -952,7 +950,7 @@ def position(w, h, **_):
     # rows
     tx = 3.35
     cw = 0.95
-    rows = [('Token row E, id 45,458 ("invoice")', lk['E_first4'], PAPER), ('+ Position row P, 4th place', lk['P_first4'], PAPER),
+    rows = [('Token row, id 45,458 ("invoice")', lk['E_first4'], PAPER), ('+ Position row, 4th place', lk['P_first4'], PAPER),
             ('= Input to block 1', lk['sum_first4'], GOLD)]
     lw_ = 3.6
     for i, (lab, vals, col) in enumerate(rows):
@@ -962,30 +960,56 @@ def position(w, h, **_):
             s.box(tx + lw_ + k * (cw + 0.05), y, cw, 0.5, num(v, '%.4f').replace('0.', '.'), size=15, fill=col, r=0.03, lw=1.2)
         put(s, tx + lw_ + 4 * (cw + 0.05) + 0.1, y + 0.25, '... 768', size=15, color=BODY, ha='left')
     s.box(0.1, 0.1, w - 0.2, 0.9, '', fill=PALE, edge=INK, lw=1.2)
-    mt(s, 0.35, 0.55, r'$x_t = E[\mathrm{id}_t] + P[t]$', size=20, ha='left')
-    mt(s, 3.4, 0.55, r't = position (1, 2, 3 ...), $\mathrm{id}_t$ = its token id, E = token table, P = position table', size=15, ha='left')
+    put(s, w / 2, 0.55, 'Input to block 1 = the row for the token + the row for its position, added number by number', size=16, weight='bold')
     return s
 
 
-@fig('x_t05_attn_formula')
-def attn_formula(w, h, **_):
-    """Scaled dot-product attention with every symbol named and the toy example fitted in."""
+_BANK = json.loads((Path(__file__).resolve().parent.parent / 'demo_runs' / 's05' / 'bank_results.json').read_text())
+
+
+@fig('x_t05_bank')
+def bank(w, h, **_):
+    """The word "bank": one token id, one row of the embedding matrix, and a meaning set by the earlier tokens (bank_run.py, 20 November 2026)."""
     s = Scene(w, h)
-    mt(s, w / 2, h - 0.5, r'$\mathrm{Attention}(Q,K,V) \;=\; \mathrm{softmax}\!\left(\frac{Q\,K^{T}}{\sqrt{d}}\right)V$', size=28, ha='center')
-    parts = [('Q, K, V', 'queries, keys, values: one row\nof numbers for each token'),
-             ('Kᵀ and QKᵀ', 'T = transpose (keys turned on their\nside): every query meets every key'),
-             ('√d', 'd = numbers in each key, 64 in GPT-2;\n√64 = 8 keeps the scores moderate'),
-             ('softmax', 'each row of scores becomes\nweights that add up to 100%'),
-             ('V', 'the values, blended with\nthose weights'),
-             ('Our toy', 'd = 1, so √d = 1. Scores 1, 3, 2,\nweights 9%, 67%, 24%, output 5.16')]
-    bw = (w - 0.2 - 2 * 0.15) / 3
-    bh = 1.05
-    for k, (a, b) in enumerate(parts):
-        r_, c_ = divmod(k, 3)
-        x0 = 0.1 + c_ * (bw + 0.15)
-        y0 = h - 1.35 - (r_ + 1) * (bh + 0.12)
-        s.box(x0, y0, bw, bh, '', fill=GOLD if k == 5 else PAPER, edge=INK, lw=1.4)
-        put(s, x0 + 0.15, y0 + bh - 0.27, a, size=16, weight='bold', color=RED if k < 5 else INK, ha='left')
-        put(s, x0 + 0.15, y0 + 0.42, b, size=14, ha='left')
-    put(s, w / 2, 0.2, 'A token may only look at earlier tokens: later ones are blanked out before the softmax.', size=15, color=BODY)
+    S, C = _BANK['sentences'], _BANK['cosine_of_bank']
+    put(s, 0.1, h - 0.3, 'Four sentences that end in the token " bank", id 3,331', size=17, weight='bold', ha='left')
+    for i, (k, lab) in enumerate((('river_1', 'river'), ('river_2', 'river'), ('money_1', 'money'), ('money_2', 'money'))):
+        y = h - 0.95 - i * 0.62
+        txt = S[k]['text'][:-5]
+        assert S[k]['last_token_id'] == 3331 and S[k]['text'].endswith(' bank')
+        put(s, 4.55, y, txt, size=16, ha='right')
+        s.box(4.65, y - 0.22, 0.85, 0.44, 'bank', size=16, weight='bold', fill=GOLD, r=0.03, lw=1.3)
+        put(s, 5.65, y, lab, size=14, color=RED if lab == 'money' else BODY, ha='left')
+    x0 = 6.6
+    rows = [('The numbers for "bank"', 'at the start', 'after 6 blocks'),
+            ('two river sentences', C['river_1|river_2']['input'], C['river_1|river_2']['after_block_6']),
+            ('two money sentences', C['money_1|money_2']['input'], C['money_1|money_2']['after_block_6']),
+            ('river against money', C['river_2|money_1']['input'], C['river_2|money_1']['after_block_6'])]
+    cw = [2.5, 1.3, 1.4]
+    top = h - 0.1
+    rh = 0.62
+    for i, r in enumerate(rows):
+        x = x0
+        for j, v in enumerate(r):
+            txt = v if isinstance(v, str) else '%.2f' % v
+            s.box(x, top - (i + 1) * rh, cw[j], rh, txt, size=14 if (i == 0 or j == 0) else 18, weight='bold' if (i == 0 or j == 2) else 'normal',
+                  fill=PALE if i == 0 else (GOLD if (i == 3 and j == 2) else PAPER), r=0.02, lw=1.1)
+            x += cw[j]
+    put(s, x0, top - 4 * rh - 0.3, 'Cosine similarity: 1.00 means the same direction.', size=14, color=BODY, ha='left')
+    put(s, 0.1, 0.62, 'Same token id, so the same row of the embedding matrix: at the start "bank" is one vector with no meaning chosen.', size=15, ha='left')
+    put(s, 0.1, 0.22, 'After six blocks the earlier tokens, such as "river" or "loan", have been blended in, and the two meanings part.', size=15, weight='bold', color=RED, ha='left')
+    return s
+
+
+# ---------------------------------------------------------------------------------------------------------------- the recorded printout (no live run in class)
+@fig('x_t05_printout')
+def printout(w, h, **_):
+    """What live_s05.py printed for "Thank you for your" on 7 November 2026, verbatim from demo_runs/s05/keyboard_run_thank_you.txt."""
+    s = Scene(w, h)
+    txt = (Path(__file__).resolve().parent.parent / 'demo_runs' / 's05' / 'keyboard_run_thank_you.txt').read_text().rstrip('\n').split('\n')
+    assert txt[1].startswith('TOKENS:') and len(txt) == 13, txt
+    lines = ['$ python live_s05.py "Thank you for your"'] + [clean(l) for l in txt[1:]]
+    lh = 0.265
+    hh = len(lines) * lh + 0.3
+    s.code(0.1, h - (h - hh) / 2, lines, size=14, line_h=lh, w=w - 0.2, hl_lines=(1, 3))
     return s

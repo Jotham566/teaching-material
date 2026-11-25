@@ -346,7 +346,7 @@ def x_t11_injectsteps(w, h, **_):
         _w(s, x + bw / 2, by + 0.45, bw - 0.25, sub, 15, color=BODY)
         if i < n - 1:
             s.arrow(x + bw + 0.02, h / 2, x + bw + gap - 0.02, h / 2, lw=2.2, head=14)
-    s.text(w / 2, 0.3, 'Only the permissions and the program stop step 3 becoming an act.', size=16, weight='bold', color=RED)
+    s.text(w / 2, 0.3, 'Only the permissions and the program stop step 3 from becoming an act.', size=16, weight='bold', color=RED)
     return s
 
 
@@ -360,7 +360,7 @@ def x_t11_risk(w, h, **_):
     s.table(0.05, h - 0.05, [1.85, 1.2, 1.55, 3.0], 0.68, rows, size=15, align=['left', 'center', 'right', 'left'], hl_cells={(3, 3): GOLD})
     s.text(w / 2, 1.35, 'Risk = likelihood \u00d7 impact', size=19, weight='bold')
     s.text(w / 2, 0.85, 'Likelihood 0.01: 1 in 100 injected mails fools it', size=15, color=BODY)
-    s.text(w / 2, 0.35, 'Illustration: all figures invented, per injected mail', size=15, color=MUTE)
+    s.text(w / 2, 0.35, 'Illustration: all figures are invented, for each injected mail', size=15, color=MUTE)
     return s
 
 
@@ -378,8 +378,8 @@ def x_t11_approvaltime(w, h, **_):
         s.text(x + cw / 2, y, f'M{i + 1:02d}', size=15, weight='bold' if (i + 1) in need else 'normal')
     s.text(0.1, 1.45, 'Gold: needs approval', size=16, ha='left', weight='bold')
     s.text(w - 0.1, 1.45, '2 + 2 + 2 = 6 minutes', size=17, ha='right', weight='bold')
-    s.text(w / 2, 0.85, 'T = n \u00d7 t = 3 \u00d7 2 = 6 minutes', size=19, weight='bold', color=RED)
-    s.text(w / 2, 0.3, 'n: approvals   t: minutes each (my estimate)   T: total', size=15, color=BODY)
+    s.text(w / 2, 0.85, '3 approvals \u00d7 2 minutes each = 6 minutes', size=19, weight='bold', color=RED)
+    s.text(w / 2, 0.3, 'The 2 minutes for each is my estimate', size=15, color=BODY)
     return s
 
 

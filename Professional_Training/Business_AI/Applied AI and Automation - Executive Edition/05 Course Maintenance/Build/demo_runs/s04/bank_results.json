@@ -1,0 +1,17 @@
+{
+  "model": "all-MiniLM-L6-v2",
+  "sentence_transformers": "6.3.0",
+  "date": "2026-11-20",
+  "sentences": {
+    "river_bank": "We had a picnic on the river bank.",
+    "money_bank": "The bank approved my loan.",
+    "river_other": "We ate lunch on the grass beside the water.",
+    "money_other": "I borrowed money from a lender."
+  },
+  "cosine": {
+    "river_bank|money_bank": 0.2811,
+    "river_bank|river_other": 0.4932,
+    "money_bank|money_other": 0.7094,
+    "river_other|money_other": 0.1792
+  }
+}

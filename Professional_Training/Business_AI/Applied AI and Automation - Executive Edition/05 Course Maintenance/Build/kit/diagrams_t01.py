@@ -59,7 +59,7 @@ def x_t01_pixels(w, h, **_):
             s.rect(gx + j * c, gy + (7 - i) * c, c, c, fill=col, edge=HAIR, lw=0.8, z=2)
             s.text(gx + j * c + c / 2, gy + (7 - i) * c + c / 2, str(v), size=15, color=PAPER if v >= 8 else INK, weight='bold' if v >= 8 else 'normal', z=5)
     s.rect(gx, gy, 8 * c, 8 * c, fill='none', edge=INK, lw=2, z=4)
-    s.text(gx + 4 * c, gy + 8 * c + 0.28, 'What the computer gets: 64 numbers', size=17, weight='bold')
+    s.text(gx + 4 * c, gy + 8 * c + 0.28, 'The computer receives 64 numbers', size=17, weight='bold')
     _gray(s, img, 5.2, 1.9, 2.2)
     s.text(6.3, 1.9 + 2.2 + 0.3, 'What you see', size=17, weight='bold')
     s.text(6.3, 1.4, '0 is white, 16 is black ink', size=15, color=BODY)
@@ -82,7 +82,7 @@ def x_t01_rgb(w, h, **_):
         px, py = ix + cc * cell, iy + (7 - rr) * cell
         s.rect(px, py, cell, cell, fill='none', edge=RED, lw=3, z=5)
         s.text(px + cell / 2, py + cell / 2, nm, size=15, weight='bold', color=PAPER if k != 1 else INK, z=7)
-    s.text(ix + isz / 2, iy + isz + 0.3, 'A tiny photo: 8 by 8 pixels', size=17, weight='bold')
+    s.text(ix + isz / 2, iy + isz + 0.3, 'A small photo: 8 by 8 pixels', size=17, weight='bold')
     s.text(ix + isz / 2, 0.25, '8 x 8 x 3 = 192 numbers', size=17, color=BODY)
     rows = [('A', 'sky'), ('B', 'sun'), ('C', 'hill')]
     ys = [3.7, 2.55, 1.4]
@@ -154,7 +154,7 @@ def x_t01_weighted(w, h, area=80, beds=3, title='House A', **_):
     y = top - 3 * rh - 0.3
     s.text(0.1, y + 0.1, f'{area * w_area} + {beds * w_bed} + {bias} = {tot}', size=21, weight='bold', ha='left')
     s.box(0.1, y - 1.0, w - 0.2, 0.7, f'Price: UGX {tot} million', size=19, fill=GOLD, lw=2, weight='bold')
-    s.text(w / 2, y - 1.4, 'weighted sum + bias:  z = w1x1 + w2x2 + b  (also z = Σ wx + b)', size=15, color=BODY)
+    s.text(w / 2, y - 1.4, 'In words: each input × its weight, added up, plus the bias', size=15, color=BODY)
     return s
 
 
@@ -354,7 +354,7 @@ def x_t01_handlearned(w, h, **_):
     s = Scene(w, h)
     img = r['images'][int(r['img_i'])]
     rows = [(h * 0.74, 'A person chooses what to measure', 'person', 'total ink and\nink in the centre', 'one line on\nthe centre ink', 'Easy to explain', GOLD),
-            (h * 0.26, 'The network finds what to measure', 'robot', '16 neurons, with\nweights from training', '10 scores,\nthe biggest wins', 'Hard to explain', PAPER)]
+            (h * 0.26, 'The network finds what to measure', 'robot', '16 neurons, with\nweights from training', '10 scores; the\nhighest is chosen', 'Hard to explain', PAPER)]
     for y, head, ic, mid, out, note, fill in rows:
         s.text(0.1, y + 0.78, head, size=17, weight='bold', ha='left')
         _gray(s, img, 0.1, y - 0.45, 0.9)
@@ -395,16 +395,16 @@ def x_t01_neuron_toy(w, h, **_):
         s.arrow(4.2, y, 4.4, y, lw=2)
         s.text(4.8, y, pr, size=19, weight='bold')
         s.line(5.2, y, 5.5, 2.15, color=BODY, lw=1.6, z=1)
-    s.box(5.5, 1.5, 1.9, 1.3, 'w1x1 + w2x2\n7.0 + 1.5\n= 8.5', size=15, weight='bold')
+    s.box(5.5, 1.5, 1.9, 1.3, 'add the\nproducts\n7.0 + 1.5 = 8.5', size=15, weight='bold')
     s.arrow(7.5, 2.15, 7.75, 2.15, lw=2.2)
-    s.box(7.8, 1.5, 1.45, 1.3, 'bias b = -6\n8.5 - 6\n= 2.5', size=15, weight='bold')
+    s.box(7.8, 1.5, 1.45, 1.3, 'bias −6\n8.5 − 6\n= 2.5', size=15, weight='bold')
     s.arrow(9.35, 2.15, 9.6, 2.15, lw=2.2)
     s.box(9.45, 1.5, 1.15, 1.3, 'Step:\nabove 0\nis 1', size=15, weight='bold')
     s.arrow(10.65, 2.15, 10.85, 2.15, lw=2.2)
     s.circle(11.25, 2.15, 0.34, fill=GOLD, edge=INK, lw=2.2, z=3)
     s.text(11.25, 2.15, '1', size=24, weight='bold', z=6)
     s.text(11.25, 1.5, 'carry it', size=14, weight='bold')
-    s.text(w / 2, 1.02, 'z = w1x1 + w2x2 + b = 7.0 + 1.5 − 6 = 2.5        a = f(z) = step(2.5) = 1', size=17, weight='bold')
+    s.text(w / 2, 1.02, 'In words: weighted sum 8.5, plus the bias −6, gives 2.5. Above 0, so the output is 1.', size=17, weight='bold')
     s.text(w / 2, 0.62, 'A second day: 20% chance, 30 minutes: 2.0 + 1.5 - 6 = -2.5, below 0, so the output is 0: leave it at home.', size=14, color=BODY)
     s.text(w / 2, 0.22, 'Simplified: real neurons have many inputs. A step is the simplest activation function; ReLU and sigmoid come next.', size=14, color=MUTE)
     return s
@@ -439,16 +439,16 @@ def x_t01_neuron_real(w, h, **_):
         rows.append([lab, f'{x[i]:.2f}', f'x  {W[i, k]:.2f}', f'=  {q:.2f}'])
     rows.append(['61 more', '...', '...', f'=  {rest:.2f}'])
     s.table(2.95, 3.95, [0.95, 0.95, 1.35, 1.35], 0.5, rows, size=16, hl_rows=(), hl_cols=(3,), hl_fill=PAPER, align=['center'] * 4)
-    s.text(2.95 + 2.3, 1.15, 'Simplified: the 3 biggest of 64 products are shown and\nthe other 61 are added in one lump. Input = ink / 16.', size=14, color=MUTE)
+    s.text(2.95 + 2.3, 1.15, 'Simplified: the 3 biggest of 64 products are shown and\nthe other 61 are added as one figure. Input = ink / 16.', size=14, color=MUTE)
     # right: the chain
     bx, bw = 8.0, 3.8
-    s.box(bx, 3.0, bw, 0.7, f'Weighted sum Σ wx of 64 inputs: {tot_sum:.2f}', size=15, weight='bold')
+    s.box(bx, 3.0, bw, 0.7, f'Weighted sum of the 64 products: {tot_sum:.2f}', size=15, weight='bold')
     s.arrow(bx + bw / 2, 3.0, bx + bw / 2, 2.78, lw=2)
-    s.box(bx, 2.1, bw, 0.7, f'Add bias b = {b[k]:.2f}: z = {total[k]:.2f}', size=15, weight='bold')
+    s.box(bx, 2.1, bw, 0.7, f'Add the bias {b[k]:.2f}: total {total[k]:.2f}', size=15, weight='bold')
     s.arrow(bx + bw / 2, 2.1, bx + bw / 2, 1.88, lw=2)
-    s.box(bx, 1.2, bw, 0.7, f'a = ReLU(z) = max(0, z) = {out[k]:.2f}', size=15, weight='bold', fill=GOLD)
+    s.box(bx, 1.2, bw, 0.7, f'ReLU: the larger of 0 and {total[k]:.2f} is {out[k]:.2f}', size=15, weight='bold', fill=GOLD)
     s.text(bx + bw / 2, 3.95, 'Neuron 1, step by step', size=16, weight='bold')
-    s.text(bx + bw / 2, 0.6, f'Neuron 2, same 3: z = {float(x @ W[:, 1]):.3f} + {b[1]:.3f} = {total[1]:.3f}.\nBelow 0, so a = max(0, z) = {out[1]:.0f}.', size=14, color=RED, weight='bold')
+    s.text(bx + bw / 2, 0.6, f'Neuron 2, same 3: {float(x @ W[:, 1]):.3f} + {b[1]:.3f} = {total[1]:.3f}.\nBelow 0, so ReLU gives {out[1]:.0f}.', size=14, color=RED, weight='bold')
     return s
 
 
@@ -469,7 +469,7 @@ def x_t01_activation(w, h, **_):
         s.arrow(a, y, b_, y, lw=2, head=13)
     s.text(2.85, 1.85, 'Two layers, one after the other', size=15, color=BODY)
     s.box(1.0, 0.85, 3.7, 0.7, 'Same as ONE layer: x 6.   5 x 6 = 30', size=16, fill=GOLD, weight='bold')
-    s.text(2.85, 0.4, 'Stacking gives nothing new.', size=15, color=RED, weight='bold')
+    s.text(2.85, 0.4, 'Stacking adds nothing new.', size=15, color=RED, weight='bold')
     s.line(6.0, 0.3, 6.0, 3.9, color=HAIR, lw=1.4)
     # ReLU graph
     gx0, gx1, gy0, gy1 = 7.0, 11.6, 0.95, 3.5
@@ -511,8 +511,8 @@ def x_t01_layer_table(w, h, **_):
     tx = 9.0
     s.text(tx, 3.85, '16 rows = 16 neurons', size=17, weight='bold', ha='left')
     s.text(tx, 3.3, 'Each row: 64 weights\nand one bias.', size=15, ha='left', color=BODY)
-    s.text(tx, 2.7, 'a = f(Wx + b)', size=22, ha='left', weight='bold')
-    s.text(tx, 1.95, 'W: 16 rows x 64 columns\nx: the 64 inputs\nb: 16 biases, f: ReLU,\na: the 16 outputs', size=14, ha='left', color=BODY)
+    s.text(tx, 2.72, 'In words, for every row:', size=16, ha='left', weight='bold')
+    s.text(tx, 1.95, 'weights × the same 64 inputs,\nadded up, plus the row’s bias,\nthen ReLU: one output', size=14, ha='left', color=BODY)
     s.text(tx, 1.0, '64 x 16 = 1,024 weights\n+ 16 biases', size=15, ha='left', color=BODY)
     s.text(tx, 0.4, 'Gold row: neuron 1 from the\nlast slide, output 4.58.', size=14, ha='left', color=MUTE)
     return s
@@ -524,8 +524,8 @@ def x_t01_one_weight(w, h, **_):
     s = Scene(w, h)
     bw, gap = 2.7, 0.26
     boxes = [('1  Prediction', 'input 2 x weight 0.5\n= prediction 1.0'),
-             ('2  Loss', 'target 3, so error 2.0\nloss = 1/2 x 2.0\u00b2 = 2.0'),
-             ('3  Gradient step', 'gradient = -4\nw = 0.5 − 0.1 x (−4)\n= 0.9'),
+             ('2  Loss', 'target 3, so error 2.0\nloss = half of 2.0 × 2.0\n= 2.0'),
+             ('3  Gradient step', 'gradient = −4\nnew weight =\n0.5 − 0.1 × (−4) = 0.9'),
              ('4  Repeat', 'new prediction 1.8\nerror 1.2, loss 0.72')]
     for i, (hd, tx) in enumerate(boxes):
         x0 = 0.1 + i * (bw + gap)
@@ -541,21 +541,48 @@ def x_t01_one_weight(w, h, **_):
     s.table(0.1, 2.2, [1.5, 1.2, 1.2, 1.2, 1.2], 0.45, rows, size=16, hl_rows=(3,), hl_fill=GOLD, align=['center'] * 5)
     s.text(8.35, 1.8, 'Gradient descent: repeated\nsmall steps against the\ngradient.', size=15, weight='bold', ha='left')
     s.text(8.35, 0.95, 'Backpropagation: finds the\ngradient for every weight.', size=15, ha='left', color=BODY)
-    s.text(8.35, 0.3, '0.1 = learning rate η (step size)', size=14, ha='left', color=MUTE)
+    s.text(8.35, 0.3, '0.1 = learning rate (step size)', size=14, ha='left', color=MUTE)
     return s
 
 
-# ------------------------------------------------------------------ 4g. the formulas behind one learning step, with the slide's numbers
+# ------------------------------------------------------------------ 4g. one learning step said in words, with the slide's numbers
 @fig('x_t01_formulas')
 def x_t01_formulas(w, h, **_):
     s = Scene(w, h)
-    rows = [['Step', 'Standard formula', 'With the numbers of the toy'],
-            ['Prediction', 'ŷ = w × x', '0.5 × 2 = 1.0'],
-            ['Loss: squared error', 'L = ½ (y − ŷ)²', '½ × (3 − 1)² = 2.0'],
-            ['Gradient', '∂L/∂w = −x (y − ŷ)', '−2 × (3 − 1) = −4'],
-            ['Update: gradient descent', 'w ← w − η ∂L/∂w', '0.5 − 0.1 × (−4) = 0.9'],
-            ['Backpropagation: chain rule', '∂L/∂w = ∂L/∂ŷ · ∂ŷ/∂z · ∂z/∂w', '(−2) × 1 × 2 = −4'],
-            ['Many examples: MSE', 'MSE = (1/n) Σ (yᵢ − ŷᵢ)²', 'sold 230, 150, 300: (100+0+100)/3 = 66.7']]
+    rows = [['Step', 'In words', 'With the example numbers'],
+            ['Prediction', 'weight × input', '0.5 × 2 = 1.0'],
+            ['Loss: squared error', 'half of error × error', 'half of 2 × 2 = 2.0'],
+            ['Gradient', 'minus the input × the error', '−2 × 2 = −4'],
+            ['Update: gradient descent', 'old weight − learning rate × gradient', '0.5 − 0.1 × (−4) = 0.9'],
+            ['Backpropagation: chain rule', 'multiply the slopes, loss back to weight', '(−2) × 1 × 2 = −4'],
+            ['Many examples: MSE', 'square the errors, then average them', 'sold 230, 150, 300: (100 + 0 + 100) ÷ 3 = 66.7']]
     s.table(0.1, 4.25, [2.8, 4.0, 4.7], 0.46, rows, size=15, hl_rows=(4,), hl_fill=GOLD, align=['left'] * 3)
-    s.text(0.1, 0.5, 'z = wx + b is the weighted sum. Here b = 0 and there is no activation, so \u0177 = z.\nThe \u00bd makes the gradient tidy: L = (y \u2212 \u0177)\u00b2 gives \u22128 and \u03b7 = 0.05 gives the same steps.', size=14, ha='left', color=MUTE)
+    s.text(0.1, 0.5, 'Error = target − prediction = 3 − 1 = 2. This example has no bias and no activation function, so the prediction is the weighted sum.\nThe half keeps the gradient simple: without it the gradient is −8, and a learning rate of 0.05 gives the same steps.', size=14, ha='left', color=MUTE)
+    return s
+
+
+# ------------------------------------------------------------------ 9b. what the recorded script printed (verbatim lines of run_output.txt)
+@fig('x_t01_output')
+def x_t01_output(w, h, **_):
+    """Lines copied from demo_runs/s01/run_output.txt: six of the nine accuracy lines, the final line and the list of mistakes."""
+    out = (RUN / 'run_output.txt').read_text().splitlines()
+    acc = [l for l in out if l.startswith('after') and l.split()[1] in ('1', '10', '20', '50', '100', '200')]
+    final = next(l for l in out if l.startswith('Final:'))
+    mist = next(l for l in out if l.startswith('Mistakes'))
+    cut = mist.index('(2, 1), ') + len('(2, 1), ')
+    s = Scene(w, h)
+    s.box(0.1, 0.1, w - 0.2, h - 0.2, '', fill=PAPER, edge=INK, lw=1.8, r=0.06)
+    y = h - 0.45
+    for l in acc:
+        s.text(0.3, y, l, size=14, mono=True, ha='left')
+        y -= 0.33
+    y -= 0.15
+    s.text(0.3, y, final, size=14, mono=True, ha='left', weight='bold')
+    y -= 0.48
+    s.text(0.3, y, mist[:cut].rstrip(), size=14, mono=True, ha='left')
+    s.text(0.3, y - 0.33, '    ' + mist[cut:], size=14, mono=True, ha='left')
+    nx = 8.55
+    s.box(nx, h - 2.25, w - nx - 0.3, 1.95, '', fill=GOLD, edge=INK, lw=1.8, r=0.06)
+    s.text(nx + 0.15, h - 0.62, 'How to read it', size=16, weight='bold', ha='left')
+    s.text(nx + 0.15, h - 1.45, 'A pass is one epoch.\n0.1733 means 17% right.\n0.9689 means 97% right.\n(8, 1): an 8 read as a 1.', size=14, ha='left')
     return s

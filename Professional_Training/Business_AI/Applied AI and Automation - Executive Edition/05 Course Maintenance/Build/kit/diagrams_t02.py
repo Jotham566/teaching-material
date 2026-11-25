@@ -189,13 +189,13 @@ def x_t02_umbrella(w, h, **_):
     xq = (xa + xb) / 2
     xr = (xl + xq) / 2
     q(xr, ys[0], 'Is the sky\ncloudy?')
-    leaf(xl, ys[1], 'No umbrella', '0 of 5 days rained', False)
+    leaf(xl, ys[1], 'No umbrella', 'rain on 0 of 5 days', False)
     edge(xr, ys[0], xl, ys[1], 'no', -0.3)
     q(xq, ys[1], 'Forecast over\n50% rain?')
     edge(xr, ys[0], xq, ys[1], 'yes', 0.3)
-    leaf(xa, ys[2], 'No umbrella', '0 of 2 days rained', False)
+    leaf(xa, ys[2], 'No umbrella', 'rain on 0 of 2 days', False)
     edge(xq, ys[1], xa, ys[2], 'no', -0.3)
-    leaf(xb, ys[2], 'Carry it', '4 of 5 days rained', True)
+    leaf(xb, ys[2], 'Carry it', 'rain on 4 of 5 days', True)
     edge(xq, ys[1], xb, ys[2], 'yes', 0.3)
     s.text(0.15, 1.45, 'Each question is a split.', size=15, ha='left', color=BODY)
     s.text(0.15, 1.15, 'Each answer box is a leaf.', size=15, ha='left', color=BODY)
@@ -212,13 +212,13 @@ def x_t02_split_umbrella(w, h, **_):
     bars = [('All 12 past days', 12, 4, 3.65), ('Sky cloudy: 7 days', 7, 4, 1.75), ('Sky clear: 5 days', 5, 0, 0.45)]
     bx, bw_, bh = 0.1, w - 0.2, 0.6
     for lab, n, q, y in bars:
-        s.text(bx, y + bh + 0.28, f'{lab}: {q / n * 100:.0f}% rained', size=18, weight='bold', ha='left')
+        s.text(bx, y + bh + 0.28, f'{lab}: {q / n * 100:.0f}% had rain', size=18, weight='bold', ha='left')
         gi = 1 - (q / n) ** 2 - (1 - q / n) ** 2
         s.text(bx + bw_, y + bh + 0.28, f'Gini G = {gi:.2f}', size=17, weight='bold', ha='right', color=RED)
         qw = bw_ * q / n
         if q:
             s.rect(bx, y, qw, bh, fill=GOLD, edge=INK, lw=1.8, z=3)
-            s.text(bx + qw / 2, y + bh / 2, f'{q} rained', size=17, weight='bold', z=6)
+            s.text(bx + qw / 2, y + bh / 2, f'{q} rain', size=17, weight='bold', z=6)
         s.rect(bx + qw, y, bw_ - qw, bh, fill=PAPER, edge=INK, lw=1.8, z=3)
         s.text(bx + qw + (bw_ - qw) / 2, y + bh / 2, f'{n - q} dry', size=17, color=BODY, z=6)
     s.arrow(w / 2, 3.45, w / 2, 2.95, lw=2.4)
@@ -313,7 +313,7 @@ def x_t02_precedent(w, h, idx=0, **_):
     cats = [nb['cat'] for nb in p['neighbours']]
     best = max(set(cats), key=cats.count)
     n = cats.count(best)
-    verdict = f'Vote: {n} of 3 say {best}' if n >= 2 else 'Vote: three different answers, no clear winner'
+    verdict = f'Vote: {n} of 3 say {best}' if n >= 2 else 'Vote: three different answers, no majority'
     s.box(0.05, 0.08, w - 0.1, 0.62, verdict, size=18, fill=PAPER, edge=RED, lw=2.4, weight='bold', r=0.08, color=INK if n >= 2 else RED)
     s.text(0.55, top + 0.05, '', size=15)
     return s
@@ -466,7 +466,7 @@ def x_t02_knn_house(w, h, **_):
     rows = [['House', 'Distance', 'Price']] + [[lab, f'{dist[lab]:.1f}', str(price[lab])] for lab in order]
     s.table(x0, h - 0.6, [0.8, 1.0, 0.9], 0.38, rows, size=15, hl_rows=(1, 2, 3), hl_fill=GOLD, align=['center'] * 3)
     avg = sum(price[l] for l in near) / 3.0
-    s.text(x0 + cw / 2, 0.95, '(250 + 270 + 190) / 3', size=15, color=BODY)
+    s.text(x0 + cw / 2, 0.95, '(250 + 270 + 190) ÷ 3', size=15, color=BODY)
     s.box(x0, 0.2, cw, 0.55, f'Estimate for N: {avg:.0f}', size=17, fill=PAPER, edge=RED, lw=2.4, weight='bold', r=0.08)
     return s
 
@@ -515,10 +515,10 @@ def x_t02_shares(w, h, **_):
         s.text(0.1, y + 0.45, lab, size=17, weight='bold', ha='left')
         s.text(w - 0.1, y + 0.45, verdict, size=16, weight='bold', color=RED, ha='right')
         _days(s, 0.1, y - 0.12, r, d, size=0.36, gap=0.07)
-        s.text(0.1, y - 0.42, 'share p, ' + share, size=16, ha='left', color=BODY)
+        s.text(0.1, y - 0.42, 'share, ' + share, size=16, ha='left', color=BODY)
         y -= 1.38
     s.rect(0.1, 0.12, 0.3, 0.3, fill=GOLD, edge=INK, lw=1.4)
-    s.text(0.5, 0.27, 'rained', size=15, ha='left')
+    s.text(0.5, 0.27, 'rain', size=15, ha='left')
     s.rect(1.6, 0.12, 0.3, 0.3, fill=PAPER, edge=INK, lw=1.4)
     s.text(2.0, 0.27, 'dry', size=15, ha='left')
     s.text(w - 0.1, 0.27, 'share = count ÷ group size; shares add to 1', size=15, ha='right', color=BODY)
@@ -529,11 +529,11 @@ def x_t02_shares(w, h, **_):
 @fig('x_t02_gini_steps')
 def x_t02_gini_steps(w, h, **_):
     s = Scene(w, h)
-    rows = [['', 'Rain', 'Dry'], ['Days', '4', '8'], ['Share p', '4/12 = 1/3', '8/12 = 2/3'], ['Square p × p', '1/9 = 0.11', '4/9 = 0.44']]
+    rows = [['', 'Rain', 'Dry'], ['Days', '4', '8'], ['Share', '4/12 = 1/3', '8/12 = 2/3'], ['Share × share', '1/9 = 0.11', '4/9 = 0.44']]
     s.table(0.1, h - 0.1, [2.6, 2.4, 2.4], 0.52, rows, size=17, hl_cells={(3, 1): GOLD, (3, 2): GOLD}, align=['left', 'center', 'center'])
     y = h - 0.1 - 4 * 0.52 - 0.4
     s.text(0.1, y, 'Add the squares: 1/9 + 4/9 = 5/9 = 0.56', size=17, ha='left')
-    s.text(0.1, y - 0.42, 'Gini G = 1 − 5/9 = 4/9 = 0.44', size=19, weight='bold', ha='left', color=RED)
+    s.text(0.1, y - 0.42, 'Gini = 1 − 5/9 = 4/9 = 0.44', size=19, weight='bold', ha='left', color=RED)
     # the scale from pure to evenly mixed
     sx0, sx1, sy = 0.5, w - 0.5, 0.75
     px = lambda v: sx0 + v / 0.5 * (sx1 - sx0)
@@ -566,7 +566,7 @@ def x_t02_split_measure(w, h, measure='gini', **_):
         qw = bw_ * q / n
         if q:
             s.rect(bx, y, qw, bh, fill=GOLD, edge=INK, lw=1.8, z=3)
-            s.text(bx + qw / 2, y + bh / 2, f'{q} rained', size=16, weight='bold', z=6)
+            s.text(bx + qw / 2, y + bh / 2, f'{q} rain', size=16, weight='bold', z=6)
         s.rect(bx + qw, y, bw_ - qw, bh, fill=PAPER, edge=INK, lw=1.8, z=3)
         s.text(bx + qw + (bw_ - qw) / 2, y + bh / 2, f'{n - q} dry', size=16, color=BODY, z=6)
     s.arrow(1.0, 3.38, 1.0, 2.9, lw=2.4)
@@ -591,8 +591,8 @@ def x_t02_log2(w, h, **_):
     x0 = 5.0
     rows = [['Equally likely', 'Questions'], ['2', '1'], ['4', '2'], ['8', '3'], ['3', '1.585']]
     s.table(x0, h - 0.65, [1.55, 1.1], 0.5, rows, size=16, hl_rows=(3,), align=['center', 'center'])
-    s.text(x0 + 1.32, h - 0.65 - 5 * 0.5 - 0.3, 'log₂ 8 = 3', size=18, weight='bold', color=RED)
-    s.text(x0 + 1.32, h - 0.65 - 5 * 0.5 - 0.68, 'log₂ 3 = 1.585', size=16, color=BODY)
+    s.text(x0 + 1.32, h - 0.65 - 5 * 0.5 - 0.3, 'Maths name:', size=15, color=BODY)
+    s.text(x0 + 1.32, h - 0.65 - 5 * 0.5 - 0.68, 'logarithm to base 2', size=15, weight='bold', color=RED)
     return s
 
 
@@ -600,11 +600,11 @@ def x_t02_log2(w, h, **_):
 @fig('x_t02_entropy_steps')
 def x_t02_entropy_steps(w, h, **_):
     s = Scene(w, h)
-    rows = [['', 'Rain', 'Dry'], ['Share p', '1/3', '2/3'], ['1 in how many: 1/p', '3', '1.5'], ['Questions: log₂(1/p)', '1.585', '0.585'],
-            ['p × questions', '0.528', '0.390']]
+    rows = [['', 'Rain', 'Dry'], ['Share', '1/3', '2/3'], ['1 day in how many', '3', '1.5'], ['Questions needed', '1.585', '0.585'],
+            ['Share × questions', '0.528', '0.390']]
     s.table(0.1, h - 0.1, [3.3, 1.9, 1.9], 0.5, rows, size=17, hl_cells={(4, 1): GOLD, (4, 2): GOLD}, align=['left', 'center', 'center'])
     y = h - 0.1 - 5 * 0.5 - 0.38
-    s.text(0.1, y, 'Entropy H = 0.528 + 0.390 = 0.918 questions', size=18, weight='bold', ha='left', color=RED)
+    s.text(0.1, y, 'Entropy = 0.528 + 0.390 = 0.918 questions', size=18, weight='bold', ha='left', color=RED)
     sx0, sx1, sy = 0.5, w - 0.5, 0.62
     px = lambda v: sx0 + v * (sx1 - sx0)
     s.line(sx0, sy, sx1, sy, lw=2.4)
@@ -687,7 +687,7 @@ def x_t02_folds_claims(w, h, **_):
         for c in range(5):
             test = c == r
             s.box(x0 + c * (bw + 0.06), y, bw, bh, '48', size=16, fill=GOLD if test else PAPER, lw=1.6, r=0.04, weight='bold' if test else 'normal')
-        s.text(x0 + 5 * (bw + 0.06) + 0.15, y + bh / 2, f'score s{r + 1}', size=16, ha='left', color=RED, weight='bold')
+        s.text(x0 + 5 * (bw + 0.06) + 0.15, y + bh / 2, f'score {r + 1}', size=16, ha='left', color=RED, weight='bold')
     s.box(0.1, 0.25, 0.5, 0.3, '', fill=GOLD, lw=1.4, r=0.03)
     s.text(0.75, 0.4, 'held-out fold: 48 claims', size=15, ha='left')
     s.box(3.75, 0.25, 0.5, 0.3, '', fill=PAPER, lw=1.4, r=0.03)
@@ -700,14 +700,14 @@ def x_t02_folds_claims(w, h, **_):
 def x_t02_cv_scores(w, h, **_):
     d = _res()['claims_one_split']['depth 3']
     s = Scene(w, h)
-    rows = [['Fold', 'Right of 48', 'Fold score s']]
+    rows = [['Fold', 'Right of 48', 'Fold score']]
     for f in d['folds']:
-        rows.append([str(f['fold']), str(f['test_right']), f"s{f['fold']} = {f['test_right']} ÷ 48 = {f['test_acc']:.4f}"])
+        rows.append([str(f['fold']), str(f['test_right']), f"{f['test_right']} ÷ 48 = {f['test_acc']:.4f}"])
     s.table(0.1, h - 0.1, [1.0, 1.7, 4.8], 0.5, rows, size=17, align=['center', 'center', 'left'])
     tot = sum(round(f['test_acc'], 4) for f in d['folds'])
     y = h - 0.1 - 6 * 0.5 - 0.35
     s.text(0.1, y, f'Add the five: {tot:.4f}', size=17, ha='left')
-    s.text(0.1, y - 0.42, f"Divide by k = 5: {d['mean']:.3f}, about {d['mean'] * 100:.0f}%", size=19, weight='bold', ha='left', color=RED)
+    s.text(0.1, y - 0.42, f"Divide by 5: {d['mean']:.3f}, about {d['mean'] * 100:.0f}%", size=19, weight='bold', ha='left', color=RED)
     s.text(0.1, y - 0.84, f"Spread: worst {d['worst']:.4f}, best {d['best']:.4f}", size=17, ha='left')
     return s
 
@@ -757,9 +757,9 @@ def x_t02_line(w, h, **_):
     s.text((px(80) + px(90)) / 2, y + 0.98, '10', size=15, weight='bold', color=RED)
     s.brace(px(60), px(80), y + 0.75, depth=-0.15, color=RED, lw=2)
     s.text((px(60) + px(80)) / 2, y + 0.98, '20', size=15, weight='bold', color=RED)
-    rows = [['House', 'Area', 'Gap from N (80)'], ['A', '90', '90 − 80 = 10'], ['B', '60', '|60 − 80| = |−20| = 20']]
+    rows = [['House', 'Area', 'Gap from N (80)'], ['A', '90', '90 − 80 = 10'], ['B', '60', '60 − 80 = −20, so the gap is 20']]
     s.table(0.4, 1.95, [1.2, 1.2, 4.3], 0.46, rows, size=16, hl_rows=(1,), align=['center', 'center', 'left'])
-    s.text(0.4, 0.28, '| | means the size of the gap: drop any minus sign', size=15, ha='left', color=BODY)
+    s.text(0.4, 0.28, 'A gap has no minus sign: keep its size only', size=15, ha='left', color=BODY)
     return s
 
 
@@ -784,8 +784,8 @@ def x_t02_triangle(w, h, **_):
     cw = w - x0 - 0.1
     s.box(x0, h - 2.15, cw, 1.95, '', fill=PAPER, edge=RED, lw=2)
     s.text(x0 + 0.12, h - 0.45, 'Straight line', size=16, weight='bold', ha='left', color=RED)
-    s.text(x0 + 0.12, h - 0.85, '3² + 4² = 9 + 16 = 25', size=15, ha='left')
-    s.text(x0 + 0.12, h - 1.25, '√25 = 5, since 5 × 5 = 25', size=15, ha='left')
+    s.text(x0 + 0.12, h - 0.85, '3 × 3 + 4 × 4 = 25', size=15, ha='left')
+    s.text(x0 + 0.12, h - 1.25, 'Square root of 25 = 5', size=15, ha='left')
     s.text(x0 + cw - 0.12, h - 1.8, '5', size=26, weight='bold', ha='right')
     s.box(x0, h - 4.05, cw, 1.6, '', fill=PAPER, edge=INK, lw=2)
     s.text(x0 + 0.12, h - 2.75, 'Along the grid', size=16, weight='bold', ha='left')
@@ -799,9 +799,9 @@ def x_t02_triangle(w, h, **_):
 def x_t02_dist_table(w, h, **_):
     s = Scene(w, h)
     rows = [['House', 'Across', 'Up', 'Euclidean', 'Manhattan'],
-            ['A', '1', '1', '√(1 + 1) = 1.4', '1 + 1 = 2'],
-            ['B', '2', '1', '√(4 + 1) = 2.2', '2 + 1 = 3'],
-            ['D', '3', '4', '√(9 + 16) = 5', '3 + 4 = 7']]
+            ['A', '1', '1', 'root of 2 = 1.4', '1 + 1 = 2'],
+            ['B', '2', '1', 'root of 5 = 2.2', '2 + 1 = 3'],
+            ['D', '3', '4', 'root of 25 = 5', '3 + 4 = 7']]
     s.table(0.1, h - 0.15, [1.1, 1.1, 0.9, 2.5, 2.0], 0.62, rows, size=17, hl_rows=(1,), align=['center'] * 5)
     s.text(0.1, h - 0.15 - 4 * 0.62 - 0.4, 'Gaps from N, in squares. Smallest distance = nearest: A.', size=16, ha='left', weight='bold', color=RED)
     s.text(0.1, h - 0.15 - 4 * 0.62 - 0.85, 'Both measures put the houses in the same order here.', size=15, ha='left', color=BODY)
@@ -855,7 +855,7 @@ def x_t02_two_questions(w, h, **_):
             s.text(0.1, y + sq / 2, lab, size=16, ha='left')
             x_end = _days(s, 1.75, y, q, n - q, size=sq, gap=gap)
             g = gini(q, n)
-            s.text(w - 0.1, y + sq / 2, f'{q} of {n} rained: Gini {g:.2f}', size=16, ha='right', color=BODY)
+            s.text(w - 0.1, y + sq / 2, f'rain on {q} of {n}: Gini {g:.2f}', size=16, ha='right', color=BODY)
             terms.append((n, g))
             y -= 0.48
         wsum = sum(n / 12 * g for n, g in terms)
@@ -865,8 +865,29 @@ def x_t02_two_questions(w, h, **_):
                color=RED if win else INK)
         y -= 0.75
     s.rect(0.1, 0.12, 0.28, 0.28, fill=GOLD, edge=INK, lw=1.4)
-    s.text(0.48, 0.26, 'rained', size=15, ha='left')
+    s.text(0.48, 0.26, 'rain', size=15, ha='left')
     s.rect(1.6, 0.12, 0.28, 0.28, fill=PAPER, edge=INK, lw=1.4)
     s.text(1.98, 0.26, 'dry', size=15, ha='left')
-    s.text(w - 0.1, 0.26, 'Larger drop wins: ask about the sky first', size=16, weight='bold', ha='right', color=RED)
+    s.text(w - 0.1, 0.26, 'The larger drop comes first: ask about the sky', size=16, weight='bold', ha='right', color=RED)
     return s
+
+
+# ------------------------------------------------------------------ the recorded printout (20 November 2026: no live run in class)
+@fig('x_t02_printout')
+def x_t02_printout(w, h, **_):
+    """Lines copied as printed from demo_runs/s02/run_output.txt (recorded 11 November 2026): the five nearest claims with the vote,
+    and the five fold scores of the depth-3 tree. Nothing is typed here; the lines are read from the record."""
+    out = (RUN / 'run_output.txt').read_text().splitlines()
+
+    def block(start, n):
+        i = next(k for k, l in enumerate(out) if l.startswith(start))
+        return [l.rstrip() for l in out[i:i + n]]
+    knn = block('New claim (receipt attached)', 7)
+    folds = block('Claims, tree depth 3, one 5-fold split', 7)
+    assert knn[-1].startswith('vote among 5 neighbours') and folds[-1].strip().startswith('mean of the 5 test scores')
+    s = Scene(w, h)
+    lh, pad = 0.26, 0.1
+    cw1, bh = s.code(0.05, h - 0.05, knn, size=14, line_h=lh, pad=pad, w=w - 0.1, hl_lines=(6,))
+    s.code(0.05, h - 0.05 - bh - 0.12, folds, size=14, line_h=lh, pad=pad, w=w - 0.1, hl_lines=(6,))
+    return s
+

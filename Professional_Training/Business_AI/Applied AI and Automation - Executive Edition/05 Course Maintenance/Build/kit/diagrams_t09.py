@@ -255,16 +255,16 @@ def peek_score(w, h, **_):
     pr = lambda v: ('%.4f' % v).replace('-', '−') if abs(v) >= 0.00005 else '0.0000'
     s = Scene(w, h)
     rows = [['', 'No. 1', 'No. 2', 'No. 3', 'No. 4', 'No. 5', 'No. 6', '...', 'All 384'],
-            ['Query q'] + [fmt(v) for v in f['question']] + ['...', ''],
+            ['Query'] + [fmt(v) for v in f['question']] + ['...', ''],
             ['Clause 3.2'] + [fmt(v) for v in f['3.2']] + ['...', ''],
             ['Clause 3.1'] + [fmt(v) for v in f['3.1']] + ['...', ''],
-            ['Products: q × c(3.2)'] + [pr(v) for v in P['products6_3.2']] + ['...', 'add to %.2f' % P['score_3.2']],
-            ['Products: q × c(3.1)'] + [pr(v) for v in P['products6_3.1']] + ['...', 'add to %.2f' % P['score_3.1']]]
+            ['Query × clause 3.2'] + [pr(v) for v in P['products6_3.2']] + ['...', 'add to %.2f' % P['score_3.2']],
+            ['Query × clause 3.1'] + [pr(v) for v in P['products6_3.1']] + ['...', 'add to %.2f' % P['score_3.1']]]
     cw = [2.75, 1.05, 1.05, 1.05, 1.05, 1.05, 1.05, 0.6, 1.75]
     rh = min(0.62, (h - 1.0) / 6)
     s.table(0.05, h - 0.05, cw, rh, rows, size=16, hl_cells={(4, 8): GOLD, (5, 8): GOLD, (4, 0): PALE, (5, 0): PALE}, align=['left'] + ['center'] * 8)
-    s.text(w / 2, 0.62, 'cos θ = q·c / (|q| |c|) = q1·c1 + q2·c2 + ... + q384·c384, because both lengths are 1', size=17, weight='bold')
-    s.text(w / 2, 0.2, 'q: query, c: chunk, q1: first number of q, |q|: length of q, θ: the angle between them. First 6 of 384 shown.', size=15, color=BODY)
+    s.text(w / 2, 0.62, 'Score: multiply the matching numbers, No. 1 by No. 1 up to No. 384 by No. 384, and add the 384 products', size=17, weight='bold')
+    s.text(w / 2, 0.2, 'Every vector here has length 1, so this sum (the dot product) is already the cosine similarity. First 6 of 384 shown.', size=15, color=BODY)
     return s
 
 
@@ -308,12 +308,12 @@ def cosine(w, h, **_):
         x2, y2 = ox + L * math.cos(a), oy + L * math.sin(a)
         s.arrow(ox, oy, x2, y2, lw=2.6, head=16, color=INK if col != MUTE else MUTE)
         deg = round(math.degrees(a))
-        s.text(x2 + 0.12, y2 + 0.12, f'cos = {lab}, {deg}°', size=16, weight='bold', ha='left', color=RED if c == 0.6 else INK)
+        s.text(x2 + 0.12, y2 + 0.12, f'{lab}, {deg}° apart', size=16, weight='bold', ha='left', color=RED if c == 0.6 else INK)
     x0 = 4.65
-    s.text(x0, h - 0.3, 'Worked: q = (4, 3), c = (3, 4)', size=16, weight='bold', ha='left')
-    lines = ['dot product: 4×3 + 3×4 = 24', 'length of q: √(16 + 9) = 5; of c: 5', 'cos = 24 ÷ (5 × 5) = 0.96']
+    s.text(x0, h - 0.3, 'Worked: (4, 3) and (3, 4)', size=16, weight='bold', ha='left')
+    lines = ['dot product: 4 × 3 + 3 × 4 = 24', 'each length: the square root', 'of 16 + 9, which is 5', 'cosine similarity:', '24 ÷ (5 × 5) = 0.96']
     for i, l in enumerate(lines):
-        s.text(x0, h - 0.75 - 0.4 * i, l, size=15, ha='left')
+        s.text(x0, h - 0.72 - 0.36 * i, l, size=15, ha='left')
     s.box(x0, 0.1, w - x0 - 0.05, 2.3, '', fill=PALE, lw=1.4)
     wt(s, x0 + (w - x0) / 2, 2.0, w - x0 - 0.3, 'Range: 1 same direction, 0 unrelated.', 15, weight='bold')
     wt(s, x0 + (w - x0) / 2, 0.95, w - x0 - 0.3, '0.6 is about 53° apart: related, far from the same. No score is good in itself; compare scores for one question.', 15)
@@ -368,8 +368,8 @@ def miss(w, h, **_):
 @fig('x_t09_context')
 def context(w, h, **_):
     s = Scene(w, h)
-    s.text(0.1, h - 0.3, 'Budget: instructions and question + retrieved text + answer ≤ context window', size=17, weight='bold', ha='left')
-    s.text(0.1, h - 0.68, '≤ means "no more than". Counted in tokens (cl100k_base).', size=15, color=BODY, ha='left')
+    s.text(0.1, h - 0.3, 'Budget: instructions and question + retrieved text + answer must fit in the context window', size=17, weight='bold', ha='left')
+    s.text(0.1, h - 0.68, 'Together they can be no more than the window. Counted in tokens (cl100k_base).', size=15, color=BODY, ha='left')
     rows = [('RAG for Q03', [(94, 'instructions + question', PALE), (104, '3 clauses', GOLD), (300, 'answer', PAPER)], 498),
             ('Whole handbook', [(94, '', PALE), (1074, 'whole handbook, 1,074', GOLD), (300, 'answer', PAPER)], 1468)]
     x0 = 2.4
@@ -389,7 +389,7 @@ def context(w, h, **_):
             s.text(x0, y - 0.5, '94: instructions + question;  104: the 3 retrieved clauses', size=14, ha='left', color=BODY)
     s.text(0.1, h - 3.0, '94 + 104 + 300 = 498 tokens.   94 + 1,074 + 300 = 1,468 tokens.   300 is a limit you choose.', size=15, ha='left')
     s.text(0.1, 0.62, 'Long inputs: facts in the middle can be missed (Liu and others, 2023, in their tests).', size=15, ha='left', color=BODY)
-    for i, (ic, tx) in enumerate([('clock', 'More tokens: slower, dearer'), ('lock', 'All of it goes to the model')]):
+    for i, (ic, tx) in enumerate([('clock', 'More tokens: slower, costlier'), ('lock', 'All of it goes to the model')]):
         x = 0.1 + i * (w - 0.2) / 2
         s.text(x, 0.2, tx, size=15, ha='left')
     return s
@@ -444,27 +444,27 @@ def lowrank(w, h, **_):
     col = [1, 2, 3, 4]
     row = [1, 2, 3, 4]
     x0, ytop = 1.3, h - 0.95
-    s.text(0.05, h - 0.25, 'A times table: each cell = its row number × its column number', size=17, weight='bold', ha='left')
+    s.text(0.05, h - 0.13, 'A multiplication table: each cell = its row number × its column number', size=17, weight='bold', ha='left')
     for j, v in enumerate(row):
         s.box(x0 + j * cw, ytop + 0.1, cw, ch, str(v), size=17, fill=GOLD, r=0.02)
     for i, v in enumerate(col):
         s.box(x0 - cw - 0.1, ytop - (i + 1) * ch, cw, ch, str(v), size=17, fill=GOLD, r=0.02)
         for j, u in enumerate(row):
             s.box(x0 + j * cw, ytop - (i + 1) * ch, cw, ch, str(v * u), size=17, fill=PALE if (i, j) == (2, 1) else PAPER, r=0.02)
-    s.text(x0 + 4 * cw + 0.15, ytop + 0.35, 'row list A', size=14, color=RED, weight='bold', ha='left')
-    s.text(x0 - cw - 0.1, ytop - 4 * ch - 0.3, 'column list B', size=14, color=RED, weight='bold', ha='left')
+    s.text(x0 + 4 * cw + 0.15, ytop + 0.35, 'row list', size=14, color=RED, weight='bold', ha='left')
+    s.text(x0 - cw - 0.1, ytop - 4 * ch - 0.3, 'column list', size=14, color=RED, weight='bold', ha='left')
     s.text(x0 + 4 * cw + 0.15, ytop - 2.5 * ch, 'row 3, column 2:\n3 × 2 = 6', size=15, ha='left')
     xr = 6.4
     lines = [('16 numbers in the table', False), ('rebuilt from 4 + 4 = 8 numbers', True), ('', False),
-             ('Written B A: the column B times the row A', False), ('The width of B and A is the rank, r.', False), ('Here r = 1.', False)]
+             ('The rank counts the pairs of lists', False), ('(one column list, one row list)', False), ('that are added. Here the rank is 1.', False)]
     for i, (t, b) in enumerate(lines):
         if t:
             s.text(xr, h - 0.85 - 0.45 * i, t, size=16, weight='bold' if b else 'normal', color=RED if b else INK, ha='left')
-    s.text(0.05, 0.25, 'A table built this way is low rank. In LoRA the numbers in B and A are learned in training.', size=15, color=BODY, ha='left')
+    s.text(0.05, 0.25, 'A table built this way is low rank. In LoRA the numbers in the two lists are learned in training.', size=15, color=BODY, ha='left')
     return s
 
 
-# ------------------------------------------------------------------ W' = W + B A on a 4 x 4 example (numbers from demo_runs/s09/check_numbers.py)
+# ------------------------------------------------------------------ new table = original table + update, on a 4 x 4 example (numbers from demo_runs/s09/check_numbers.py)
 @fig('x_t09_lora_small')
 def lora_small(w, h, **_):
     s = Scene(w, h)
@@ -482,30 +482,30 @@ def lora_small(w, h, **_):
                 s.box(x + j * c, ytop - (i + 1) * c, c, c, str(v), size=16, fill=GOLD if (hl and hl(i, j)) else fill, r=0.01)
     xw = 0.1
     grid(xw, W, PALE)
-    s.text(xw + 2 * c, ytop - 4 * c - 0.3, 'W (frozen)', size=15, weight='bold')
+    s.text(xw + 2 * c, ytop - 4 * c - 0.38, 'Original table\n(frozen)', size=15, weight='bold')
     s.text(xw + 4 * c + 0.25, ytop - 2 * c, '+', size=26, weight='bold')
     xb = xw + 4 * c + 0.5
     for i, v in enumerate(B):
         s.box(xb, ytop - (i + 1) * c, c, c, str(v), size=16, fill=GOLD, r=0.01)
-    s.text(xb + c / 2, ytop + 0.3, 'B', size=15, weight='bold', color=RED)
+    s.text(xb + c / 2, ytop - 4 * c - 0.38, 'column\nlist', size=14, weight='bold', color=RED)
     xg = xb + c + 0.1
     for j, v in enumerate(A):
         s.box(xg + j * c, ytop + 0.1, c, c, str(v), size=16, fill=GOLD, r=0.01)
-    s.text(xg + 4 * c + 0.2, ytop + 0.1 + c / 2, 'A', size=15, weight='bold', color=RED)
+    s.text(xg + 4 * c + 0.08, ytop + 0.1 + c / 2, 'row list', size=14, weight='bold', color=RED, ha='left')
     grid(xg, BA)
-    s.text(xg + 2 * c, ytop - 4 * c - 0.3, 'B A', size=15, weight='bold')
+    s.text(xg + 2 * c, ytop - 4 * c - 0.38, 'Update\n(trained)', size=15, weight='bold')
     s.text(xg + 4 * c + 0.25, ytop - 2 * c, '=', size=26, weight='bold')
     xp = xg + 4 * c + 0.55
     grid(xp, Wp, PAPER, hl=lambda i, j: BA[i][j] != 0)
-    s.text(xp + 2 * c, ytop - 4 * c - 0.3, "W\u2032 (after training)", size=15, weight='bold')
+    s.text(xp + 2 * c, ytop - 4 * c - 0.38, 'New table\n(after training)', size=15, weight='bold')
     xt = xp + 4 * c + 0.35
-    notes = ['W: the original table, d rows \u00d7 k columns', 'B: a tall thin table, d \u00d7 r', 'A: a short wide table, r \u00d7 k',
-             'r: the rank, the width of B and A', "W\u2032 = W + B A: the table used after", '', 'Here d = 4, k = 4, r = 1:', 'W has d \u00d7 k = 16 numbers', 'B and A have r(d + k) = 8']
+    notes = ['Original table: 4 rows \u00d7 4 columns, frozen', 'Update: the multiplication table of', 'the column list and row list (rank 1)',
+             'New table = original table + update', '', '', 'Count what is trained:', 'Original table: 16 numbers, frozen', 'The two lists: 4 + 4 = 8, trained']
     for i, t_ in enumerate(notes):
         if t_:
             s.text(xt, h - 0.3 - 0.38 * i, t_, size=15, ha='left', weight='bold' if i >= 6 else 'normal', color=RED if i == 8 else INK)
-    s.text(0.1, 0.55, 'B A is a times table of B and A: row 3 is 2 \u00d7 (1, 0, 0, 1) = (2, 0, 0, 2).', size=15, ha='left')
-    s.text(0.1, 0.18, 'Add cell by cell: row 3 of W\u2032 is (0, 2, 1, 1) + (2, 0, 0, 2) = (2, 2, 1, 3). Gold: the cells that changed.', size=15, ha='left', color=BODY)
+    s.text(0.1, 0.55, 'The update is the multiplication table of the two lists: row 3 is 2 \u00d7 (1, 0, 0, 1) = (2, 0, 0, 2).', size=15, ha='left')
+    s.text(0.1, 0.18, 'Add cell by cell: row 3 of the new table is (0, 2, 1, 1) + (2, 0, 0, 2) = (2, 2, 1, 3). Gold: the cells that changed.', size=15, ha='left', color=BODY)
     return s
 
 
@@ -514,15 +514,15 @@ def lora_small(w, h, **_):
 def lora_peek(w, h, **_):
     s = Scene(w, h)
     rows = [['In each of 12 blocks', 'Size', 'Count', 'Trained?'],
-            ['W, one weight table', 'd × k = 768 × 2,304', '1,769,472', 'Frozen'],
-            ['B (tall, thin)', 'd × r = 768 × 8', '6,144', 'Yes'],
-            ['A (short, wide)', 'r × k = 8 × 2,304', '18,432', 'Yes'],
-            ['B and A together', 'r(d + k) = 8 × 3,072', '24,576', 'Yes']]
+            ['Original weight table', '768 rows × 2,304 columns', '1,769,472', 'Frozen'],
+            ['8 column lists', '8 × 768', '6,144', 'Yes'],
+            ['8 row lists', '8 × 2,304', '18,432', 'Yes'],
+            ['The update: both together', '6,144 + 18,432', '24,576', 'Yes']]
     cw = [3.3, 3.6, 1.9, 1.5]
     rh = 0.5
     s.table(0.05, h - 0.05, cw, rh, rows, size=16, hl_cells={(4, 2): GOLD}, align=['left', 'left', 'center', 'center'])
     y = h - 0.05 - 5 * rh - 0.4
     s.text(0.1, y, 'All 12 blocks: 12 × 24,576 = 294,912 trained weights', size=18, weight='bold', ha='left')
     s.text(0.1, y - 0.45, 'Share of GPT-2: 294,912 ÷ 124,439,808 = 0.0024, about 0.24 percent', size=18, weight='bold', ha='left', color=RED)
-    s.text(0.1, 0.2, 'd = 768 rows, k = 2,304 columns as stored in GPT-2; r = 8. Matches the recorded run: trainable 294,912.', size=14, ha='left', color=BODY)
+    s.text(0.1, 0.2, 'Rank 8: eight pairs of lists, added together. Sizes as stored in GPT-2. Matches the recorded run: trainable 294,912.', size=14, ha='left', color=BODY)
     return s

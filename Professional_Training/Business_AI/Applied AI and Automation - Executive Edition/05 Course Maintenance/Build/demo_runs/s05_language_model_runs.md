@@ -121,3 +121,13 @@ Matrix (row = the word looking, column = earlier word, each row sums to 1):
 | she|0.39|0.26|0.01|0.01|0.04|0.01|0.01|0.21|0.03|0.03|0.00|0.00|
 | needed|0.16|0.10|0.01|0.00|0.04|0.01|0.00|0.10|0.07|0.46|0.04|0.00|
 | it|0.05|0.01|0.00|0.01|0.85|0.02|0.01|0.01|0.01|0.00|0.01|0.02|
+## The word "bank": one token, two meanings (added 20 November 2026)
+Run: `python demo_runs/s05/bank_run.py` (GPT-2 small, transformers 5.x, one run; output in `demo_runs/s05/bank_results.json`). Four invented sentences ending in " bank"; in all four the last token id is 3331. Cosine similarity of the 768 numbers of " bank":
+
+| Pair | Input to block 1 | After block 6 | After block 12 |
+|---|---|---|---|
+| river 1, river 2 | 0.9982 | 0.9758 | 0.9986 |
+| money 1, money 2 | 1.0000 | 0.9094 | 0.9971 |
+| river 2, money 1 (on the slide) | 1.0000 | 0.7529 | 0.9912 |
+
+Note for the lecturer: the slide shows the halfway point (after block 6), where the gap is clearest. After the last block all pairs are near 0.99 again; I did not investigate why. The other pairs are in the JSON file.

@@ -104,7 +104,7 @@ def families(w, h, **_):
     s = Scene(w, h)
     cols = [('cloud', 'Hosted assistant', 'You use it through the maker\'s service. Your text travels to their computers.', 'Examples: Claude, ChatGPT, Gemini', 'Check: terms, data settings, results on your task'),
             ('folder', 'Open-weights model', 'You can download the files of learned parameters and run them yourself.', 'Examples: GPT-2 (MIT), Qwen2.5 and Mixtral (Apache-2.0)', 'Check: licence, size, model card'),
-            ('laptop', 'Small language model', 'A language model with a few billion parameters or fewer, small enough for your own machine. Weaker, and private.', 'Example: Qwen2.5-1.5B-Instruct, used today', 'Check: it on your own sample')]
+            ('laptop', 'Small language model', 'A language model with a few billion parameters or fewer, small enough for your own machine. Weaker, and private.', 'Example: Qwen2.5-1.5B-Instruct, used today', 'Check: quality on your own sample')]
     pw = (w - 0.4) / 3
     for i, (ic, hd, a, b, c) in enumerate(cols):
         x0 = i * (pw + 0.2)
@@ -137,8 +137,8 @@ def moe(w, h, **_):
             s.arrow(w / 2 + (-0.5 if i == chosen[0] else 0.5), h - 1.9, x + bw / 2, y + 0.85, color=RED, lw=2.4)
             put(s, x + bw / 2 + (-0.55 if i == chosen[0] else 0.55), y + 1.3, 'g = %.2f' % gates[i], size=15, weight='bold', color=RED)
     mt(s, 0.2, 0.98, r'Formula:  $y = \sum_{i \in \mathrm{chosen}} g_i(x)\, E_i(x)$', size=18, ha='left')
-    put(s, 0.2, 0.55, 'Toy: expert outputs 4 and 8, so y = 0.65 x 4 + 0.35 x 8 = 5.4', size=15, weight='bold', ha='left')
-    put(s, 0.2, 0.2, 'g = router gate weight (toy), E = expert output. Only the chosen two are added.', size=14, ha='left', color=BODY)
+    put(s, 0.2, 0.55, 'Illustration: expert outputs 4 and 8, so y = 0.65 x 4 + 0.35 x 8 = 5.4', size=15, weight='bold', ha='left')
+    put(s, 0.2, 0.2, 'g = router gate weight (illustrative), E = expert output. Only the chosen two are added.', size=14, ha='left', color=BODY)
     return s
 
 
@@ -277,7 +277,7 @@ def two_answers(w, h, **_):
 def scorecard(w, h, **_):
     s = Scene(w, h)
     cols = ['Claude\n(1 run)', 'Qwen 1.5B\ngreedy', 'Qwen 1.5B\nsample 1', 'Qwen 1.5B\nsample 2']
-    rows = [('Label: product quality (my call)', [1, 0, 0, 0]), ('Sum 1,560,000 correct', [1, 1, 1, 1]), ('Reply within 70 words', [1, 0, 0, 0]),
+    rows = [('Label: product quality (my judgement)', [1, 0, 0, 0]), ('Sum 1,560,000 correct', [1, 1, 1, 1]), ('Reply within 70 words', [1, 0, 0, 0]),
             ('Invents nothing the company never said', [1, 0, 0, 0]), ('Says what it cannot confirm', [1, 0, 0, 0])]
     lw = 4.6
     cw = (w - lw - 0.2) / 4
@@ -400,13 +400,13 @@ def avgloss(w, h, **_):
     ws = [1.0, 2.2, 2.2, 1.9]
     xs = _cols(0.05, ws)
     top = h - 0.1
-    _cell_row(s, xs, ws, top - 0.75, 0.75, ['Token', 'True next token', 'p the model gave it', 'loss = −ln p'], size=15, bold=(0, 1, 2, 3), fills=[PALE] * 4)
+    _cell_row(s, xs, ws, top - 0.75, 0.75, ['Token', 'True next token', 'Probability it got', 'Loss'], size=15, bold=(0, 1, 2, 3), fills=[PALE] * 4)
     names = [('1', 'days (Session 5)'), ('2', 'a full stop'), ('3', 'The')]
     for i, ((n, tok), p, l) in enumerate(zip(names, ps, ls)):
         y = top - 0.75 - (i + 1) * 0.6
         _cell_row(s, xs, ws, y, 0.6, [n, tok, '%.2f' % p, '%.2f' % l], size=17, bold=(3,), fills=[PAPER, PAPER, PAPER, GOLD])
     put(s, 0.05, 0.75, 'Token 1 is the recorded Session 5 number. Tokens 2 and 3 are an illustration.', size=14, ha='left', color=MUTE)
-    put(s, 0.05, 0.3, 'Low p (an unsure model) gives a high loss. p = 1 gives loss 0.', size=15, ha='left', color=BODY)
+    put(s, 0.05, 0.3, 'A low probability (an unsure model) gives a high loss. A probability of 1 gives loss 0.', size=15, ha='left', color=BODY)
     x1 = 7.75
     s.box(x1, 0.1, w - x1 - 0.05, h - 0.2, '', fill=PAPER, edge=INK, lw=1.6)
     put(s, x1 + 0.2, h - 0.5, 'Average loss, step by step', size=17, weight='bold', color=RED, ha='left')
@@ -420,22 +420,24 @@ def avgloss(w, h, **_):
 
 @fig('x_t06_lossformula')
 def lossformula(w, h, **_):
+    """The average loss as a four-step recipe in words (no symbols), with three reference values."""
     s = Scene(w, h)
-    mt(s, w / 2, h - 0.55, r'$L \;=\; -\,\frac{1}{N}\;\sum_{t=1}^{N}\; \ln\, p_t$', size=26, ha='center')
-    parts = [(r'$p_t$', 'The probability the model gave to the true token number t, given the tokens before it. t counts the tokens: t = 1 is the first.'),
-             (r'$-\ln\, p_t$', 'The loss for one token, as in Session 5. Minus ln makes it positive.'),
-             (r'$\sum_{t=1}^{N}$', 'Add up: one term for each token, from the first to the last.'),
-             (r'$1/N$', 'Divide by N, the number of tokens. That makes the sum an average.')]
+    put(s, w / 2, h - 0.3, 'Average loss = all the token losses added up ÷ the number of tokens', size=19, weight='bold')
+    parts = [('1  Probability', 'For each token, take the probability the model gave to the true next token.'),
+             ('2  Loss', 'Turn it into a loss, as in Session 5: the lower the probability, the higher the loss.'),
+             ('3  Add', 'Add the losses of all the tokens, from the first to the last.'),
+             ('4  Divide', 'Divide by the number of tokens. That turns the total into an average.')]
     n = len(parts)
     g = 0.15
     pw = (w - 0.1 - g * (n - 1)) / n
     for i, (a, b) in enumerate(parts):
         x = 0.05 + i * (pw + g)
-        s.box(x, 0.95, pw, 2.15, '', fill=PAPER, edge=INK, lw=1.4)
-        mt(s, x + pw / 2, 2.7, a, size=19, color=RED)
-        put(s, x + pw / 2, 1.75, wrap(b, pw - 0.3, 15), size=15)
-    put(s, w / 2, 0.55, 'Our example: N = 3, so L = (1.71 + 0.69 + 1.39) ÷ 3 = 1.26.', size=17, weight='bold')
-    put(s, w / 2, 0.15, 'In pretraining N is billions of tokens. Industry name: cross-entropy loss.', size=15, color=BODY)
+        s.box(x, 1.2, pw, 1.95, '', fill=PAPER, edge=INK, lw=1.4)
+        put(s, x + pw / 2, 2.8, a, size=17, weight='bold', color=RED)
+        put(s, x + pw / 2, 1.9, wrap(b, pw - 0.3, 15), size=15)
+    put(s, w / 2, 0.8, 'Our three tokens: (1.71 + 0.69 + 1.39) ÷ 3 = 1.26. Pretraining does the same over billions of tokens.', size=16, weight='bold')
+    put(s, w / 2, 0.42, 'For scale: always confident and right gives 0. A blind guess over all 50,257 GPT-2 tokens gives 10.82.', size=15, color=BODY)
+    put(s, w / 2, 0.1, 'Industry name: cross-entropy loss.', size=15, color=BODY)
     return s
 
 
@@ -451,22 +453,22 @@ def perplexity(w, h, **_):
         s.box(x, h - 1.65, 0.75, 0.8, '', fill=GOLD if k == 0 else PALE, lw=1.2)
         put(s, x + 0.375, h - 1.25, '25%', size=15, weight='bold')
         put(s, x + 0.375, h - 1.95, wd, size=14, color=BODY)
-    put(s, 0.25, 1.6, 'loss each time = −ln 0.25 = 1.39', size=15, ha='left')
-    put(s, 0.25, 1.15, 'average loss L = 1.39', size=15, ha='left')
-    mt(s, 0.25, 0.6, r'$e^{1.39} = 4.0$', size=19, ha='left')
+    put(s, 0.25, 1.6, 'loss each time = 1.39', size=15, ha='left')
+    put(s, 0.25, 1.15, 'so the average loss = 1.39', size=15, ha='left')
+    put(s, 0.25, 0.6, 'e raised to 1.39 = 4.0', size=17, weight='bold', ha='left')
     # panel 2: perplexity
     x2 = 4.05
     s.box(x2, 0.1, pw, h - 0.2, '', fill=PAPER, edge=INK, lw=1.6)
-    put(s, x2 + pw / 2, h - 0.45, 'Perplexity undoes the ln', size=17, weight='bold', color=RED)
-    mt(s, x2 + pw / 2, h - 1.15, r'$\mathrm{perplexity} = e^{L}$', size=22, ha='center')
-    put(s, x2 + 0.2, h - 2.0, wrap('e to the power undoes ln, as e did in softmax (Session 5).', pw - 0.4, 15) + '\n' + wrap('A blind guess among 4 words: perplexity 4.', pw - 0.4, 15), size=15, ha='left')
-    mt(s, x2 + 0.2, 0.95, r'Our text: $L = 1.26$, $e^{1.26} \approx 3.5$', size=16, ha='left')
+    put(s, x2 + pw / 2, h - 0.45, 'From a loss back to a count', size=17, weight='bold', color=RED)
+    put(s, x2 + pw / 2, h - 1.15, 'Perplexity = e raised to\nthe average loss', size=17, weight='bold')
+    put(s, x2 + 0.2, h - 2.2, wrap('e is about 2.72 (Session 5). The loss rule is built on e, so raising e to the loss gives back a count.', pw - 0.4, 15), size=15, ha='left')
+    put(s, x2 + 0.2, 0.95, 'Ours: e raised to 1.26 is about 3.5', size=15, ha='left')
     put(s, x2 + 0.2, 0.45, 'As unsure as 3.5 equal words', size=15, weight='bold', ha='left')
     # panel 3: how to read it
     x3 = 8.05
     s.box(x3, 0.1, w - x3 - 0.05, h - 0.2, '', fill=PAPER, edge=INK, lw=1.6)
     put(s, x3 + (w - x3) / 2, h - 0.45, 'How to read it', size=17, weight='bold', color=RED)
-    rows = [('1', 'always sure and right'), ('3.5', 'our three tokens'), ('50,257', 'blind guess over all GPT-2 tokens')]
+    rows = [('1', 'always confident and right'), ('3.5', 'our three tokens'), ('50,257', 'blind guess over all GPT-2 tokens')]
     for i, (a, b) in enumerate(rows):
         y = h - 1.25 - i * 0.85
         s.box(x3 + 0.15, y - 0.3, 1.2, 0.6, a, size=16, weight='bold', fill=GOLD if i == 1 else PALE, r=0.03)
@@ -486,8 +488,8 @@ def posttrain(w, h, **_):
         put(s, xs[j] + 0.1, top - 0.3, t, size=17, weight='bold', ha='left')
     s.line(0.05, top - 0.6, w - 0.05, top - 0.6, color=INK, lw=2)
     rows = [('Pretraining', 'Raw text, billions of tokens, nobody labels it', 'Weights learn to continue any text', PALE, 'book'),
-            ('Supervised fine-tuning (SFT)', 'Instructions, each with a good answer written by a person', 'Same weights nudged so the model writes answers like those', GOLD, 'pen'),
-            ('Preference tuning, e.g. RLHF', 'A prompt, two answers, and which one a person preferred', 'Same weights nudged towards answers people prefer', GOLD, 'check')]
+            ('Supervised fine-tuning (SFT)', 'Instructions, each with a good answer written by a person', 'Same weights adjusted so the model writes answers like those', GOLD, 'pen'),
+            ('Preference tuning, e.g. RLHF', 'A prompt, two answers, and which one a person preferred', 'Same weights adjusted towards answers people prefer', GOLD, 'check')]
     rh = (top - 0.6 - 0.1) / 3
     for i, (a, b, c, f, ic) in enumerate(rows):
         y = top - 0.6 - (i + 1) * rh
@@ -506,12 +508,12 @@ def sft(w, h, **_):
     put(s, 0.25, h - 0.95, wrap('Instruction: Write a one-line thank-you to a colleague who covered my shift.', w - 0.5, 16), size=16, ha='left')
     put(s, 0.25, h - 1.7, wrap('Answer written by a person: Thank you for covering my shift on Friday. I owe you one.', w - 0.5, 16), size=16, ha='left', weight='bold')
     put(s, 0.05, h - 2.55, 'Same next-token loss, counted on the answer tokens', size=16, weight='bold', ha='left')
-    ws = [2.1, 2.6, 2.8]
+    ws = [1.5, 3.0, 3.0]
     xs = _cols(0.05, ws)
     yb = h - 3.55
-    _cell_row(s, xs, ws, yb, 0.55, ['First token', 'p before SFT', 'p after SFT'], size=15, bold=(0, 1, 2), fills=[PALE] * 3)
-    _cell_row(s, xs, ws, yb - 0.55, 0.55, ['Thank', '0.05, loss 3.00', '0.60, loss 0.51'], size=16, fills=[PAPER, PAPER, GOLD])
-    put(s, 0.05, 0.25, 'Illustration numbers: loss = −ln p, as in Session 5.', size=14, ha='left', color=MUTE)
+    _cell_row(s, xs, ws, yb, 0.55, ['First token', 'Before SFT', 'After SFT'], size=15, bold=(0, 1, 2), fills=[PALE] * 3)
+    _cell_row(s, xs, ws, yb - 0.55, 0.55, ['Thank', 'probability 0.05, loss 3.00', 'probability 0.60, loss 0.51'], size=16, fills=[PAPER, PAPER, GOLD])
+    put(s, 0.05, 0.25, 'Illustration numbers. A higher probability gives a lower loss, as in Session 5.', size=14, ha='left', color=MUTE)
     return s
 
 
@@ -542,8 +544,8 @@ def rlhf(w, h, **_):
     x3 = 2 * (pw + 0.25) - 0.05
     s.box(x3, 0.1, w - x3 - 0.05, h - 0.2, '', fill=PAPER, edge=INK, lw=1.6)
     put(s, x3 + 0.2, h - 0.4, '3  Reinforcement learning', size=16, weight='bold', color=RED, ha='left')
-    steps = ['The model writes an answer', 'The reward model scores it', 'Weights nudged towards high scores']
-    steps = ['The model writes\nan answer', 'The reward model\nscores it', 'Weights nudged\ntowards high scores']
+    steps = ['The model writes an answer', 'The reward model scores it', 'Weights adjusted towards high scores']
+    steps = ['The model writes\nan answer', 'The reward model\nscores it', 'Weights adjusted\ntowards high scores']
     for i, t in enumerate(steps):
         y = h - 1.3 - i * 0.95
         s.box(x3 + 0.2, y - 0.36, w - x3 - 0.45, 0.72, t, size=15, fill=GOLD if i == 2 else PALE, lw=1.2)
@@ -595,21 +597,20 @@ def moe_gate(w, h, **_):
     # 2 softmax of the two
     x2 = 3.15
     s.line(x2 - 0.1, 0.1, x2 - 0.1, h - 0.1, color=HAIR, lw=1)
-    put(s, x2 + 0.1, h - 0.25, '2  Softmax of the two (Session 5)', size=16, weight='bold', color=RED, ha='left')
-    mt(s, x2 + 0.1, h - 0.9, r'$e^{1.2} = 3.32 \qquad e^{0.6} = 1.82$', size=17, ha='left')
-    put(s, x2 + 0.1, h - 1.5, 'Total: 3.32 + 1.82 = 5.14', size=16, ha='left')
-    put(s, x2 + 0.1, h - 2.15, 'Gate weight g₂ = 3.32 ÷ 5.14 = 0.65', size=16, weight='bold', ha='left')
-    put(s, x2 + 0.1, h - 2.7, 'Gate weight g₆ = 1.82 ÷ 5.14 = 0.35', size=16, weight='bold', ha='left')
-    put(s, x2 + 0.1, 0.65, 'The two gate weights add up to 1.', size=15, ha='left', color=BODY)
+    put(s, x2 + 0.1, h - 0.25, '2  The three softmax steps (Session 5)', size=16, weight='bold', color=RED, ha='left')
+    put(s, x2 + 0.1, h - 0.9, 'Raise e to each: 1.2 gives 3.32, 0.6 gives 1.82', size=15, ha='left')
+    put(s, x2 + 0.1, h - 1.5, 'Add them: 3.32 + 1.82 = 5.14', size=16, ha='left')
+    put(s, x2 + 0.1, h - 2.15, 'Divide. E2: 3.32 ÷ 5.14 = 0.65', size=16, weight='bold', ha='left')
+    put(s, x2 + 0.1, h - 2.7, 'Divide. E6: 1.82 ÷ 5.14 = 0.35', size=16, weight='bold', ha='left')
+    put(s, x2 + 0.1, 0.65, 'Gate weights: 65% + 35% = 100%', size=15, ha='left', color=BODY)
     # 3 blend
     x3 = 7.75
     s.line(x3 - 0.1, 0.1, x3 - 0.1, h - 0.1, color=HAIR, lw=1)
     put(s, x3 + 0.1, h - 0.25, '3  Blend the expert outputs', size=16, weight='bold', color=RED, ha='left')
     put(s, x3 + 0.1, h - 0.9, 'E2 outputs 4, E6 outputs 8', size=16, ha='left')
-    put(s, x3 + 0.1, h - 1.5, 'y = 0.65 × 4 + 0.35 × 8', size=17, ha='left')
-    put(s, x3 + 0.1, h - 2.05, '   = 2.6 + 2.8 = 5.4', size=17, weight='bold', ha='left')
-    s.box(x3 + 0.1, 0.45, w - x3 - 0.2, 0.75, '', fill=GOLD, lw=1.4)
-    mt(s, x3 + 0.1 + (w - x3 - 0.2) / 2, 0.82, r'$y = g_2 E_2 + g_6 E_6$', size=19, ha='center')
+    put(s, x3 + 0.1, h - 1.5, '0.65 × 4 + 0.35 × 8', size=17, ha='left')
+    put(s, x3 + 0.1, h - 2.05, '= 2.6 + 2.8 = 5.4', size=17, weight='bold', ha='left')
+    s.box(x3 + 0.1, 0.35, w - x3 - 0.2, 0.95, 'Output = each expert output ×\nits gate weight, added up', size=15, weight='bold', fill=GOLD, lw=1.4)
     return s
 
 
@@ -713,4 +714,28 @@ def settings(w, h, **_):
         _cell_row(s, xs, ws, y, 0.68, [a, b, c], size=17, bold=(2,), fills=[PAPER, PAPER, GOLD if i == 2 else PAPER])
     put(s, 0.05, 0.75, 'Same model, same questions, three scores. Illustration numbers.', size=16, weight='bold', ha='left', color=RED)
     put(s, 0.05, 0.3, 'Compare two scores only when the settings match: prompt, examples, tries, date.', size=15, ha='left', color=BODY)
+    return s
+
+
+# ---------------------------------------------------------------------------------------------------------------- the exact task text (shown on the slide, no file opened in class)
+@fig('x_t06_task')
+def task_text(w, h, **_):
+    """The task both assistants received, verbatim from demo_runs/s06/prompts/comparison_task.txt."""
+    s = Scene(w, h)
+    paras = [p.strip() for p in (RUN / 'prompts' / 'comparison_task.txt').read_text().strip().split('\n\n')]
+    assert len(paras) == 3 and paras[1].startswith('"Good morning') and paras[2].startswith('Do three things:'), paras
+    size = 14
+    intro = wrap(paras[0], w - 0.3, size)
+    msg = wrap(paras[1], w - 0.7, size)
+    todo = '\n'.join(wrap(l, w - 0.3, size) for l in paras[2].split('\n'))
+    lh = size * 1.15 / 72 * 1.08
+    n1, n2, n3 = intro.count('\n') + 1, msg.count('\n') + 1, todo.count('\n') + 1
+    gap = (h - (n1 + n2 + n3) * lh - 0.3) / 4
+    y = h - gap
+    put(s, 0.15, y - n1 * lh / 2, intro, size=size, ha='left', weight='bold')
+    y -= n1 * lh + gap
+    s.box(0.1, y - n2 * lh - 0.15, w - 0.2, n2 * lh + 0.3, '', fill=PALE, edge=INK, lw=1.4)
+    put(s, 0.35, y - n2 * lh / 2, msg, size=size, ha='left')
+    y -= n2 * lh + 0.3 + gap
+    put(s, 0.15, y - n3 * lh / 2, todo, size=size, ha='left')
     return s
