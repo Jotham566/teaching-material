@@ -49,12 +49,14 @@ def main():
             pro.append((WD[dd.strip()], mins(s_), mins(e_)))
     hol = {dt.date.fromisoformat(x) for x in a.holidays.split(',') if x}
     teach_on = {dt.date.fromisoformat(x) for x in a.teach_on.split(',') if x}
-    data = {}
+    data = []  # one entry per track calendar; personal copies (with a learner name) are skipped
     for f in sorted((CAMP / 'student_calendars' / 'data').glob('KLAi_*_Study_Calendar_*.json')):
         j = json.loads(f.read_text())
-        data[j['track']] = j['rows']
+        if j.get('learner'):
+            continue
+        data.append((j['track'], j['rows']))
     items = []  # (date, start, end, track, label, where)
-    for track, rows in data.items():
+    for track, rows in data:
         for r in rows:
             if r['kind'] == 'spare':
                 continue

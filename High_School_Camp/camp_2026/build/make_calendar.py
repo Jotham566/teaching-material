@@ -90,6 +90,7 @@ def main():
     ap.add_argument('--lab-time', default='14:00-16:00', help='online lab (ML)')
     ap.add_argument('--out', default=str(CAMP / 'student_calendars'))
     ap.add_argument('--name', default='')
+    ap.add_argument('--move', action='append', default=[], help='CODE=YYYY-MM-DD, e.g. ML04=2026-12-09: one session on a new date (personal calendars)')
     a = ap.parse_args()
     track = a.track
     start = dt.date.fromisoformat(a.start)
@@ -131,6 +132,12 @@ def main():
             if d != orig:
                 moved.append((orig, d))
             rows.append(dict(date=d.isoformat(), kind='lab', code=f'F{k + 1:02d}', title=lab['title'], build=LAB_BUILD[k], where='online', time=a.lab_time, timeText=time_text(a.lab_time)))
+    for mv in a.move:
+        code, newd = mv.split('=', 1)
+        hits = [r_ for r_ in rows if r_['code'] == code]
+        if len(hits) != 1:
+            sys.exit(f'--move {code}: no single session with that code')
+        hits[0]['date'] = dt.date.fromisoformat(newd).isoformat()
     rows.sort(key=lambda r: (r['date'], r['kind'] != 'core'))
     # weeks
     weeks = []

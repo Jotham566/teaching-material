@@ -1,0 +1,134 @@
+{
+ "track": "DA Schools",
+ "learner": "",
+ "rows": [
+  {
+   "date": "2026-12-07",
+   "kind": "core",
+   "code": "S01",
+   "time": "09:00-15:00",
+   "where": "person",
+   "timeText": "9 am to 3 pm"
+  },
+  {
+   "date": "2026-12-09",
+   "kind": "core",
+   "code": "S02",
+   "time": "09:00-15:00",
+   "where": "person",
+   "timeText": "9 am to 3 pm"
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "core",
+   "code": "S03",
+   "time": "09:00-15:00",
+   "where": "person",
+   "timeText": "9 am to 3 pm"
+  },
+  {
+   "date": "2026-12-16",
+   "kind": "core",
+   "code": "S04",
+   "time": "09:00-15:00",
+   "where": "person",
+   "timeText": "9 am to 3 pm"
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "core",
+   "code": "S05",
+   "time": "09:00-15:00",
+   "where": "person",
+   "timeText": "9 am to 3 pm"
+  },
+  {
+   "date": "2027-01-04",
+   "kind": "core",
+   "code": "S06",
+   "time": "16:30-18:30",
+   "where": "online",
+   "timeText": "4:30 to 6:30 pm"
+  },
+  {
+   "date": "2027-01-06",
+   "kind": "core",
+   "code": "S07",
+   "time": "09:00-15:00",
+   "where": "hub",
+   "timeText": "9 am to 3 pm"
+  },
+  {
+   "date": "2027-01-07",
+   "kind": "core",
+   "code": "S08",
+   "time": "16:30-18:30",
+   "where": "online",
+   "timeText": "4:30 to 6:30 pm"
+  },
+  {
+   "date": "2027-01-11",
+   "kind": "core",
+   "code": "S09",
+   "time": "16:30-18:30",
+   "where": "online",
+   "timeText": "4:30 to 6:30 pm"
+  },
+  {
+   "date": "2027-01-13",
+   "kind": "core",
+   "code": "S10",
+   "time": "09:00-15:00",
+   "where": "hub",
+   "timeText": "9 am to 3 pm"
+  },
+  {
+   "date": "2027-01-14",
+   "kind": "core",
+   "code": "S11",
+   "time": "16:30-18:30",
+   "where": "online",
+   "timeText": "4:30 to 6:30 pm"
+  },
+  {
+   "date": "2027-01-18",
+   "kind": "core",
+   "code": "S12",
+   "time": "16:30-18:30",
+   "where": "online",
+   "timeText": "4:30 to 6:30 pm"
+  },
+  {
+   "date": "2027-01-20",
+   "kind": "core",
+   "code": "S13",
+   "time": "09:00-15:00",
+   "where": "hub",
+   "timeText": "9 am to 3 pm"
+  },
+  {
+   "date": "2027-01-21",
+   "kind": "core",
+   "code": "S14",
+   "time": "16:30-18:30",
+   "where": "online",
+   "timeText": "4:30 to 6:30 pm"
+  },
+  {
+   "date": "2027-01-25",
+   "kind": "core",
+   "code": "S15",
+   "time": "16:30-18:30",
+   "where": "online",
+   "timeText": "4:30 to 6:30 pm"
+  },
+  {
+   "date": "2027-01-27",
+   "kind": "core",
+   "code": "S16",
+   "time": "09:00-15:00",
+   "where": "demo",
+   "timeText": "9 am to 3 pm"
+  }
+ ]
+}
