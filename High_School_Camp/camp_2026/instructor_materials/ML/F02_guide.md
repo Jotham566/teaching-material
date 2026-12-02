@@ -19,7 +19,7 @@ Week 2, fourth teaching day. Complete ML06 first.
 
 ## Learn the idea
 
-A scalar is one number. A vector is an ordered group of numbers, and the order gives each number its meaning: [40, 2] could be a home with an area of 40 square metres and 2 rooms. A plain Python list can hold a vector, but adding two lists joins them. NumPy arrays calculate element by element. np.array makes an array and its shape tells how many numbers it holds.
+A scalar is one number. A vector is an ordered group of numbers, and the order gives each number its meaning: [40, 2] could be a home with an area of 40 square metres and 2 rooms. A plain Python list can hold a vector, but adding two lists joins them. NumPy arrays calculate element by element. np.array makes an array and its shape tells how many numbers it holds. shape has no brackets after it: it is an attribute, a fact stored with the array. sum() has brackets: it is a method, an action the array carries out. The round brackets around (2,) hold a tuple, a fixed group of values. pandas tables and scikit-learn models use attributes and methods in the same way.
 
 ## Start on paper
 
@@ -39,9 +39,10 @@ added = home_array + np.array([10, 1])
 doubled = home_array * 2
 print(added)
 print(doubled)
+print(home_array.sum())
 ```
 
-Run it, then compare: 2, then [40, 2, 10, 1] (the lists are joined), then (2,), then [50  3] and [80  4] (calculated one by one).
+Run it, then compare: 2, then [40, 2, 10, 1] (the lists are joined), then (2,), then [50  3] and [80  4] (calculated one by one), then 42 from the sum() method.
 
 ## Your turn
 

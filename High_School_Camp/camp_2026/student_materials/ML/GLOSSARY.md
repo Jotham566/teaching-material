@@ -133,7 +133,7 @@ Every word in the course, with the session where it first appears. This list is 
 | train and test split | Divide the rows into homes to learn from and homes to try the model on. | One pile to practise on and one pile kept for trying it out. | ML15 |
 | training data | The examples the model learns from. | The worked examples in a recipe book. | ML13 |
 | training only | Fit anything only on the training part. | Practising only with your own pile of examples. | ML20 |
-| type | The kind of value: integer, float or string. | Knowing whether a box holds pens or juice. | ML02 |
+| type | The kind of value: integer, float, string or Boolean (True or False). | Knowing whether a box holds pens or juice. | ML02 |
 | validation error | The average miss on validation rows. | The score from a trial run. | ML21 |
 | validation records | Held-out rows used to choose between models. | A trial run used to decide which plan to follow. | ML17 |
 | validation score | A score on held-out rows used to choose between models. | A trial run. | ML18 |

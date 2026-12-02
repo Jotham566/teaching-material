@@ -25,19 +25,19 @@ Online version: 90 minutes live (5 minutes welcome, camera and sound check, and 
 
 ### ML02. Values, names and types
 
-By the end: you can create whole numbers, decimals and text, and predict what happens when a name is given a new value.
+By the end: you can create whole numbers, decimals, text and True or False values, join text, print a sentence with an f-string, and predict what happens when a name is given a new value.
 
-Exercise and build log entry: Create a decimal price of 2500.5 and a quantity of 2. Print the total. Write one sentence on why "2500.5" with quotation marks is different.
+Exercise and build log entry: A tuck shop sells exercise books. Store the item "Exercise book", a price of 1500, a quantity of 4 and in_stock as True. Print the total, the type of each of the four values, and one sentence made with an f-string, such as 4 x Exercise book = 6000 shillings. Change the quantity to 6, recalculate and print the sentence again. Write one sentence on why "1500" with quotation marks is different from 1500.
 
-Online version: 90 minutes live (5 minutes recall, 35 minutes Block A (Names point to values), 5 minutes break away from the screen, 35 minutes Block B (A name keeps its value until you change it), 10 minutes close). After class, about an hour: the Modify steps and the Make task above, sent by the route the organiser sets.
+Online version: 90 minutes live (5 minutes recall, 35 minutes Block A (Four kinds of value), 5 minutes break away from the screen, 35 minutes Block B (A name keeps its value until you change it), 10 minutes close). After class, about an hour: the Modify steps and the Make task above, sent by the route the organiser sets.
 
 ### ML03. Arithmetic, converting text and reading errors
 
-By the end: you can calculate with the five basic operators, turn text into a number, and find the line an error points to.
+By the end: you can calculate with Python's arithmetic operators, convert between text and numbers, round a result, and find the line an error points to.
 
-Exercise and build log entry: Convert "12.5" to a number and calculate the price of four items. Predict the answer before you run it. Explain why nobody can divide by zero.
+Exercise and build log entry: A learner has UGX 25000. An exercise book costs UGX 3500, and the price arrives as the text "3500". Convert it with int, then work out how many books she can buy with // and her change with %. Print one sentence with an f-string, such as 7 books and 500 shillings change. Predict both numbers before you run. Then explain why nobody can divide by zero.
 
-Online version: 90 minutes live (5 minutes recall, 35 minutes Block A (The basic operators), 5 minutes break away from the screen, 35 minutes Block B (Text becomes a number), 10 minutes close). After class, about an hour: the Modify steps and the Make task above, sent by the route the organiser sets.
+Online version: 90 minutes live (5 minutes recall, 35 minutes Block A (The arithmetic operators), 5 minutes break away from the screen, 35 minutes Block B (Text becomes a number, and a number becomes text), 10 minutes close). After class, about an hour: the Modify steps and the Make task above, sent by the route the organiser sets.
 
 
 ## Week 2. Python you need (badge: Python You Need): sessions 04 to 06
@@ -50,25 +50,25 @@ Lab: ML06 then F02, Lists, vectors and NumPy arrays.
 
 ### ML04. Decisions and a hand-written flower rule
 
-By the end: you can write an if, elif and else decision, test it at its boundary, and count how often a simple rule is right.
+By the end: you can write an if, elif and else decision, combine questions with and, or and not, test a rule at its boundary, and count how often a simple rule is right.
 
-Exercise and build log entry: A ticket costs UGX 5000. Write a decision that prints Buy when the budget is at least 5000 and Save otherwise. Test 4999, 5000 and 5001. Then say how many of the eight flowers your flower rule names correctly.
+Exercise and build log entry: A ticket costs UGX 5000. Write a decision that prints Buy when the budget is at least 5000 and seats_left is more than 0, and Save otherwise. Test budgets of 4999, 5000 and 5001 with 3 seats left, then 5001 with 0 seats left. Then say how many of the eight flowers your flower rule names correctly.
 
 Online version: 90 minutes live (5 minutes recall, 35 minutes Block A (A decision with if and else), 5 minutes break away from the screen, 35 minutes Block B (A rule that names a flower), 10 minutes close). After class, about an hour: the Modify steps and the Make task above, sent by the route the organiser sets.
 
 ### ML05. Lists, dictionaries and loops
 
-By the end: you can read a list position and a dictionary key, and trace a loop that adds up values.
+By the end: you can read a list position, a slice and a dictionary key, add to a list with append, and trace a loop that adds up values and builds a new list.
 
-Exercise and build log entry: Make the list [2, 4, 6] and print each value plus 1 with a loop. Make a dictionary with the keys name and stock and print the stock. Then loop over the eight petal lengths 1.4, 1.4, 4.7, 4.5, 4.9, 6.0, 5.1, 5.9 and count how many are below 2.5.
+Exercise and build log entry: Make the list [2, 4, 6] and use a loop with append to build a new list of each value plus 1. Make a dictionary with the keys name and stock and print the stock. Use range to print the numbers 1 to 5. Then loop over the eight petal lengths 1.4, 1.4, 4.7, 4.5, 4.9, 6.0, 5.1, 5.9 and count how many are below 2.5 with +=.
 
 Online version: 90 minutes live (5 minutes recall, 35 minutes Block A (Lists and dictionaries), 5 minutes break away from the screen, 35 minutes Block B (A loop that adds), 10 minutes close). After class, about an hour: the Modify steps and the Make task above, sent by the route the organiser sets.
 
 ### ML06. Functions and checks that fail loudly
 
-By the end: you can write a function that returns a result, and check it against known answers with assert.
+By the end: you can write a function that returns a result, give a parameter a default value, call it with named arguments, and check it against known answers with assert.
 
-Exercise and build log entry: Define double(number) so it returns twice its input. Check double(4), double(0) and double(-2) with assert. Save the notebook and run all cells from the top.
+Exercise and build log entry: Define double(number) so it returns twice its input. Check double(4), double(0) and double(-2) with assert. Then define price_with_fee(price, fee=500) that adds the fee to the price. Check it with assert twice: once with the default fee, and once with the keyword argument fee=0. Save the notebook and run all cells from the top.
 
 Online version: 90 minutes live (5 minutes recall, 35 minutes Block A (A function and an assert), 5 minutes break away from the screen, 35 minutes Block B (The flower rule as a function), 10 minutes close). After class, about an hour: the Modify steps and the Make task above, sent by the route the organiser sets.
 

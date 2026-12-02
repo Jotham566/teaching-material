@@ -60,10 +60,15 @@ CONCEPTS[2] = {
          'points': ['The name is the label on the box.', 'The value is what sits inside.', 'The equals sign stores a value in a box.'],
          'say': 'Picture the boxes in a storeroom. Every box has a label, and inside is what you counted. A variable is exactly that. The label is the name, like price. The contents are the value, like two thousand.\n\n'
                 'The equals sign puts a value into a labelled box. In the last line, Python works out price times quantity first, and then stores the answer in a new box called cost. What number ends up inside cost?'},
-        {'at': 0, 'kind': 'concept', 'title': 'The type of a value decides what you can do with it', 'fig': 'c_types_bins',
-         'points': ['A whole number is an integer.', 'A number with a decimal point is a float.', 'Text in quotation marks is a string.'],
-         'say': 'Python sorts every value into a type. Whole numbers are integers. Numbers with a decimal point are floats. Anything inside quotation marks is a string, which is a word for text.\n\n'
+        {'at': 0, 'kind': 'concept', 'title': 'The type of a value decides what you can do with it', 'fig': ('c_types_bins', {'with_bool': True}),
+         'points': ['Whole numbers are integers; decimals are floats.', 'Text in quotation marks is a string.', 'True and False are Booleans.'],
+         'say': 'Python sorts every value into a type. Whole numbers are integers. Numbers with a decimal point are floats. Anything inside quotation marks is a string, which is a word for text. '
+                'The fourth bin holds only two values, True and False. They are called Booleans, and in session 4 they decide which lines of a program run.\n\n'
                 'Look at the string bin. The last example is the character three in quotation marks. It looks like a number, but Python treats it as text. Asking Python for the type tells you which bin a value is in.'},
+        {'at': 0, 'kind': 'concept', 'title': 'Plus joins text, and len counts its characters', 'fig': ('ml_r3_trace', {'code': ['item = "Pen"', 'name = item + "s"', 'size = len(name)'], 'names': ['item', 'name', 'size']}),
+         'points': ['Plus between two strings joins them.', 'len counts the characters in a string.', 'A space inside the quotes counts too.'],
+         'say': 'Plus does a different job when both sides are text. It glues the second string onto the end of the first, so Pen and s become Pens. In your notebook, Mango and space juice become Mango juice. The space inside the quotation marks matters: without it you would get Mangojuice.\n\n'
+                'len counts characters. Pens has four letters, so len gives four. How many characters would len count in the name of your school?'},
         {'at': 1, 'kind': 'concept', 'title': 'Python runs the lines from the top, one at a time', 'fig': 'ml_r3_trace',
          'points': ['Each row is one line running.', 'Gold marks the value that just changed.', 'total changes only when its own line runs again.'],
          'say': 'This table follows the notebook line by line. Gold marks the number that changed on that line. First price and quantity are stored. Then total is calculated and printed as five thousand and one.\n\n'
@@ -73,9 +78,17 @@ CONCEPTS[2] = {
          'say': 'Here is the same idea as three snapshots. In the first, total is five thousand and one. In the second we changed quantity, and total still says five thousand and one. '
                 'In the third we ran the calculating line again and total caught up.\n\n'
                 'If a number in your notebook looks wrong after an edit, ask which line you forgot to run again.'},
-        {'at': 2, 'kind': 'concept', 'title': 'Quotation marks turn an amount into text', 'fig': ('c_text_vs_number', {'number': 2000}),
-         'points': ['2000 is an amount Python can calculate with.', '"2000" is characters, like a name.', 'The type tells you which one you have.'],
-         'say': 'To finish, look at these two values side by side. Both look like two thousand. The left one is an integer you can add and multiply. The right one has quotation marks, so Python sees four characters, like a name.\n\n'
+        {'at': 1, 'kind': 'concept', 'title': 'An f-string puts values inside a sentence', 'fig': ('ml_r3_trace', {'code': ['n = 4', 'price = 1000', 'cost = n * price', 'print(f"{n} pens")'], 'names': ['n', 'price', 'cost']}),
+         'points': ['Put f just before the opening quotation mark.', 'Write a name inside curly brackets.', 'Python swaps in the value when the line runs.'],
+         'say': 'An f-string is a sentence with gaps. The letter f before the quotation mark tells Python to look for curly brackets. Each pair of curly brackets holds a name, and Python swaps in that name\'s value when the line runs.\n\n'
+                'Here the last line prints four pens. In your notebook the sentence also holds the cost, such as four items cost ten thousand and two shillings. If you leave out the f, Python prints the curly brackets and the names exactly as typed. Try it once so you recognise the mistake.'},
+        {'at': 1, 'kind': 'concept', 'title': 'Capital letters matter, so total and Total are two names', 'fig': ('ml_r3_trace', {'code': ['total = 10002.0', 'Total = 0'], 'names': ['total', 'Total']}),
+         'points': ['Python treats capitals as different letters.', 'Names use letters, digits and underscores.', 'No spaces, and no digit at the start.'],
+         'say': 'Python reads total with a small t and Total with a capital T as two different names, so they hold two different values. Mixing them up is one of the most common reasons for a NameError.\n\n'
+                'Names have three rules. Use letters, digits and the underscore. Do not start with a digit. Do not use a space, so write unit_price with an underscore. Which of these is a good name: 2price, unit price or unit_price?'},
+        {'at': 2, 'kind': 'concept', 'title': 'Quotation marks turn an amount into text', 'fig': ('c_text_vs_number', {'number': 1500}),
+         'points': ['1500 is an amount Python can calculate with.', '"1500" is characters, like a name.', 'The type tells you which one you have.'],
+         'say': 'To finish, look at these two values side by side. Both look like fifteen hundred. The left one is an integer you can add and multiply. The right one has quotation marks, so Python sees four characters, like a name.\n\n'
                 'In the practice task you write one sentence about this difference. Use the word type in it.'},
     ],
 }
@@ -84,7 +97,7 @@ CONCEPTS[2] = {
 CONCEPTS[3] = {
     'question': {'fig': ('c_text_to_number', {'text': '12.5', 'mult': 4}), 'alt': 'The text 12.5 is converted with float and multiplied by four to give 50.0',
                  'say': 'Data often arrives as text. A price might be stored as the characters one, two, a point and five, with quotation marks around them. Python cannot multiply text. '
-                        'The picture shows the fix: convert the text into a number first, then calculate with it. Today you learn that conversion, the four arithmetic symbols, and how to read the error message when something goes wrong.'},
+                        'The picture shows the fix: convert the text into a number first, then calculate with it. Today you learn that conversion, the arithmetic symbols, and how to read the error message when something goes wrong.'},
     'word_icons': {'operator': 'calculator', 'parentheses': ('ml_r3_wicon', {'kind': 'parens'}), 'comment': ('ml_r3_wicon', {'kind': 'comment'}), 'convert': ('ml_r3_wicon', {'kind': 'convert'}), 'error message': ('ml_r3_wicon', {'kind': 'error'}), 'traceback': ('ml_r3_wicon', {'kind': 'trace'})},
     'slides': [
         {'at': 0, 'kind': 'concept', 'title': 'Four symbols do the arithmetic', 'fig': 'c_operators',
@@ -96,10 +109,18 @@ CONCEPTS[3] = {
          'say': 'On the left there are no brackets. Python multiplies five hundred by two first, which gives one thousand, and then takes that from three thousand. The answer is two thousand. '
                 'On the right the brackets force the subtraction first. Twenty five hundred times two is five thousand.\n\n'
                 'The same numbers give two different answers, so brackets are how you tell Python exactly what you mean. Which of these is the discount applied to each item? Check with the shop owner in your head.'},
+        {'at': 0, 'kind': 'concept', 'title': 'Two slashes count whole times, and % gives what is left', 'fig': ('ml_r3_trace', {'code': ['money = 10000', 'price = 3000', 'books = money // price', 'change = money % price'], 'names': ['books', 'change']}),
+         'points': ['// keeps only the whole number.', '% gives the remainder.', '** is a power: 2 ** 3 is 8.'],
+         'say': 'Ten thousand shillings buys how many books at three thousand each? Three, with one thousand left over. Python has a symbol for each part. Two slashes divide and keep only the whole number, so the answer is three books. The percent sign gives the remainder, the one thousand shillings change.\n\n'
+                'One more symbol: two stars raise a number to a power, so two to the power three is two times two times two, which is eight. How many books, and how much change, would fifteen thousand shillings give?'},
         {'at': 1, 'kind': 'concept', 'title': 'A comment is a note for people that Python ignores', 'fig': 'ml_r3_comment',
          'points': ['A comment starts with a hash sign.', 'Python skips everything after it.', 'A good comment says why you did it.'],
          'say': 'The first line starts with a hash sign. That makes it a comment. Python reads straight past it. Comments are for the people who read your code, including you in a month when you have forgotten what the code was for.\n\n'
                 'The remaining lines convert the text twelve point five into a number, multiply it by four and print fifty. Write one comment in your own notebook today.'},
+        {'at': 1, 'kind': 'concept', 'title': 'int, float and str convert between text and numbers', 'fig': ('ml_r3_trace', {'code': ['qty = int("4")', 'price = float("12.5")', 'total = price * qty', 'text = str(total)'], 'names': ['qty', 'price', 'text']}),
+         'points': ['int and float turn text into numbers.', 'str turns a number back into text.', 'round keeps the decimal places you ask for.'],
+         'say': 'Each conversion has its own name. int turns the text four into the whole number four. float turns the text twelve point five into a decimal number. Now Python can multiply them and get fifty.\n\n'
+                'Going the other way, str turns the number back into text, so plus can join it onto the word Total. Without str, plus would stop with a TypeError, because it cannot join text and a number. Last, round keeps two decimal places of ten divided by three. Where else would rounding help?'},
         {'at': 1, 'kind': 'concept', 'title': 'A NameError means Python has never met that name', 'fig': ('ml_r3_error', {'error': 'NameError', 'message': "name 'price' is not defined", 'code': 'print(price)', 'hint': 'the name was never created in this session'}),
          'points': ['Read the last line first.', 'The line number says where to look.', 'Run the cell that creates the name, or fix its spelling.'],
          'say': 'An error message looks long, but only two parts matter. At the bottom is the name of the error and a few words about what went wrong. Above it is the line number where Python gave up.\n\n'
@@ -123,11 +144,15 @@ CONCEPTS[4] = {
          'points': ['Three budgets test the same rule.', 'The edge value counts when you write >=.', 'Test just below, on and just above the edge.'],
          'say': 'A comparison is a yes or no question. The ticket costs five thousand. Is the budget at least five thousand? For four thousand nine hundred and ninety nine the answer is False. For exactly five thousand it is True, because the symbol includes the edge itself. For five thousand and one it is True.\n\n'
                 'The edge is where mistakes hide, so we always test one value below it, the value on it and one above it.'},
-        {'at': 0, 'kind': 'concept', 'title': 'An if sends the program down one of two paths', 'fig': ('ml_r3_flow', {'conds': [['cost <= budget', 'message = "Within budget"']], 'else_text': 'message = "Over budget"', 'code': ['if cost <= budget:', '    message = "Within budget"', 'else:', '    message = "Over budget"']}),
+        {'at': 0, 'kind': 'concept', 'title': 'An if sends the program down one of two paths', 'fig': ('ml_r3_flow', {'conds': [['cost <= budget and in_stock', 'message = "Buy it"']], 'else_text': 'message = "Wait"', 'code': ['if cost <= budget and in_stock:', '    message = "Buy it"', 'else:', '    message = "Wait"']}),
          'points': ['True follows the indented if lines.', 'False follows the else lines.', 'Only one path runs each time.'],
          'say': 'The if instruction is a fork in the road. Python asks the question in the box. If the answer is True it takes the path to the right. If the answer is False it goes down to the else. It never takes both paths.\n\n'
-                'The code above the flow chart is the same decision written for Python. With a cost of eight thousand and a budget of ten thousand, which box do you reach?'},
-        {'at': 1, 'kind': 'concept', 'title': 'Four spaces tell Python which lines belong to the if', 'fig': 'c_indentation',
+                'The code above the flow chart is the same decision written for Python. With a cost of eight thousand, a budget of ten thousand and the item in stock, which box do you reach?'},
+        {'at': 0, 'kind': 'concept', 'title': 'and, or and not combine True and False', 'fig': ('ml_r3_trace', {'code': ['cheap = True', 'in_stock = False', 'both = cheap and in_stock', 'either = cheap or in_stock', 'flipped = not in_stock'], 'names': ['both', 'either', 'flipped']}),
+         'points': ['and is True only when both sides are True.', 'or is True when at least one side is True.', 'not flips True and False; != asks if values differ.'],
+         'say': 'Real decisions often ask two questions at once. Is it cheap enough, and is it in stock? The word and gives True only when both answers are True. Here the item is cheap but out of stock, so both is False.\n\n'
+                'The word or is kinder: one True answer is enough, so either is True. The word not flips an answer, so not in stock is True. Which of the three would you use for a weekend check: is it Saturday or is it Sunday?'},
+        {'at': 1, 'kind': 'concept', 'title': 'Four spaces tell Python which lines belong to the if', 'fig': ('c_indentation', {'code': ['if cost <= budget and in_stock:', '    message = "Buy it"', 'else:', '    message = "Wait"', 'print(message)']}),
          'points': ['Lines pushed in by four spaces belong to the if or else.', 'The unindented line runs every time.', 'A colon ends each if and else line.'],
          'say': 'Python uses spaces to understand your code. The two lines that start with four spaces belong to the if and the else above them. They sit inside the fork. '
                 'The last line has no spaces, so it sits outside the fork and runs every time.\n\n'
@@ -155,12 +180,16 @@ CONCEPTS[5] = {
          'points': ['A list keeps values in order.', 'The first seat is number 0.', 'Square brackets pick one seat.'],
          'say': 'Imagine a bus where every seat has a number painted on it. A list is like that. The values sit in order, and each seat has a number called an index. The surprise is that counting starts at zero.\n\n'
                 'So prices with a zero in brackets gives the first price, one thousand. What would prices with a two in brackets give?'},
+        {'at': 0, 'kind': 'concept', 'title': 'append adds a seat at the end, and a slice takes several', 'fig': ('ml_r3_trace', {'code': ['prices = [1000, 2000, 3000]', 'prices.append(4000)', 'last = prices[-1]', 'count = len(prices)', 'found = 2000 in prices'], 'names': ['last', 'count', 'found']}),
+         'points': ['append adds a new last seat.', 'prices[-1] counts back from the end.', 'prices[1:3] gives seats 1 and 2.'],
+         'say': 'The bus has grown. append added a fourth seat at the end with four thousand in it. You can reach the last seat two ways: seat three, or seat minus one, which counts back from the end.\n\n'
+                'A slice takes several seats at once. prices one to three starts at seat one and stops before seat three, so it gives two thousand and three thousand. And the word in asks whether a value is on the bus at all. Is five thousand in prices?'},
         {'at': 0, 'kind': 'concept', 'title': 'A dictionary finds a value by its key', 'fig': ('c_dict_board', {'mapping': {'name': '"Juice"', 'price': 2000}, 'key': 'price', 'name': 'product'}),
          'points': ['Each key has a value beside it.', 'Ask for the key to get its value.', 'A list uses seat numbers, a dictionary uses names.'],
          'say': 'A dictionary is a board of labelled facts. This board describes one product. It has a name and a price. You do not ask for the second row. You ask for price, and the board answers two thousand. The name you ask for is called the key.\n\n'
                 'If you ask for a key that is not on the board, Python stops with a KeyError. Which small spelling slip would cause that?'},
-        {'at': 1, 'kind': 'concept', 'title': 'A loop repeats the same lines for every item', 'fig': ('c_loop_anatomy', {'code': ['total = 0', 'for price in prices:', '    total = total + price', 'print(total)'], 'var': 'price'}),
-         'points': ['price stands for one item at a time.', 'The indented lines repeat for every item.', 'The last line runs once, after the loop.'],
+        {'at': 1, 'kind': 'concept', 'title': 'A loop repeats the same lines for every item', 'fig': ('c_loop_anatomy', {'code': ['total = 0', 'for price in prices:', '    total += price', 'print(total)'], 'var': 'price'}),
+         'points': ['price stands for one item at a time.', 'The indented lines repeat for every item.', 'total += price means total = total + price.'],
          'say': 'A loop is a way of saying do this for each one. The second line takes the prices one at a time and calls the current one price. Everything indented below it is the work that repeats. '
                 'The last line has no indent, so it waits until the loop has finished.\n\n'
                 'Say the code in plain English to your neighbour: for each price, add it to the total. Then say what the last line does.'},
@@ -168,6 +197,10 @@ CONCEPTS[5] = {
          'points': ['Each pass adds the current price.', 'The total after one pass is the total before the next.', 'The last total is the answer.'],
          'say': 'This table follows the loop pass by pass. On pass one the total is zero and we add one thousand. On pass two the total is one thousand and we add two thousand. On pass three we add three thousand and reach six thousand.\n\n'
                 'The bars on the right show the growth. Cover the last row and predict the final total before you look.'},
+        {'at': 1, 'kind': 'concept', 'title': 'range counts for you, stopping before the last number', 'fig': ('ml_r3_trace', {'code': ['days = list(range(1, 4))', 'nums = list(range(3))'], 'names': ['days', 'nums']}),
+         'points': ['range(1, 4) gives 1, 2 and 3.', 'range(3) starts at 0: 0, 1 and 2.', 'for day in range(1, 4) repeats three times.'],
+         'say': 'Sometimes you want to repeat something a set number of times without a list of your own. range makes the numbers for you. range one to four gives one, two and three. It stops before four, the same way a slice stops before its last seat.\n\n'
+                'Give range just one number and it starts at zero. In a loop, for day in range one to four runs the indented lines three times. How would you print the days one to seven?'},
         {'at': 2, 'kind': 'pair', 'title': 'Where the counter starts decides the answer', 'figs': [('ml_r3_reset_pair', {'values': [1000, 2000, 3000]}), ('ml_r3_reset_pair', {'inside': True, 'values': [1000, 2000, 3000]})],
          'captions': ['Counter set to 0 once, before the loop: the total keeps growing.', 'Counter set to 0 inside the loop: it restarts every pass.'],
          'say': 'One line moved and the answer changed completely. On the left the counter is set to zero once, before the loop, and the total reaches six thousand. On the right the zero sits inside the loop, so it resets on every pass and ends with just the last price.\n\n'
@@ -183,7 +216,7 @@ CONCEPTS[6] = {
                         'A function packages the rule as a machine. You drop in a petal length, four point seven, and out comes a name. Today you build that machine, and then write the checks that test it on flowers whose names we already know.'},
     'word_icons': {'function': ('ml_r3_wicon', {'kind': 'func'}), 'return': ('ml_r3_wicon', {'kind': 'return'}), 'assert': ('ml_r3_wicon', {'kind': 'assert'}), 'check': 'check', 'parameter': ('ml_r3_wicon', {'kind': 'slot'}), 'argument': ('ml_r3_wicon', {'kind': 'arg'})},
     'slides': [
-        {'at': 0, 'kind': 'concept', 'title': 'A function is a machine: values in, answer out', 'fig': ('ml_r3_machine', {'name': 'total', 'params': ['price', 'quantity'], 'args': [2000, 3], 'body': 'price * quantity', 'code': ['def total(price, quantity):', '    return price * quantity']}),
+        {'at': 0, 'kind': 'concept', 'title': 'A function is a machine: values in, answer out', 'fig': ('ml_r3_machine', {'name': 'total', 'params': ['price', 'quantity'], 'args': [2000, 3], 'body': 'price * quantity', 'code': ['def total(price, quantity=1):', '    return price * quantity']}),
          'points': ['The machine has a name.', 'Each input slot has a name.', 'The answer comes back out.'],
          'say': 'A function is a machine you build once and use as often as you like. This one is called total. It has two input slots called price and quantity. '
                 'Drop in two thousand and three, the machine multiplies them, and out comes six thousand. The two lines at the bottom describe the machine to Python.\n\n'
@@ -192,6 +225,10 @@ CONCEPTS[6] = {
          'points': ['Parameters are the names inside the machine.', 'Arguments are the real values you give it.', 'return sends the answer back.'],
          'say': 'The word def starts the description of the machine. The names in brackets on that line are the parameters. They are the labels on the input slots. The word return says what comes out.\n\n'
                 'Later, when we use the machine, the real values we give it are called arguments. A parameter is the label on the slot. An argument is what you put in the slot. Can you point to each one in the code?'},
+        {'at': 0, 'kind': 'wide', 'title': 'A default fills a missing argument, and a keyword names one', 'fig': ('ml_r3_trace', {'code': ['def total(price, quantity=1): return price * quantity', 'a = total(2000, 3)', 'b = total(2000)', 'c = total(price=1500, quantity=2)'], 'names': ['a', 'b', 'c']}),
+         'points': ['quantity=1 is a default, so total(2000) uses 1.', 'price=1500 names the argument: a keyword argument.'],
+         'say': 'Look at the def line. quantity equals one means that if you leave quantity out, Python uses one. So total of two thousand on its own gives two thousand.\n\n'
+                'In the last line every argument has its name written in front of it. That is a keyword argument, and it makes a call easy to read. You will meet keyword arguments in every model you build, such as test size equals nought point two five. Which call here is easiest to read?'},
         {'at': 1, 'kind': 'concept', 'title': 'return hands the answer back, and print only shows it', 'fig': 'c_return_vs_print',
          'points': ['return gives the value to the rest of the program.', 'print writes on the screen and gives back nothing.', 'A function with no return holds None.'],
          'say': 'Two functions that look alike behave differently. On the left, the function returns its answer, so the variable a holds eight and we can use it later. On the right, the function prints. Eight appears on the screen, but nothing is handed back, so the variable b holds None.\n\n'
@@ -212,29 +249,31 @@ CONCEPTS[6] = {
 }
 
 # ------------------------------------------------------------------ foundation labs
+F01_CODE = ['money = "4500"', 'price = 1000', 'cash = int(money)', 'pens = cash // price', 'change = cash % price', 'print(type(money), type(cash))', 'print(pens, change)',
+            'print(f"{pens} pens and {change} shillings change")', 'price = 1500', 'print(pens)', 'pens = cash // price', 'print(pens, cash / price)']
+
 CONCEPTS['F01'] = {
-    'question': {'fig': ('ml_r3_predict_paper',), 'alt': 'Code on the left and a paper for predicted output on the right',
+    'question': {'fig': ('ml_r3_predict_paper', {'code': F01_CODE}), 'alt': 'Code on the left and a paper for predicted output on the right',
                  'say': 'In this lab you work like a computer. On the left is a short program. On the right is a sheet of paper with numbered lines, one for each thing the program will print. '
                         'Your job is to fill in the paper before you run anything. The numbers on the paper mark one line for each thing the program prints. Then run the code and check your paper. A wrong guess is the best kind of lesson.'},
-    'word_icons': {'scalar': ('c_icon_box',), 'name': 'tag', 'top to bottom': ('ml_r3_wicon', {'kind': 'topdown'}), 'update': ('ml_r3_wicon', {'kind': 'update'}), 'string': ('c_icon_quotes',), 'prediction on paper': 'notebook'},
+    'word_icons': {'remainder': 'calculator', 'name': 'tag', 'top to bottom': ('ml_r3_wicon', {'kind': 'topdown'}), 'update': ('ml_r3_wicon', {'kind': 'update'}), 'string': ('c_icon_quotes',), 'prediction on paper': 'notebook'},
     'slides': [
-        {'at': 0, 'kind': 'concept', 'title': 'Multiplying adds the same number again, quickly', 'fig': 'ml_r3_three_pens',
-         'points': ['Three pens at UGX 1,000 add up to 3,000.', '3 * 1000 gives the same total.', 'Check Python against paper.'],
-         'say': 'Start on paper, before any code. Draw three pens and write one thousand shillings on each. Add them: one thousand plus one thousand plus one thousand is three thousand. '
-                'Now notice that three times one thousand gives the same answer. Multiplication is addition done quickly.\n\n'
-                'Python will do the same sum. If the paper answer and the Python answer ever disagree, one of them has a mistake, and finding it is the point of the lab.'},
-        {'at': 0, 'kind': 'concept', 'title': 'Names are boxes that hold values', 'fig': ('c_labelled_boxes', {'code': ['units = 3', 'price = 1000', 'total = units * price'], 'names': ['units', 'price', 'total']}),
-         'points': ['units and price hold the inputs.', 'total holds the answer to a sum.', 'Each name points to one value.'],
-         'say': 'In the program, three names are created. Units holds three. Price holds one thousand. Total is worked out from the other two, so it holds three thousand.\n\n'
-                'Look at the picture and say each box aloud: units holds three, price holds one thousand, total holds three thousand. You will need this picture when you predict the printed lines.'},
-        {'at': 1, 'kind': 'concept', 'title': 'Python runs lines from the top; total waits to be recalculated', 'fig': ('ml_r3_trace', {'code': ['units = 3', 'price = 1000', 'total = units * price', 'print(total)', 'print(total / units)', 'print("1000")', 'units = 4', 'print(total)', 'total = units * price', 'print(total)'], 'names': ['units', 'price', 'total']}),
-         'points': ['Gold marks the value that changed on each line.', 'total stays 3000 after units becomes 4.', 'total changes only when its own line runs again.'],
+        {'at': 0, 'kind': 'concept', 'title': 'UGX 4,500 buys 4 pens with UGX 500 left over', 'fig': ('ml_r3_trace', {'code': ['cash = 4500', 'price = 1000', 'pens = cash // price', 'change = cash % price'], 'names': ['pens', 'change']}),
+         'points': ['// counts the whole pens: 4.', '% gives the remainder: 500.', 'Check Python against paper.'],
+         'say': 'Start on paper, before any code. Pens cost one thousand shillings each and you have four thousand five hundred. You can buy four pens, and five hundred shillings is left over.\n\n'
+                'Python has a symbol for each part. Two slashes count the whole pens, and the percent sign gives the remainder. If the paper answer and the Python answer ever disagree, one of them has a mistake, and finding it is the point of the lab.'},
+        {'at': 0, 'kind': 'concept', 'title': 'The quoted 4500 is text until int converts it', 'fig': ('c_text_vs_number', {'number': 4500}),
+         'points': ['money = "4500" is a string.', 'int(money) makes the whole number 4500.', 'type shows which one you have.'],
+         'say': 'The program starts with four thousand five hundred in quotation marks. It looks like money, but it is a string, four characters. Python cannot divide it.\n\n'
+                'int turns the text into the whole number four thousand five hundred, and stores it as cash. The first printed line shows both types side by side. Write both on your paper before you run.'},
+        {'at': 1, 'kind': 'concept', 'title': 'Python runs lines from the top; pens waits to be recalculated', 'fig': ('ml_r3_trace', {'code': ['cash = 4500', 'price = 1000', 'pens = cash // price', 'print(pens)', 'price = 1500', 'print(pens)', 'pens = cash // price', 'print(pens)'], 'names': ['cash', 'price', 'pens']}),
+         'points': ['Gold marks the value that changed on each line.', 'pens stays 4 after price becomes 1500.', 'pens changes only when its own line runs again.'],
          'say': 'Here is every line running in order. Gold marks the value that changed. Print shows a value on the screen without changing anything.\n\n'
-                'Find the row where units becomes four. The total column does not change on that row, so the next print still shows three thousand. Only the line that calculates total again changes it to four thousand. Use this table to check your paper prediction.'},
-        {'at': 1, 'kind': 'concept', 'title': 'Quotation marks make text, so the string 1000 is no amount', 'fig': ('c_text_vs_number', {'number': 1000}),
-         'points': ['print("1000") shows the characters 1000.', 'The number 1000 can be multiplied.', 'The quotes decide which one you have.'],
-         'say': 'One of the lines prints one thousand in quotation marks. It looks the same on the screen as the number one thousand, but it is a string. Python is showing four characters and has no amount to calculate with.\n\n'
-                'On paper, how would you show the difference between the two? Write one sentence in your notebook that uses the word string.'},
+                'Find the row where price becomes fifteen hundred. The pens column does not change on that row, so the next print still shows four. Only the line that calculates pens again changes it to three. Use this table to check your paper prediction.'},
+        {'at': 1, 'kind': 'concept', 'title': 'An f-string puts the answers inside one sentence', 'fig': ('ml_r3_trace', {'code': ['pens = 4', 'change = 500', 'print(f"{pens} pens, {change} change")'], 'names': ['pens', 'change']}),
+         'points': ['f before the quotes makes an f-string.', 'Each name in curly brackets is replaced by its value.', 'One sentence is easier to check than two numbers.'],
+         'say': 'The program prints the answers as a sentence: four pens and five hundred shillings change. The f in front of the quotation marks tells Python to replace each name in curly brackets with its value.\n\n'
+                'In your own task you print the books and the change the same way. Read your sentence aloud. Does it make sense to someone who has not seen the code?'},
     ],
 }
 
@@ -262,5 +301,9 @@ CONCEPTS['F02'] = {
          'points': ['Multiplying an array by 2 doubles every number.', 'shape (2,) means one row of two numbers.', 'This is called element-wise arithmetic.'],
          'say': 'A NumPy array can be calculated with all at once. Multiply the array by two and every number inside is doubled, so forty becomes eighty and two becomes four. This is called element-wise arithmetic, because it works on one element at a time.\n\n'
                 'The shape tells you how the numbers are arranged. Shape two followed by a comma means a single row of two numbers. You will see shapes again when we feed data to a model.'},
+        {'at': 1, 'kind': 'concept', 'title': 'shape is an attribute, and sum() is a method', 'fig': ('ml_r3_trace', {'code': ['import numpy as np', 'home = np.array([40, 2])', 'size = home.shape', 'total = home.sum()'], 'names': ['size', 'total']}),
+         'points': ['An attribute is a fact stored with a value: no brackets.', 'A method is an action it carries out: round brackets.', '(2,) in round brackets is a tuple.'],
+         'say': 'After the dot come two different things. shape has no brackets. It is an attribute, a fact the array already knows about itself. sum has round brackets. It is a method, an action the array carries out, here adding its numbers to get forty two.\n\n'
+                'From next week you will use both all the time. A pandas table has shape and head with brackets. A model has fit and predict with brackets. When you see a dot, ask: fact or action?'},
     ],
 }

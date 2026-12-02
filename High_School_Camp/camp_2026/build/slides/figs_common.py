@@ -322,19 +322,26 @@ def c_labelled_boxes(w, h, code=('price = 2000', 'units = 3', 'revenue = price *
 
 
 @fig('c_types_bins')
-def c_types_bins(w, h):
+def c_types_bins(w, h, with_bool=False):
     s = Scene(w, h)
     bins = [('integer', 'a whole number', ['3', '2000', '12'], "<class 'int'>"), ('float', 'has a decimal point', ['2500.5', '12.5', '0.25'], "<class 'float'>"),
             ('string', 'text in quotes', ['"2000"', '"Juice"', '"3"'], "<class 'str'>")]
-    bw = (w - 0.3 - 2 * 0.3) / 3
+    if with_bool:
+        bins.append(('Boolean', 'True or False', ['True', 'False', '3 > 2'], "<class 'bool'>"))
+        short = {'integer': 'whole number', 'float': 'decimal', 'string': 'text in quotes', 'Boolean': 'True or False'}
+        bins = [(nm, short[nm], ex, cls) for nm, _, ex, cls in bins]
+    n = len(bins)
+    gap = 0.3 if n == 3 else 0.2
+    bw = (w - 0.3 - (n - 1) * gap) / n
+    name_size, plain_size, ex_size, cls_size, pad = (28, 17, 22, 18, 0.35) if n == 3 else (24, 15, 19, 15, 0.2)
     for i, (nm, plain, ex, cls) in enumerate(bins):
-        x = 0.15 + i * (bw + 0.3)
+        x = 0.15 + i * (bw + gap)
         s.box(x, 1.0, bw, h - 1.2, '', fill=PAPER, lw=2.0, r=0.05)
-        s.text(x + bw / 2, h - 0.55, nm, size=28, weight='bold')
-        s.text(x + bw / 2, h - 1.0, plain, size=17, color=BODY)
+        s.text(x + bw / 2, h - 0.55, nm, size=name_size, weight='bold')
+        s.text(x + bw / 2, h - 1.0, plain, size=plain_size, color=BODY)
         for k, e in enumerate(ex):
-            s.box(x + 0.35, h - 2.15 - k * 0.78, bw - 0.7, 0.6, e, size=22, mono=True, fill=GOLD if nm == 'string' and k == 0 else PAPER, lw=1.6, r=0.05)
-        s.text(x + bw / 2, 0.58, cls, size=18, mono=True, color=RED, weight='bold')
+            s.box(x + pad, h - 2.15 - k * 0.78, bw - 2 * pad, 0.6, e, size=ex_size, mono=True, fill=GOLD if nm == 'string' and k == 0 else PAPER, lw=1.6, r=0.05)
+        s.text(x + bw / 2, 0.58, cls, size=cls_size, mono=True, color=RED, weight='bold')
     s.text(w / 2, 0.15, 'type(...) reports the type', size=17, color=MUTE) if False else None
     return s
 

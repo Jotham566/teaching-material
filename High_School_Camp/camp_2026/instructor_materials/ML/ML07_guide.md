@@ -36,7 +36,7 @@ print(sales)
 print(sales.shape)
 ```
 
-Correct result: The table has 3 rows and 2 columns, so shape prints (3, 2). The headers are item and units. import pandas as pd loads the library and gives it the short name pd. A table made this way is a DataFrame. The dot after sales reaches a property that belongs to that table.
+Correct result: The table has 3 rows and 2 columns, so shape prints (3, 2). The headers are item and units. import pandas as pd loads the library and gives it the short name pd. A table made this way is a DataFrame. The dot after sales reaches an attribute that belongs to that table, the same way shape worked for a NumPy array in lab F02.
 
 Investigate, with answers:
 
@@ -63,7 +63,7 @@ print(shop.shape)
 print(list(shop.columns))
 ```
 
-Correct result: The table has 60 rows and 5 columns, so shape prints (60, 5). The headers are sale_id, date, item, units and unit_price_ugx. read_csv reads the file into a DataFrame and head shows its first five rows. The unit of money is in the header: unit_price_ugx is in shillings.
+Correct result: The table has 60 rows and 5 columns, so shape prints (60, 5). The headers are sale_id, date, item, units and unit_price_ugx. read_csv reads the file into a DataFrame and the method head() shows its first five rows. A method always ends in round brackets, even when they are empty. The unit of money is in the header: unit_price_ugx is in shillings.
 
 Investigate, with answers:
 

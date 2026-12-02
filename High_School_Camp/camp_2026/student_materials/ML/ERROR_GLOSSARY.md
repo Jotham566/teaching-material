@@ -14,7 +14,7 @@ Start list, one row per error card. Students add the errors they meet.
 | SyntaxError: invalid syntax | A colon is missing at the end of an if, elif or else line. | Put a colon at the end of the line. | ML04 |
 | IndexError: list index out of range | You asked for a position the list does not have. | A list of 3 items has positions 0, 1 and 2. | ML05 |
 | KeyError: 'price' | The dictionary has no key spelled like that. | Check the exact spelling and capital letters of the key. | ML05 |
-| TypeError: total() missing 1 required positional argument | You gave the function fewer values than it has parameters. | Give one argument for each parameter. | ML06 |
+| TypeError: total() missing 1 required positional argument | You gave the function fewer values than it needs. | Give one argument for each parameter that has no default value. | ML06 |
 | The answer shows None | The function has no return line, so nothing came back. | Add return before the value you want back. | ML06 |
 | FileNotFoundError: No such file or directory | The CSV file is not beside the notebook. | Move the file into the same folder as the notebook, or ask the instructor. | ML07 |
 | ModuleNotFoundError: No module named 'pandas' | The prepared camp environment is not active. | Tell the instructor. Do not install packages. | ML07 |

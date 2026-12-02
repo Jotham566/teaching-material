@@ -27,11 +27,11 @@ Question: What kind of thing is each part of a sale?
 
 Where this is used: A mobile money app keeps the amount as a number and the phone number as text. Mixing them up would cause real mistakes. What would go wrong if an app added two phone numbers together?
 
-By the end: you can create whole numbers, decimals and text, and predict what happens when a name is given a new value.
+By the end: you can create whole numbers, decimals, text and True or False values, join text, print a sentence with an f-string, and predict what happens when a name is given a new value.
 
 Words: value, integer, float, string, variable, type.
 
-Saved in your build log: ML02.ipynb with the total 5001.0 and a sentence explaining the quotation marks.
+Saved in your build log: ML02.ipynb with the totals 6000 and 9000, the four types, two f-string sentences, and a sentence explaining the quotation marks.
 
 ### Session 3. Arithmetic, converting text and reading errors
 
@@ -39,11 +39,11 @@ Question: How do I turn the text of a price into a number I can calculate with?
 
 Where this is used: Anything you type into a form arrives as text. The app has to turn it into a number before it can add, compare or charge. Where in the apps you use does text quietly become a number?
 
-By the end: you can calculate with the five basic operators, turn text into a number, and find the line an error points to.
+By the end: you can calculate with Python's arithmetic operators, convert between text and numbers, round a result, and find the line an error points to.
 
 Words: operator, parentheses, comment, convert, error message, traceback.
 
-Saved in your build log: ML03.ipynb with the prediction written first, the result 50.0, and a sentence on division by zero.
+Saved in your build log: ML03.ipynb with both predictions written first, 7 books and 500 shillings change, and a sentence on division by zero.
 
 Then lab F01, Numbers, names and predicting Python output.
 
@@ -58,11 +58,11 @@ Question: How often does a three-line rule name the right flower?
 
 Where this is used: Apps decide with rules such as: if the balance is too low, refuse the payment. Botanists also tell flowers apart by measuring petals, and today you write a three-line rule that does it. Can your rule beat a guess?
 
-By the end: you can write an if, elif and else decision, test it at its boundary, and count how often a simple rule is right.
+By the end: you can write an if, elif and else decision, combine questions with and, or and not, test a rule at its boundary, and count how often a simple rule is right.
 
 Words: comparison, Boolean, if, else, elif, indentation.
 
-Saved in your build log: ML04.ipynb with the ticket decision tested at three budgets and the flower count 7 out of 8.
+Saved in your build log: ML04.ipynb with the ticket decision tested in four cases and the flower count 7 out of 8.
 
 ### Session 5. Lists, dictionaries and loops
 
@@ -70,11 +70,11 @@ Question: How do I repeat one calculation for every item in a list?
 
 Where this is used: A football league table is a list of teams with points, and a program loops over it to add up every match. Your mobile money statement works the same way. What would you loop over in your favourite sport?
 
-By the end: you can read a list position and a dictionary key, and trace a loop that adds up values.
+By the end: you can read a list position, a slice and a dictionary key, add to a list with append, and trace a loop that adds up values and builds a new list.
 
 Words: list, index, dictionary, key, loop, item.
 
-Saved in your build log: ML05.ipynb with the three loop outputs, the stock 8, and the count 2.
+Saved in your build log: ML05.ipynb with the list [3, 5, 7], the stock 8, the numbers 1 to 5, and the count 2.
 
 ### Session 6. Functions and checks that fail loudly
 
@@ -82,11 +82,11 @@ Question: How do I turn my flower rule into a reusable tool and test it?
 
 Where this is used: A fee calculator is a function: write it once and use it for every payment. Software teams also write checks with known answers, so a mistake shows up before a customer finds it. What check would you write for a fee calculator?
 
-By the end: you can write a function that returns a result, and check it against known answers with assert.
+By the end: you can write a function that returns a result, give a parameter a default value, call it with named arguments, and check it against known answers with assert.
 
 Words: function, parameter, argument, return, assert, check.
 
-Saved in your build log: ML06.ipynb with double defined, three passing asserts, and a clean run from the top.
+Saved in your build log: ML06.ipynb with double and price_with_fee defined, five passing asserts, and a clean run from the top.
 
 Then lab F02, Lists, vectors and NumPy arrays.
 

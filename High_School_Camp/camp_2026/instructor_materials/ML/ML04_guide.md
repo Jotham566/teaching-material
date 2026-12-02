@@ -2,7 +2,7 @@
 
 Private. Keep this file out of the student folder.
 
-**Objective.** By the end: you can write an if, elif and else decision, test it at its boundary, and count how often a simple rule is right.
+**Objective.** By the end: you can write an if, elif and else decision, combine questions with and, or and not, test a rule at its boundary, and count how often a simple rule is right.
 
 **Question of the day.** How often does a three-line rule name the right flower?
 
@@ -25,35 +25,40 @@ Where it overruns: The flower table can overrun. Fill in only the first four flo
 
 ## Block A. A decision with if and else
 
-A student has UGX 10000 and an item costs UGX 8000. Run the cell, then change the cost.
+A student has UGX 10000 and an item costs UGX 8000. The shop sells it only when it is in stock. Run the cell, then change the values.
 
-Ask for the prediction first: Predict the message that will print.
+Ask for the prediction first: Predict the message and the three True or False values on the last line.
 
 ```python
 budget = 10000
 cost = 8000
-if cost <= budget:
-    message = "Within budget"
+in_stock = True
+if cost <= budget and in_stock:
+    message = "Buy it"
 else:
-    message = "Over budget"
+    message = "Wait"
 print(message)
+day = "Saturday"
+weekend = day == "Saturday" or day == "Sunday"
+print(weekend, cost != budget, not in_stock)
 ```
 
-Correct result: The cell prints Within budget. cost <= budget is a comparison and its answer is True, which is a Boolean. if runs the indented lines when the answer is True and else runs them when it is False. The four spaces at the start of the lines are indentation.
+Correct result: The cell prints Buy it, then True True False. cost <= budget is a comparison and its answer is True, which is a Boolean. and gives True only when both sides are True. or gives True when at least one side is True. not turns True into False and False into True. != asks whether two values are different. if runs the indented lines when its question is True and else runs them when it is False. The four spaces at the start of the lines are indentation.
 
 Investigate, with answers:
 
 - What is the answer to 5000 >= 5000? Answer: True. >= means at least.
 - What does = do compared with ==? Answer: = stores a value under a name. == asks whether two values are equal.
+- Is day == "Sunday" or day == "Saturday" True on a Monday? Answer: False. Neither side is True, so or gives False.
 
-Modify: Set cost to 12000 and run the decision again. Answer: The message is Over budget.
+Modify: Set in_stock to False and run the decision again. Answer: The message is Wait, because and needs both sides to be True.
 
 ```python
-cost = 12000
-if cost <= budget:
-    message = "Within budget"
+in_stock = False
+if cost <= budget and in_stock:
+    message = "Buy it"
 else:
-    message = "Over budget"
+    message = "Wait"
 ```
 
 ## Block B. A rule that names a flower
@@ -97,21 +102,23 @@ else:
 
 ```python
 budget = 5000
-if budget >= 5000:
+seats_left = 3
+if budget >= 5000 and seats_left > 0:
     decision = "Buy"
 else:
     decision = "Save"
 print(decision)
-# 4999 gives Save; 5000 and 5001 give Buy. The flower rule is right for 7 of 8 flowers.
+# 4999 gives Save; 5000 and 5001 give Buy; 5001 with 0 seats gives Save. The flower rule is right for 7 of 8 flowers.
 ```
 
-Build log entry to look for: ML04.ipynb with the ticket decision tested at three budgets and the flower count 7 out of 8.
+Build log entry to look for: ML04.ipynb with the ticket decision tested in four cases and the flower count 7 out of 8.
 
 ## Misconceptions to listen for
 
 - If a rule is right on a few examples it is right everywhere.
 - A single = tests equality.
 - The lines after if run even when the answer is False.
+- and is True when either side is True.
 
 ## Questions to ask, with expected answers
 
@@ -134,9 +141,9 @@ For a hybrid group. The live class is 90 minutes on video with screen sharing. T
 
 ### After-class build task, about an hour
 
-1. Modify, Block A (A decision with if and else): Set cost to 12000 and run the decision again.
+1. Modify, Block A (A decision with if and else): Set in_stock to False and run the decision again.
 2. Modify, Block B (A rule that names a flower): Set petal_length to 4.9 and run the rule.
-3. Make: A ticket costs UGX 5000. Write a decision that prints Buy when the budget is at least 5000 and Save otherwise. Test 4999, 5000 and 5001. Then say how many of the eight flowers your flower rule names correctly.
+3. Make: A ticket costs UGX 5000. Write a decision that prints Buy when the budget is at least 5000 and seats_left is more than 0, and Save otherwise. Test budgets of 4999, 5000 and 5001 with 3 seats left, then 5001 with 0 seats left. Then say how many of the eight flowers your flower rule names correctly.
 
 When you finish, write two sentences: what you changed and how you checked it. Add a build log entry. Send a photo of your work or the notebook by the route the organiser sets, before the next class.
 

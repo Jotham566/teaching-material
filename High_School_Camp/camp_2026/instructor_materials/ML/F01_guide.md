@@ -10,7 +10,7 @@ Week 1, fourth teaching day. Complete ML03 first.
 
 | Word | What it means | Think of it like this |
 |---|---|---|
-| scalar | One number. | One price on a label. |
+| remainder | What is left over after dividing as many whole times as possible. | The change after buying as many pens as you can. |
 | name | A label that points to a value. | A tag on a box. |
 | top to bottom | Python reads one line after another and does not look ahead. | Reading a recipe in order. |
 | update | Giving an existing name a new value. | Crossing out a price and writing a new one. |
@@ -19,32 +19,34 @@ Week 1, fourth teaching day. Complete ML03 first.
 
 ## Learn the idea
 
-Python reads instructions from the top to the bottom, one at a time. A name points to a value. Changing a name does not change a result that was already calculated. Multiplication uses * and division uses /. The text in quotation marks is a string even when it looks like a number. print shows its input.
+Python reads instructions from the top to the bottom, one at a time. A name points to a value. Changing a name does not change a result that was already calculated. Every value has a type: int, float, str or bool. The text in quotation marks is a string even when it looks like a number, and int or float turns it into a number. // gives the whole number of times one number fits into another and % gives the remainder. / always gives a float. An f-string puts values inside a sentence.
 
 ## Start on paper
 
-Draw three pens and label each UGX 1,000. Add them by hand: 1,000 + 1,000 + 1,000 is 3,000. Explain why 3 * 1000 gives the same total. Then write on paper every line the code below will print, before you run it.
+Draw pens labelled UGX 1,000 each. You have UGX 4,500. How many pens can you buy, and what change is left? Work it out on paper: 4 pens and UGX 500 change. Then write on paper every line the code below will print, before you run it.
 
 ## Worked example
 
 ```python
-units = 3
+money = "4500"
 price = 1000
-total = units * price
-print(total)
-print(total / units)
-print("1000")
-units = 4
-print(total)
-total = units * price
-print(total)
+cash = int(money)
+pens = cash // price
+change = cash % price
+print(type(money), type(cash))
+print(pens, change)
+print(f"{pens} pens and {change} shillings change")
+price = 1500
+print(pens)
+pens = cash // price
+print(pens, cash / price)
 ```
 
-Run it, then compare: 3000, 1000.0, 1000, 3000 and 4000, on separate lines. The quoted 1000 is text. Changing units alone does not recalculate an earlier total.
+Run it, then compare: Line one: <class 'str'> <class 'int'>, because the quoted 4500 is text until int converts it. Line two: 4 and 500. Line three: 4 pens and 500 shillings change. Line four: still 4, because pens was worked out before the price changed. Line five: 3 and 3.0, because / always gives a float.
 
 ## Your turn
 
-In a new code cell calculate the price of 5 books at UGX 3000 each and print it. Change the quantity to 2 and recalculate. In a text cell explain why the old total did not change until you recalculated it. Save F01.ipynb.
+In a new code cell: a book costs UGX 3500 and your money arrives as the text "20000". Convert it, work out how many books you can buy and the change, and print both in one f-string sentence. Change the price to 4000 and recalculate. In a text cell explain why the old number of books did not change until you recalculated it. Save F01.ipynb.
 
 Run all cells from the top, save, close and reopen. Show the instructor your output and explanation.
 
@@ -52,9 +54,9 @@ Run all cells from the top, save, close and reopen. Show the instructor your out
 
 10 minutes recall; 20 minutes paper example; 20 minutes run the code slowly together; 10 minutes break; 30 minutes learner variation; 20 minutes individual explanation and repair; 10 minutes save and exit check. Total 120. Visit all five learners and ask what each symbol and unit means before asking them to change it.
 
-Reference: 15000, then 6000. A calculation runs when its line runs and it does not update by itself. Ask the learner to point to the changed input and rerun from the first cell.
+Reference: 5 books and 2500 shillings change, then 5 books and 0 shillings change. A calculation runs when its line runs and it does not update by itself. Ask the learner to point to the changed input and rerun from the first cell.
 
-Repair: If quotation marks surround a quantity, remove them so it is a number. If a total looks stale, rerun the line that calculates it. Do not move on until the learner can predict both totals.
+Repair: If int stops with a ValueError, the text has a comma or a letter in it. If a number looks stale, rerun the line that calculates it. Do not move on until the learner can predict every line.
 
 Carry unfinished work into the next core session. Lab work goes in that week's build log. Give one strength and one next step.
 

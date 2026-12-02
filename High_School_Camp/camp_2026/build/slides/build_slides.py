@@ -216,7 +216,10 @@ def _chart_house_colours(plt):
 
 # ---------------------------------------------------------------- capture program output and charts
 def capture_block(track, ident, l, bi):
-    cache = AUTO / f'{ident}_b{bi}_v4.json'
+    import hashlib
+    # The key includes the code of this block and every block before it, so editing a lesson never reuses stale output.
+    src = '\n# --\n'.join(b.get('code') or '' for b in l['blocks'][:bi + 1])
+    cache = AUTO / f'{ident}_b{bi}_v5_{hashlib.md5(src.encode()).hexdigest()[:8]}.json'
     if cache.exists():
         return json.loads(cache.read_text())
     blocks = l['blocks']
