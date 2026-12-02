@@ -172,6 +172,8 @@ Words: bar chart, histogram, box plot, axis label, title, finding.
 
 Saved in your build log: ML11.ipynb with a labelled bar chart, one finding with a number, one limitation, and the rainfall answer.
 
+Then lab F04, Matrices, weighted sums and slope.
+
 ### Session 12. Show your first chart and choose your project question
 
 Question: Can I take a table from a file to a labelled chart and a careful finding on my own?
@@ -183,8 +185,6 @@ By the end: you can load a table, check it, total it, chart it, write two findin
 Words: show-and-tell, reproducible, data dictionary, target, input, limitation.
 
 Saved in your build log: ML12.ipynb: totals, one labelled chart, two findings, one limitation, a missing-value check, a restarted-kernel run, and a three-sentence project question.
-
-Then lab F04, Matrices, weighted sums and slope.
 
 
 ## Week 5. Baselines and a line (badge: Baseline Breaker)

@@ -130,7 +130,7 @@ def main():
             while d in hol or d.weekday() > 4:
                 d += dt.timedelta(1)
             if d != orig:
-                moved.append((orig, d))
+                moved.append((orig, d, f'F{k + 1:02d}'))
             rows.append(dict(date=d.isoformat(), kind='lab', code=f'F{k + 1:02d}', title=lab['title'], build=LAB_BUILD[k], where='online', time=a.lab_time, timeText=time_text(a.lab_time)))
     for mv in a.move:
         code, newd = mv.split('=', 1)
@@ -138,6 +138,8 @@ def main():
         if len(hits) != 1:
             sys.exit(f'--move {code}: no single session with that code')
         hits[0]['date'] = dt.date.fromisoformat(newd).isoformat()
+    # a lab placed by hand with --move is no longer described as moved by a holiday
+    moved = [m for m in moved if m[2] not in {mv.split('=', 1)[0] for mv in a.move}]
     rows.sort(key=lambda r: (r['date'], r['kind'] != 'core'))
     # weeks
     weeks = []
@@ -167,6 +169,9 @@ def main():
     r = subprocess.run(['node', str(HERE / 'calendar_docx.js'), str(cfgp), str(docx)], capture_output=True, text=True)
     print(r.stdout.strip(), r.stderr.strip()[:400])
     subprocess.run(['soffice', '--headless', '--convert-to', 'pdf', '--outdir', str(out), str(docx)], capture_output=True)
+    pdf = out / f'{stem}.pdf'
+    if not pdf.exists() or pdf.stat().st_mtime < docx.stat().st_mtime:
+        print(f'WARNING: {pdf.name} was not updated. Close it in LibreOffice or remove a stale .~lock file, then convert {docx.name} again.')
     print('wrote', docx.name, 'and PDF; ends', end.isoformat())
     for r_ in rows:
         print(r_['date'], dt.date.fromisoformat(r_['date']).strftime('%a'), r_['where'][:3], r_['code'], r_['title'][:45])

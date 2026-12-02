@@ -14,7 +14,7 @@ Lists, vectors and NumPy arrays. Output: F02.ipynb with a worked result, an indi
 
 Variation, proportions and probability. Output: F03.ipynb with a worked result, an individual variation and a plain-language explanation.
 
-## Week 4: ML12, then F04
+## Week 4: ML11, then F04
 
 Matrices, weighted sums and slope. Output: F04.ipynb with a worked result, an individual variation and a plain-language explanation.
 

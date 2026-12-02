@@ -1216,7 +1216,7 @@ LABS = [
          errors=[("The deviations add up to zero", "The signed deviations were added without squaring them.", "Square each deviation first, then add them."),
                  ("A percentage above 100", "The whole was divided by the part.", "Divide the part by the whole, then multiply by 100.")]),
     dict(title="Matrices, weighted sums and slope",
-         after="ML12",
+         after="ML11",
          question="How does a model turn two measurements into one prediction?",
          words=[("matrix", "A table of numbers with rows and columns.", "A page of a register."),
                 ("shape", "Rows by columns.", "How many lines and headings."),

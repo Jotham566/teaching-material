@@ -153,7 +153,7 @@ def da_box_branches(w, h, **_):
     f, ax = _axes(w, h)
     su = sales()
     data = [su[su['branch'] == b]['line_value'] for b in SHOPS]
-    ax.boxplot(data, labels=SHOPS, widths=0.5, patch_artist=True, medianprops=dict(color=RED, lw=3.4), boxprops=dict(facecolor=PAPER, lw=2),
+    ax.boxplot(data, tick_labels=SHOPS, widths=0.5, patch_artist=True, medianprops=dict(color=RED, lw=3.4), boxprops=dict(facecolor=PAPER, lw=2),
                whiskerprops=dict(lw=2), capprops=dict(lw=2), flierprops=dict(marker='o', markersize=5, markerfacecolor=GREY, markeredgecolor=GREY))
     ax.set_ylim(0, 12000)
     for i, dd in enumerate(data, start=1):
@@ -170,7 +170,7 @@ def da_median_branches(w, h, **_):
     d = daily()
     names = ['Roadside', 'Campus Gate', 'Central Market']
     data = [d[d['branch'] == b]['customers_counted'] for b in names]
-    ax.boxplot(data, labels=names, vert=False, widths=0.5, patch_artist=True, medianprops=dict(color=RED, lw=3.2), boxprops=dict(facecolor=PAPER, lw=1.8),
+    ax.boxplot(data, tick_labels=names, vert=False, widths=0.5, patch_artist=True, medianprops=dict(color=RED, lw=3.2), boxprops=dict(facecolor=PAPER, lw=1.8),
                whiskerprops=dict(lw=1.8), capprops=dict(lw=1.8), flierprops=dict(marker='o', markersize=5, markerfacecolor=GREY, markeredgecolor=GREY))
     for i, dd in enumerate(data, start=1):
         ax.text(dd.median(), i + 0.38, f'median {dd.median():g}', fontsize=17, fontweight='bold', color=RED, ha='center')

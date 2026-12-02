@@ -723,7 +723,7 @@ def ml_chart_trio(w, h, **_):
             cap, sub = 'Histogram', 'see how values spread'
         else:
             data = [d[d['item'] == i]['units'] for i in ['Book', 'Juice', 'Pen']]
-            bp = ax.boxplot(data, labels=['Book', 'Juice', 'Pen'], patch_artist=True, medianprops=dict(color=INK, linewidth=2.6), boxprops=dict(facecolor=PAPER, edgecolor=INK, linewidth=2), whiskerprops=dict(color=INK, linewidth=2), capprops=dict(color=INK, linewidth=2))
+            bp = ax.boxplot(data, tick_labels=['Book', 'Juice', 'Pen'], patch_artist=True, medianprops=dict(color=INK, linewidth=2.6), boxprops=dict(facecolor=PAPER, edgecolor=INK, linewidth=2), whiskerprops=dict(color=INK, linewidth=2), capprops=dict(color=INK, linewidth=2))
             ax.set_yticks([])
             ax.spines['left'].set_visible(False)
             cap, sub = 'Box plot', 'compare the spread'

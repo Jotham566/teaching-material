@@ -59,7 +59,7 @@ PRACTICE = {
            'Build the approved project incrementally. Save your independent attempt before any supervised AI critique.',
            'Rerun and save the project at session 22; rehearse your talk and a small code change.'],
 }
-LAB_AFTER = {3: 'F01', 6: 'F02', 9: 'F03', 12: 'F04'}
+LAB_AFTER = {int(lab['after'][2:]): f'F{k + 1:02d}' for k, lab in enumerate(LABS)}  # session number -> lab, from each lab's `after`
 
 
 def write(path, text):

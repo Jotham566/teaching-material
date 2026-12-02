@@ -50,7 +50,7 @@ References include numeric data summaries, SQL and an ML held-back-set implement
 
 ## Added ML foundation labs
 
-Follow curriculum/FOUNDATION_LABS.md. Teach F01 after ML03, F02 after ML06, F03 after ML09 and F04 after ML12 on the fourth day of each of weeks 1–4. Each lab proposes two hours including a break. Check the learner can explain and reproduce the evidence before advancing. No previous Python or advanced mathematics is an entry requirement. Every learner brings their own laptop and charger; check it before enrolment.
+Follow curriculum/FOUNDATION_LABS.md. Teach F01 after ML03, F02 after ML06, F03 after ML09 and F04 after ML11 on the fourth day of each of weeks 1–4. Each lab proposes two hours including a break. Check the learner can explain and reproduce the evidence before advancing. No previous Python or advanced mathematics is an entry requirement. Every learner brings their own laptop and charger; check it before enrolment.
 
 ## Responsible AI literacy
 

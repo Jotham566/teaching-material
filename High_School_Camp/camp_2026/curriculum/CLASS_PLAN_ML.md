@@ -112,7 +112,7 @@ Product of the week: Your first chart and a project question, plus F04.
 
 Practice between classes: Finish the cleaning log and labelled charts. Rerun your first-chart notebook; write two findings and one limitation.
 
-Lab: ML12 then F04, Matrices, weighted sums and slope.
+Lab: ML11 then F04, Matrices, weighted sums and slope.
 
 ### ML10. Cleaning without hiding evidence
 

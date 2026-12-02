@@ -159,7 +159,7 @@ def da_hero_dist(w, h, **_):
     fmt_axis_money(ax, 'x')
     ax2 = axs[1]
     data = [su[su['branch'] == b]['line_value'] for b in ['Central Market', 'Campus Gate', 'Roadside']]
-    bp = ax2.boxplot(data, labels=['Central\nMarket', 'Campus\nGate', 'Roadside'], widths=0.55, patch_artist=True, showfliers=False,
+    bp = ax2.boxplot(data, tick_labels=['Central\nMarket', 'Campus\nGate', 'Roadside'], widths=0.55, patch_artist=True, showfliers=False,
                      medianprops=dict(color=RED, lw=3), boxprops=dict(facecolor=PAPER, lw=1.8), whiskerprops=dict(lw=1.8), capprops=dict(lw=1.8))
     ax2.set_ylim(0, 10000)
     ax2.set_title('Groups side by side', loc='left', fontsize=17)
@@ -242,7 +242,7 @@ def da_box_branches(w, h, **_):
     su = sales()
     names = ['Central Market', 'Campus Gate', 'Roadside']
     data = [su[su['branch'] == b]['line_value'] for b in names]
-    ax.boxplot(data, labels=names, widths=0.55, patch_artist=True, medianprops=dict(color=RED, lw=3.2), boxprops=dict(facecolor=PAPER, lw=1.8),
+    ax.boxplot(data, tick_labels=names, widths=0.55, patch_artist=True, medianprops=dict(color=RED, lw=3.2), boxprops=dict(facecolor=PAPER, lw=1.8),
                whiskerprops=dict(lw=1.8), capprops=dict(lw=1.8), flierprops=dict(marker='o', markersize=4, markerfacecolor=GREY, markeredgecolor=GREY))
     ax.set_ylim(0, 22000)
     for i, dd in enumerate(data, start=1):
@@ -260,7 +260,7 @@ def da_median_branches(w, h, **_):
     d = daily()
     names = ['Roadside', 'Campus Gate', 'Central Market']
     data = [d[d['branch'] == b]['customers_counted'] for b in names]
-    ax.boxplot(data, labels=names, vert=False, widths=0.55, patch_artist=True, medianprops=dict(color=RED, lw=3.2), boxprops=dict(facecolor=PAPER, lw=1.8),
+    ax.boxplot(data, tick_labels=names, vert=False, widths=0.55, patch_artist=True, medianprops=dict(color=RED, lw=3.2), boxprops=dict(facecolor=PAPER, lw=1.8),
                whiskerprops=dict(lw=1.8), capprops=dict(lw=1.8), flierprops=dict(marker='o', markersize=5, markerfacecolor=GREY, markeredgecolor=GREY))
     for i, dd in enumerate(data, start=1):
         ax.text(dd.median(), i + 0.38, f'median {dd.median():g}', fontsize=16, fontweight='bold', color=RED, ha='center')

@@ -1,6 +1,6 @@
 # F04 Matrices, weighted sums and slope
 
-Week 4, fourth teaching day. Complete ML12 first.
+Week 4, fourth teaching day. Complete ML11 first.
 
 **Today's question.** How does a model turn two measurements into one prediction?
 

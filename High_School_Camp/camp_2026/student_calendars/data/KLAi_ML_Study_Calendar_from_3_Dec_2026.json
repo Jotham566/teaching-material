@@ -143,6 +143,16 @@
    "timeText": "2:00 to 3:30 pm"
   },
   {
+   "date": "2026-12-30",
+   "kind": "lab",
+   "code": "F04",
+   "title": "Matrices, weighted sums and slope",
+   "build": "the weighted sum behind a prediction",
+   "where": "online",
+   "time": "14:00-16:00",
+   "timeText": "2:00 to 4:00 pm"
+  },
+  {
    "date": "2026-12-31",
    "kind": "core",
    "code": "ML12",
@@ -161,16 +171,6 @@
    "where": "person",
    "time": "14:00-17:00",
    "timeText": "2:00 to 5:00 pm"
-  },
-  {
-   "date": "2027-01-04",
-   "kind": "lab",
-   "code": "F04",
-   "title": "Matrices, weighted sums and slope",
-   "build": "the weighted sum behind a prediction",
-   "where": "online",
-   "time": "14:00-16:00",
-   "timeText": "2:00 to 4:00 pm"
   },
   {
    "date": "2027-01-05",
