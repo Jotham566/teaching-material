@@ -63,12 +63,12 @@ Start from the topic on your progress map. In the last 20 minutes choose the sup
 
 Ask for the prediction first: Before you look at the datasets again, write the question you would most like a model to answer.
 
-Correct result: Your three sentences name a question a table can answer, one supplied dataset (synthetic_homes.csv, synthetic_fares.csv or the iris flowers), and the target to predict. Inputs must be known before the target is. Good: predict monthly rent from area and rooms. Weak: explain why rents are high.
+Correct result: Your three sentences name a question a table can answer, one supplied dataset (synthetic_homes.csv, synthetic_fares.csv or the iris flowers), and the target to predict. Features must be known before the target is. Good: predict monthly rent from area and rooms. Weak: explain why rents are high.
 
 Investigate, with answers:
 
 - Which column is the target in synthetic_fares.csv? Answer: fare_ugx, the price of the trip.
-- Why does a prediction question need inputs known beforehand? Answer: A model cannot use information that only exists after the answer.
+- Why does a prediction question need features known beforehand? Answer: A model cannot use information that only exists after the target is known.
 
 Modify: Rewrite a question that asks why into one that asks for a prediction. Answer: Why are rents high becomes: can area and rooms predict monthly rent?
 
@@ -96,7 +96,7 @@ Build log entry to look for: ML12.ipynb: totals, one labelled chart, two finding
 ## Questions to ask, with expected answers
 
 - What do you do first if the totals disagree? Expected: Compare row counts at each step to find where rows changed.
-- What makes a project question suitable? Expected: A table can answer it, a target exists, and its inputs are known beforehand.
+- What makes a project question suitable? Expected: A table can answer it, a target exists, and its features are known beforehand.
 
 ## Online version
 

@@ -15,11 +15,11 @@ Week 4, fourth teaching day. Complete ML11 first.
 | weight | A number that says how much an input counts. | How many points each goal is worth. |
 | weighted sum | Multiply each input by its weight and add the results. | Adding up the points from every goal. |
 | intercept | The starting amount before any input is added. | A fixed fee. |
-| slope | How much the answer changes when one input rises by one unit. | Extra rent for each extra square metre. |
+| slope | How much the prediction changes when one input rises by one unit. | Extra rent for each extra square metre. |
 
 ## Learn the idea
 
-A matrix is a rectangular table of numbers, and its shape is rows by columns. In NumPy a 2-D array holds one home on each row: [[40, 2], [60, 3]] has two homes with two measurements each. A weighted sum multiplies each input by its weight and adds the results. np.dot does this for every row at once. In the invented rule rent = 100000 + 3000 * area + 20000 * rooms, 100000 is the intercept and 3000 and 20000 are weights. The slope for area is the change in rent for one extra square metre, with rooms held fixed. These numbers are supplied for teaching. A model later learns weights from examples.
+A matrix is a rectangular table of numbers, and its shape is rows by columns. In NumPy a 2-D array holds one home on each row: [[40, 2], [60, 3]] has two homes with two measurements each. A weighted sum multiplies each input by its weight and adds the results. np.dot does this for every row at once. In the invented rule rent = 100000 + 3000 * area + 20000 * rooms, 100000 is the intercept and 3000 and 20000 are weights. The slope for area is the change in rent for one extra square metre, with rooms held fixed. These numbers are supplied for teaching. Later, training finds the weights from examples.
 
 ## Start on paper
 

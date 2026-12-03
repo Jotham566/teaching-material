@@ -15,7 +15,7 @@ Week 1, fourth teaching day. Complete ML03 first.
 | top to bottom | Python reads one line after another and does not look ahead. | Reading a recipe in order. |
 | update | Giving an existing name a new value. | Crossing out a price and writing a new one. |
 | method | An action a value carries out, written after a dot, such as text.strip(). | Asking a tailor to shorten a sleeve. |
-| prediction on paper | Writing what you expect before you run. | Guessing the match score before kick-off. |
+| prediction on paper | Writing what you expect before you run. | Predicting the match score before kick-off. |
 
 ## Learn the idea
 

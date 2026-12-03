@@ -211,7 +211,7 @@ def ml_r3_print(w, h):
 def ml_r3_pipeline(w, h):
     s = Scene(w, h)
     cw = (w - 0.4) / 3
-    stages = [('120 homes we know', False), ('the computer learns a line', True), ('a guess for a new home', None)]
+    stages = [('120 homes we know', False), ('the model fits a line', True), ('a prediction for a new home', None)]
     for i, (cap, line) in enumerate(stages):
         x = 0.2 + i * cw
         if i < 2:

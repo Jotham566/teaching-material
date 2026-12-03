@@ -59,7 +59,7 @@ Your rule from session 4 becomes a function. Three asserts test it, and a loop c
 Ask for the prediction first: Predict how many of the eight flowers the function names correctly.
 
 ```python
-def guess_species(petal_length):
+def predict_species(petal_length):
     if petal_length < 2.5:
         return "setosa"
     elif petal_length < 4.8:
@@ -67,13 +67,13 @@ def guess_species(petal_length):
     else:
         return "virginica"
 
-assert guess_species(1.4) == "setosa"
-assert guess_species(4.7) == "versicolor"
-assert guess_species(6.0) == "virginica"
+assert predict_species(1.4) == "setosa"
+assert predict_species(4.7) == "versicolor"
+assert predict_species(6.0) == "virginica"
 flowers = [[1.4, "setosa"], [1.4, "setosa"], [4.7, "versicolor"], [4.5, "versicolor"], [4.9, "versicolor"], [6.0, "virginica"], [5.1, "virginica"], [5.9, "virginica"]]
 right = 0
 for flower in flowers:
-    if guess_species(flower[0]) == flower[1]:
+    if predict_species(flower[0]) == flower[1]:
         right = right + 1
 print(right)
 ```
@@ -91,7 +91,7 @@ Modify: Add the flower [4.9, "versicolor"] again to the list and recount. Answer
 flowers = flowers + [[4.9, "versicolor"]]
 right = 0
 for flower in flowers:
-    if guess_species(flower[0]) == flower[1]:
+    if predict_species(flower[0]) == flower[1]:
         right = right + 1
 ```
 

@@ -321,8 +321,8 @@ def ml_features_target(w, h, **_):
     s.arrow(mx, my, mx + 0.5, my, lw=2.6, head=18)
     s.box(mx + 0.6, my - 0.85, 1.7, 1.7, 'model', size=26, weight='bold', r=0.08, fill='#111111', edge='#111111', color=PAPER)
     s.arrow(mx + 2.4, my, mx + 2.9, my, lw=2.6, head=18)
-    s.text(mx + 3.0, my, 'a guess\nof the rent', size=24, weight='bold', ha='left')
-    s.text(w / 2, 0.5, 'The model sees the features. The target stays hidden when it guesses.', size=20, color=BODY)
+    s.text(mx + 3.0, my, 'a prediction\nof the rent', size=24, weight='bold', ha='left')
+    s.text(w / 2, 0.5, 'The model sees the features. The target stays hidden when it predicts.', size=20, color=BODY)
     return s
 
 
@@ -333,7 +333,7 @@ def ml_leakage_timeline(w, h, **_):
     s.arrow(0.25, y, w - 0.2, y, lw=3, head=22)
     s.text(0.3, y - 0.4, 'time', size=18, color=MUTE, ha='left')
     spec = [(0.3, 2.35, PAPER, INK, 'before', 'area, rooms', INK),
-            (2.9, 2.2, GOLD, INK, 'the answer', 'selling price', INK),
+            (2.9, 2.2, GOLD, INK, 'the target', 'selling price', INK),
             (5.3, 2.2, PAPER, RED, 'after', 'final payment', RED)]
     for x, bw, fill, edge, head, sub, col in spec:
         s.box(x, y + 0.55, bw, 1.55, '', fill=fill, edge=edge, lw=2.4 if edge == RED else 2, r=0.05)
@@ -343,7 +343,7 @@ def ml_leakage_timeline(w, h, **_):
     s.icon('check', 0.3 + 2.35 / 2, y, 0.5)
     s.circle(2.9 + 1.1, y, 0.12, fill=INK)
     s.icon('cross', 5.3 + 1.1, y, 0.5)
-    s.text(w / 2, 1.1, 'A feature must exist before the answer does.', size=21, weight='bold')
+    s.text(w / 2, 1.1, 'A feature must exist before the target does.', size=21, weight='bold')
     s.text(w / 2, 0.45, 'Information from after it is leakage.', size=21, color=RED, weight='bold')
     return s
 
@@ -380,8 +380,8 @@ def ml_three_lines(w, h, **_):
     mb = np.full_like(y, y.mean())
     s = Scene(w, h)
     cw = 3.85
-    for k, (name, pred, line_fn, col) in enumerate([('plain mean guess', mb, lambda xs: np.full_like(xs, y.mean()), GREY),
-                                                     ('my guess line', hand, lambda xs: 100000 + 3000 * xs, RED),
+    for k, (name, pred, line_fn, col) in enumerate([('mean baseline', mb, lambda xs: np.full_like(xs, y.mean()), GREY),
+                                                     ('my hand-drawn line', hand, lambda xs: 100000 + 3000 * xs, RED),
                                                      ('the fitted line', fit, lambda xs: beta[0] + beta[1] * xs, INK)]):
         x0 = 0.1 + k * (cw + 0.12)
         ax = axes_in(s, x0 + 0.95, 1.55, cw - 1.1, h - 2.55)
@@ -396,7 +396,7 @@ def ml_three_lines(w, h, **_):
         ax.set_xlabel('area', fontsize=16)
         s.text(x0 + cw / 2 + 0.3, h - 0.4, name, size=20, weight='bold')
         s.text(x0 + cw / 2 + 0.3, 0.95, money(mae(y, pred)), size=30, weight='bold', mono=True)
-        s.text(x0 + cw / 2 + 0.3, 0.45, 'average miss (UGX)', size=16, color=MUTE)
+        s.text(x0 + cw / 2 + 0.3, 0.45, 'mean absolute error (UGX)', size=16, color=MUTE)
     return s
 
 
@@ -443,7 +443,7 @@ def ml_seed_dice(w, h, **_):
     ax.axhline(np.mean(res), color=GREY, lw=2, ls='--')
     ax.set_xticks(xs)
     ax.set_xlabel('random_state (the seed of the shuffle)', fontsize=17)
-    ax.set_ylabel('average miss (UGX)', fontsize=17)
+    ax.set_ylabel('mean absolute error (UGX)', fontsize=17)
     lo, hi = min(res), max(res)
     ax.set_ylim(lo - (hi - lo) * 0.6, hi + (hi - lo) * 0.6)
     s.text(w / 2, h - 0.35, 'the same model, ten different shuffles', size=21, weight='bold')
@@ -470,11 +470,11 @@ def _test_panel(w, h, which):
     ax.set_yticklabels(['200k', '400k', '600k'])
     ax.set_xlabel('area (square metres)', fontsize=16)
     ax.set_ylabel('rent (UGX)', fontsize=16)
-    ax.text(0.98, 0.04, 'red line: the plain guess', transform=ax.transAxes, fontsize=16, color=RED, ha='right', va='bottom', fontweight='bold', family=figkit.FONT)
-    ttl = 'plain guess: the training mean' if which == 'base' else 'the fitted model'
+    ax.text(0.98, 0.04, 'red line: the baseline', transform=ax.transAxes, fontsize=16, color=RED, ha='right', va='bottom', fontweight='bold', family=figkit.FONT)
+    ttl = 'baseline: the training mean' if which == 'base' else 'the fitted model'
     s.text(w / 2, h - 0.4, ttl, size=21, weight='bold')
     s.text(w / 2, 0.95, money(mae(y[te], p)), size=30, weight='bold', mono=True)
-    s.text(w / 2, 0.4, 'average miss on 30 unseen homes (UGX)', size=17, color=MUTE)
+    s.text(w / 2, 0.4, 'MAE on the 30 test-set homes (UGX)', size=17, color=MUTE)
     return s
 
 
@@ -498,7 +498,7 @@ def ml_fit_predict_flow(w, h, **_):
     top = h - 0.45
     s.table(0.2, top, [0.9], 0.55, [['X']] + [[str(v)] for v in Xv], size=21)
     s.table(1.2, top, [0.9], 0.55, [['y']] + [[str(v)] for v in yv], size=21)
-    s.text(1.15, top - 5 * 0.55 - 0.45, 'examples: inputs\nand answers', size=17, color=BODY)
+    s.text(1.15, top - 5 * 0.55 - 0.45, 'examples: features\nand targets', size=17, color=BODY)
     s.arrow(2.25, top - 1.4, 2.8, top - 1.4, lw=2.4, head=16)
     s.box(2.85, top - 2.0, 1.2, 1.2, 'fit', size=26, mono=True, weight='bold', fill='#111111', edge='#111111', color=PAPER, r=0.07)
     s.arrow(4.1, top - 1.4, 4.55, top - 1.4, lw=2.4, head=16)
@@ -510,7 +510,7 @@ def ml_fit_predict_flow(w, h, **_):
     ax.set_yticks([])
     s.text(6.05, top - 0.0, 'the learned line', size=19, weight='bold')
     s.text(6.05, 1.2, 'predict([[35]])\ngives 350', size=19, mono=True, weight='bold')
-    s.text(w / 2, 0.6, 'fit learns the line. predict reads a new answer from it.', size=18, color=BODY)
+    s.text(w / 2, 0.6, 'fit finds the line. predict reads new values from it.', size=18, color=BODY)
     return s
 # ======================================================================================== sessions 16 to 18
 from figs_ml import PETAL, _overfit_data, poly_gap_data, lock_icon, three_way, fares  # noqa: E402
@@ -606,13 +606,13 @@ def ml_overfit_curve(w, h, **_):
     s.circle(X + 0.1, h - 0.7, 0.13, fill=GOLD, lw=2)
     s.text(X + 0.4, h - 0.7, '8 training trips', size=19, ha='left')
     s.circle(X + 0.1, h - 1.2, 0.09, fill='#EDEDED', edge=GREY, lw=1.6)
-    s.text(X + 0.4, h - 1.2, 'new trips', size=19, ha='left')
+    s.text(X + 0.4, h - 1.2, 'test trips', size=19, ha='left')
     s.line(X - 0.05, h - 1.95, X + 0.3, h - 1.95, color=RED, lw=3.4)
     s.text(X + 0.4, h - 1.95, 'curve through every\ntraining trip', size=18, ha='left', color=RED, weight='bold')
-    s.text(X, h - 2.9, f'training miss  {mae(ytr, poly(xtr)):,.0f}\nnew trips miss {mae(yte, poly(xte)):,.0f}', size=17, ha='left', color=RED, mono=True)
+    s.text(X, h - 2.9, f'training MAE {mae(ytr, poly(xtr)):,.0f}\ntest MAE     {mae(yte, poly(xte)):,.0f}', size=17, ha='left', color=RED, mono=True)
     s.line(X - 0.05, h - 3.85, X + 0.3, h - 3.85, color=INK, lw=3.4)
     s.text(X + 0.4, h - 3.85, 'a plain line', size=19, ha='left', weight='bold')
-    s.text(X, h - 4.35, f'new trips miss {mae(yte, line(xte)):,.0f}', size=17, ha='left', mono=True)
+    s.text(X, h - 4.35, f'test MAE {mae(yte, line(xte)):,.0f}', size=17, ha='left', mono=True)
     return s
 
 
@@ -652,19 +652,19 @@ def ml_two_cuts(w, h, **_):
     bar(y1, [('all', 150, PAPER)])
     ax_ = w - 0.9
     s.arrow(ax_, y1 - 0.05, ax_, y2 + 0.65, color=RED, lw=2.4, head=16)
-    s.text(ax_ - 0.2, (y1 + y2 + 0.65) / 2, 'first cut: 30 flowers (20%)\nare held back until the end', size=18, ha='right', color=RED, weight='bold')
+    s.text(ax_ - 0.2, (y1 + y2 + 0.65) / 2, 'first cut: 30 flowers (20%)\nbecome the test set', size=18, ha='right', color=RED, weight='bold')
     s.text(0.5, y2 + 0.85, 'two parts', size=19, weight='bold', ha='left')
-    bar(y2, [('development', 120, BAND), ('held-back set', 30, GOLD)])
+    bar(y2, [('development', 120, BAND), ('test set', 30, GOLD)])
     s.arrow(ax_, y2 - 0.05, ax_, y3 + 0.65, color=RED, lw=2.4, head=16)
     s.text(ax_ - 0.2, (y2 + y3 + 0.65) / 2 + 0.05, 'second cut: 30 of the 120 (25%)\nbecome the validation part', size=18, ha='right', color=RED, weight='bold')
-    bar(y3, [('train', 90, PAPER), ('validation', 30, BAND), ('held-back set', 30, GOLD)])
+    bar(y3, [('train', 90, PAPER), ('validation', 30, BAND), ('test set', 30, GOLD)])
     return s
 
 
 @redraw('ml_checkpoint_two_list')
 def ml_checkpoint_two_list(w, h, **_):
     s = Scene(w, h)
-    items = ['the three split sizes', 'the baseline score', 'two validation scores', 'the chosen depth', 'the held-back accuracy', 'the confusion matrix', 'two limitations']
+    items = ['the three split sizes', 'the baseline score', 'two validation scores', 'the chosen max_depth', 'the test-set accuracy', 'the confusion matrix', 'two limitations']
     for i, t in enumerate(items):
         col, row = i // 4, i % 4
         x = 0.5 + col * 6.1
@@ -697,11 +697,11 @@ def ml_complexity_gap(w, h, **_):
     ticks = [t for t in ticks if t <= top * 1.05]
     ax.set_yticks(ticks)
     ax.set_yticklabels([f'{t:,}' for t in ticks])
-    ax.set_ylabel('average miss (UGX)', fontsize=17)
+    ax.set_ylabel('mean absolute error (UGX)', fontsize=17)
     s.rect(1.75, h - 1.05, 0.3, 0.3, fill=GOLD, lw=2)
     s.text(2.2, h - 0.9, 'training trips', size=18, ha='left')
     s.rect(4.35, h - 1.05, 0.3, 0.3, fill=PAPER, lw=2)
-    s.text(4.8, h - 0.9, 'new trips', size=18, ha='left')
+    s.text(4.8, h - 0.9, 'test trips', size=18, ha='left')
     s.text(w / 2, h - 0.35, 'the more it bends, the better it remembers', size=20, weight='bold')
     s.text(w / 2, 0.3, 'The same idea as a tree with too many questions.', size=18, color=BODY)
     return s
@@ -724,7 +724,7 @@ def num_dot(s, x, y, n, r=0.26):
 @redraw('ml_checkpoint_two_list')
 def ml_checkpoint_two_list(w, h, **_):
     s = Scene(w, h)
-    items = ['the three split sizes', 'the baseline score', 'two validation scores', 'the chosen depth', 'the held-back accuracy', 'the confusion matrix', 'two limitations']
+    items = ['the three split sizes', 'the baseline score', 'two validation scores', 'the chosen max_depth', 'the test-set accuracy', 'the confusion matrix', 'two limitations']
     pitch = (h - 0.4) / len(items)
     for i, t in enumerate(items):
         y = h - 0.2 - pitch * (i + 0.5)
@@ -796,7 +796,7 @@ def ml_plan_sizes(w, h, **_):
 def ml_plan_storyboard(w, h, **_):
     s = Scene(w, h)
     rows = [('Question', 'Can distance, rush hour and rain predict a boda-boda fare?'), ('Dataset', 'synthetic_fares.csv, 150 invented trips'), ('Target', 'fare_ugx'),
-            ('Inputs', 'distance_km, rush_hour, raining. Not tip_ugx.'), ('Baseline', 'the mean fare of the training trips'), ('Evaluation', 'mean absolute error in UGX, held-back set used once'), ('Limits', 'invented data, so no claim about real fares')]
+            ('Features', 'distance_km, rush_hour, raining. Not tip_ugx.'), ('Baseline', 'the mean fare of the training trips'), ('Evaluation', 'mean absolute error in UGX, test set used once'), ('Limits', 'invented data, so no claim about real fares')]
     s.box(0.2, 0.1, w - 0.4, h - 0.2, '', fill=PAPER, lw=2, r=0.04)
     pitch = (h - 0.4) / len(rows)
     for i, (a, b) in enumerate(rows):
@@ -825,13 +825,13 @@ def ml_fare_baseline_gaps(w, h, **_):
     ax.set_ylabel('fare (UGX)', fontsize=17)
     ax.set_yticks([0, 10000, 20000])
     ax.set_yticklabels(['0', '10k', '20k'])
-    s.text(4.8, h - 0.3, '30 validation trips and the plain guess', size=20, weight='bold')
+    s.text(4.8, h - 0.3, '30 validation trips and the baseline', size=20, weight='bold')
     X = 8.6
     s.line(X, h - 1.1, X + 0.55, h - 1.1, color=RED, lw=3.6)
-    s.text(X + 0.7, h - 1.1, 'the guess:', size=19, ha='left', weight='bold', color=RED)
+    s.text(X + 0.7, h - 1.1, 'baseline:', size=19, ha='left', weight='bold', color=RED)
     s.text(X, h - 1.65, f'always {money(mean)} UGX', size=21, ha='left', weight='bold', color=RED)
     s.line(X, h - 2.35, X + 0.55, h - 2.35, color=INK, lw=3)
-    s.text(X + 0.7, h - 2.35, 'the average miss:', size=19, ha='left', weight='bold')
+    s.text(X + 0.7, h - 2.35, 'the MAE:', size=19, ha='left', weight='bold')
     s.box(X, h - 3.7, 2.9, 1.0, f'{money(m["base_val"])} UGX', size=30, fill=GOLD, weight='bold', r=0.05, mono=True)
     s.text(X, h - 4.15, 'the average black bar', size=17, ha='left', color=BODY)
     return s
@@ -865,7 +865,7 @@ def ml_bar_to_beat(w, h, **_):
     x0, top = 3.0, h - 0.9
     vmax = m['base_val']
     L = w - x0 - 0.6
-    s.text(0.3, top, 'plain guess', size=24, weight='bold', ha='left')
+    s.text(0.3, top, 'baseline', size=24, weight='bold', ha='left')
     s.rect(x0, top - 0.4, L, 0.8, fill=GOLD, lw=2.4)
     s.text(x0 + L - 0.25, top, f'{money(vmax)}', size=28, weight='bold', mono=True, ha='right')
     y2 = top - 1.7
@@ -874,7 +874,7 @@ def ml_bar_to_beat(w, h, **_):
     s.line(x0 + L, top - 0.45, x0 + L, y2 - 0.45, color=RED, lw=2.6, dash=True)
     s.line(x0 + L * 0.55, y2 - 0.45, x0 + L, y2 - 0.45, color=RED, lw=2.6, dash=True)
     s.text(x0, y2 - 0.85, 'must end shorter than the bar above', size=20, ha='left', color=RED, weight='bold')
-    s.text(x0, 0.4, 'average miss on the 30 validation trips, in UGX', size=18, color=MUTE, ha='left')
+    s.text(x0, 0.4, 'MAE on the 30 validation trips, in UGX', size=18, color=MUTE, ha='left')
     return s
 
 
@@ -882,7 +882,7 @@ def ml_bar_to_beat(w, h, **_):
 @redraw('ml_same_split')
 def ml_same_split(w, h, **_):
     s = Scene(w, h)
-    cands = ['plain guess', 'distance only', 'distance, rush, rain']
+    cands = ['baseline', 'distance only', 'distance, rush, rain']
     for i, c in enumerate(cands):
         y = h - 1.0 - i * 1.1
         s.box(0.2, y - 0.37, 2.9, 0.74, c, size=18, weight='bold', r=0.05)
@@ -932,7 +932,7 @@ def ml_decision_card(w, h, **_):
     s.box(0.25, 0.25, w - 0.5, h - 0.5, '', fill=PAPER, lw=2.4, r=0.05)
     s.text(0.7, h - 0.8, 'Decision', size=26, weight='bold', ha='left')
     s.text(0.7, h - 1.85, 'I keep distance, rush hour and\nrain as inputs.', size=22, ha='left')
-    s.text(0.7, h - 3.0, f'Validation error {money(m["val"]["three"])} UGX,\nagainst {money(m["base_val"])} for the plain guess.', size=22, ha='left')
+    s.text(0.7, h - 3.0, f'Validation error {money(m["val"]["three"])} UGX,\nagainst {money(m["base_val"])} for the baseline.', size=22, ha='left')
     s.text(0.7, h - 4.15, 'I leave out tip_ugx: it is known\nonly after the trip.', size=22, ha='left', color=RED, weight='bold')
     return s
 
@@ -952,23 +952,23 @@ def ml_val_vs_test(w, h, **_):
         for b, v in zip(bars, vals):
             ax.text(b.get_x() + b.get_width() / 2, v + 60, f'{v:,.0f}', ha='center', va='bottom', fontsize=17, fontweight='bold', family=figkit.FONT)
     ax.set_xticks(x)
-    ax.set_xticklabels(['validation trips', 'held-back trips'], fontsize=18)
+    ax.set_xticklabels(['validation trips', 'test trips'], fontsize=18)
     ax.set_ylim(0, 6200)
     ax.set_yticks([])
     ax.spines['left'].set_visible(False)
     s.rect(0.9, h - 1.2, 0.3, 0.3, fill=PAPER, lw=2)
-    s.text(1.35, h - 1.05, 'plain guess', size=19, ha='left')
+    s.text(1.35, h - 1.05, 'baseline', size=19, ha='left')
     s.rect(3.6, h - 1.2, 0.3, 0.3, fill=GOLD, lw=2)
     s.text(4.05, h - 1.05, 'model', size=19, ha='left')
-    s.text(w / 2, h - 0.4, 'average miss (UGX)', size=21, weight='bold')
-    s.text(w / 2, 0.3, 'The lead is smaller on the held-back trips, and that is normal.', size=17, color=BODY)
+    s.text(w / 2, h - 0.4, 'mean absolute error (UGX)', size=21, weight='bold')
+    s.text(w / 2, 0.3, 'The lead is smaller on the test trips, and that is normal.', size=17, color=BODY)
     return s
 
 
 @redraw('ml_handover_checklist')
 def ml_handover_checklist(w, h, **_):
     s = Scene(w, h)
-    items = ['the data file sits beside the notebook', 'Restart and Run All works from the top', 'the data origin is stated, and it is invented', 'validation and held-back set are reported apart', 'limits are written next to the result']
+    items = ['the data file sits beside the notebook', 'Restart and Run All works from the top', 'the data origin is stated, and it is invented', 'validation and test scores are reported apart', 'limits are written next to the result']
     pitch = (h - 0.4) / len(items)
     for i, t in enumerate(items):
         y = h - 0.2 - pitch * (i + 0.5)
@@ -997,7 +997,7 @@ def ml_one_page_report(w, h, **_):
 @redraw('ml_parent_five_slides')
 def ml_parent_five_slides(w, h, **_):
     s = Scene(w, h)
-    cards = [('1', 'Question', 'distance, rush\nhour and rain:\na fare?'), ('2', 'Data', '150 invented\ntrips'), ('3', 'Check', 'a plain guess,\nthen the model'),
+    cards = [('1', 'Question', 'distance, rush\nhour and rain:\na fare?'), ('2', 'Data', '150 invented\ntrips'), ('3', 'Check', 'a baseline,\nthen the model'),
              ('4', 'Result', 'the error in UGX\nbeside the\nbaseline'), ('5', 'Limit', 'what it\ncannot tell')]
     cw, gap = 2.12, 0.3
     x0 = (w - (5 * cw + 4 * gap)) / 2
@@ -1017,10 +1017,10 @@ def ml_parent_five_slides(w, h, **_):
 def ml_claim_evidence(w, h, **_):
     m = fares_models()
     s = Scene(w, h)
-    s.box(0.2, h - 1.9, w - 0.4, 1.6, 'Claim: the model guesses fares\nbetter than a plain guess.', size=22, weight='bold', fill=GOLD, lw=2.2, r=0.05)
+    s.box(0.2, h - 1.9, w - 0.4, 1.6, 'Claim: the model predicts fares\nbetter than the baseline.', size=22, weight='bold', fill=GOLD, lw=2.2, r=0.05)
     s.arrow(w / 2, h - 1.95, w / 2, h - 2.6, lw=2.2, head=14)
     bw = (w - 0.4 - 0.3) / 2
-    for i, (ttl, txt) in enumerate([('evidence one', f'the plain guess\nmisses by\n{money(m["base_test"])} UGX'), ('evidence two', f'the model\nmisses by\n{money(m["test_three"])} UGX')]):
+    for i, (ttl, txt) in enumerate([('evidence one', f'the baseline\nmisses by\n{money(m["base_test"])} UGX'), ('evidence two', f'the model\nmisses by\n{money(m["test_three"])} UGX')]):
         x = 0.2 + i * (bw + 0.3)
         s.box(x, 0.4, bw, 2.1, '', lw=2.2, r=0.05)
         s.text(x + bw / 2, 2.15, ttl, size=19, weight='bold', color=MUTE)
@@ -1031,7 +1031,7 @@ def ml_claim_evidence(w, h, **_):
 @redraw('ml_audience_cards')
 def ml_audience_cards(w, h, **_):
     s = Scene(w, h)
-    rows = [('a parent hears', 'It guesses the fare from the distance.\nIt was checked on trips it never saw.', GOLD),
+    rows = [('a parent hears', 'It predicts the fare from the distance.\nIt was checked on trips it never saw.', GOLD),
             ('a classmate hears', 'Linear regression with three inputs,\ncompared with a mean baseline.', PAPER)]
     ch = 2.15
     for i, (who, say, f) in enumerate(rows):
@@ -1193,7 +1193,7 @@ def ml_matrix_rows(w, h, **_):
     rows = [['home', 'area_m2', 'rooms', 'rent'], ['0', '40', '2', '260,000'], ['1', '60', '3', '340,000'], ['2', '50', '2', '290,000']]
     s.table(0.3, h - 0.4, [1.2, 1.7, 1.4, 2.1], 0.75, rows, size=20, hl_rows=(3,), mono_cols=(1, 2, 3))
     s.text(w / 2, 1.2, 'the new row [50, 2] gives shape (3, 2)', size=21, weight='bold')
-    s.text(w / 2, 0.6, 'The weights stay the same, so the rule does not change.', size=18, color=BODY)
+    s.text(w / 2, 0.6, 'The weights stay the same, so the model does not change.', size=18, color=BODY)
     return s
 
 

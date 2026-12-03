@@ -59,7 +59,7 @@ CONCEPTS = {7: {'question': {'fig': 'da_tables_hero',
                  'title': 'Every column has a dtype that decides what it can do',
                  'fig': 'da_dtypes',
                  'points': ['int64 holds whole numbers.', 'float64 holds numbers with decimals.', 'object holds text.'],
-                 'say': 'When pandas reads a file it guesses what kind of value each column holds, and the guess is called the dtype. Whole numbers '
+                 'say': 'When pandas reads a file it infers what kind of value each column holds, and the inferred type is called the dtype. Whole numbers '
                         'become int64. Numbers with a decimal point become float64. Text becomes object. The dtype matters because it decides what '
                         'we may do. You can add up a column of numbers, and you cannot add up a column of names.\n'
                         '\n'
@@ -316,7 +316,7 @@ CONCEPTS = {7: {'question': {'fig': 'da_tables_hero',
                   'points': ['Each bar is a range of values.',
                              'Its height counts the sales in that range.',
                              'A long tail shows a few very large values.'],
-                  'say': 'A bar chart compares groups. A histogram shows the spread of one column of numbers. We cut the values into ranges, and '
+                  'say': 'A bar chart compares groups. A histogram shows the distribution of one column of numbers. We cut the values into ranges, and '
                          'each bar counts how many values land in a range. On this one, most sales are small, so the tall bars are on the left, and '
                          'a few large sales stretch out a thin tail to the right.\n'
                          '\n'

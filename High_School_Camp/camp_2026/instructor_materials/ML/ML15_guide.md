@@ -2,13 +2,13 @@
 
 Private. Keep this file out of the student folder.
 
-**Objective.** By the end: you can split data, fit a model and a baseline on the training part, and compare their errors on held-out homes.
+**Objective.** By the end: you can split data, fit a model and a baseline on the training part, and compare their errors on a test set.
 
-**Question of the day.** Does the rent model beat a plain guess on homes it has never seen?
+**Question of the day.** Does the rent model beat the baseline on homes it has never seen?
 
-**Where this is used.** A model can look perfect on the homes it learned from and still fail on a new one. Teams that build tools for lending, fares or weather test on cases kept aside. Would you trust a model that was only tested on its own homework?
+**Where this is used.** A model can look perfect on the homes it learned from and still fail on a new one. Teams that build tools for lending, fares or weather check it on a test set of cases held out from training. Would you trust a model that was only tested on its own homework?
 
-Prerequisite: ML14 Predicting a number with a line.
+Prerequisite: ML14 Predicting a number with linear regression.
 
 ## The 180 minutes
 
@@ -25,7 +25,7 @@ Where it overruns: The unpacking of four names into one line is the hardest part
 
 ## Block A. Split the homes
 
-Keep a quarter of the 120 homes back. The model must never see them while it learns.
+Hold a quarter of the 120 homes out as the test set. The model must never see them during training.
 
 Ask for the prediction first: Predict how many homes go to training and how many to testing.
 
@@ -39,12 +39,12 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random
 print(len(X_train), len(X_test))
 ```
 
-Correct result: The cell prints 90 and 30. The four names on the left receive training inputs, test inputs, training targets and test targets, in that order. random_state=7 fixes the shuffle so everyone gets the same split.
+Correct result: The cell prints 90 and 30. The four names on the left receive training features, test features, training targets and test targets, in that order. random_state=7 fixes the shuffle so everyone gets the same split.
 
 Investigate, with answers:
 
 - Why do we shuffle before splitting? Answer: The file may be in an order that puts similar homes together. A shuffle gives both parts a fair mix.
-- Which of the four names would hold the answers you must not peek at? Answer: y_test.
+- Which of the four names would hold the target values you must not peek at? Answer: y_test.
 
 Modify: Change test_size to 0.2 and run the split again. Answer: 96 homes train and 24 test.
 
@@ -54,9 +54,9 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_
 
 ## Block B. Baseline against model
 
-Fit a mean-guess baseline and a line on the 90 training homes. Measure both on the 30 held-out homes.
+Fit a baseline that predicts the mean and a linear regression on the 90 training homes. Measure both on the 30 test homes.
 
-Ask for the prediction first: Predict whether the model's average miss will be smaller than the baseline's, and by roughly how much.
+Ask for the prediction first: Predict whether the model's mean absolute error will be smaller than the baseline's, and by roughly how much.
 
 ```python
 from sklearn.dummy import DummyRegressor
@@ -69,7 +69,7 @@ model_mae = mean_absolute_error(y_test, model.predict(X_test))
 print(round(baseline_mae), round(model_mae))
 ```
 
-Correct result: The cell prints 110169 and 11889. The baseline misses by about UGX 110169 and the model by about UGX 11889, so on these 30 held-out homes the model is far better. Mean absolute error averages the misses and uses the unit of the target, shillings. The model wins by this much because the homes were generated from a formula, which makes them easy to learn. Real data would not be so kind.
+Correct result: The cell prints 110169 and 11889. The baseline misses by about UGX 110169 and the model by about UGX 11889, so on these 30 test homes the model is far better. Mean absolute error (MAE) averages the size of the errors and uses the unit of the target, shillings. The model wins by this much because the homes were generated from a formula, which makes them easy to learn. Real data would not be so kind.
 
 Investigate, with answers:
 
@@ -100,7 +100,7 @@ model_mae = mean_absolute_error(y_test, LinearRegression().fit(X_train, y_train)
 print(round(baseline_mae), round(model_mae))
 ```
 
-Build log entry to look for: ML15.ipynb with both errors, the sentence that the model beats the baseline on held-out homes, and the split unchanged.
+Build log entry to look for: ML15.ipynb with both errors, the sentence that the model beats the baseline on the test set, and the split unchanged.
 
 ## Misconceptions to listen for
 
@@ -110,8 +110,8 @@ Build log entry to look for: ML15.ipynb with both errors, the sentence that the 
 
 ## Questions to ask, with expected answers
 
-- Why report the baseline error next to the model error? Expected: Without it nobody knows whether the model is better than a plain guess.
-- What is held out? Expected: Rows the model never saw while it learned.
+- Why report the baseline error next to the model error? Expected: Without it nobody knows whether the model is better than the simplest possible model.
+- What is the test set? Expected: Rows held out from training, which the model never saw.
 
 ## Online version
 
@@ -131,13 +131,13 @@ For a hybrid group. The live class is 90 minutes on video with screen sharing. T
 
 1. Modify, Block A (Split the homes): Change test_size to 0.2 and run the split again.
 2. Modify, Block B (Baseline against model): Fit a model using only area_m2 and print its error.
-3. Make: Run the experiment, record the two errors, and say whether the model beats the baseline on the held-out homes. Keep the split as it is. Do not keep changing random_state to get a better score.
+3. Make: Run the experiment, record the two errors, and say whether the model beats the baseline on the test set. Keep the split as it is. Do not keep changing random_state to get a better score.
 
 When you finish, write two sentences: what you changed and how you checked it. Add a build log entry. Send a photo of your work or the notebook by the route the organiser sets, before the next class.
 
 ### Next class
 
-In the next class recall, ask: Why report the baseline error next to the model error? Expected: Without it nobody knows whether the model is better than a plain guess.
+In the next class recall, ask: Why report the baseline error next to the model error? Expected: Without it nobody knows whether the model is better than the simplest possible model.
 
 ## Build log and feedback
 

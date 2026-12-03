@@ -121,7 +121,7 @@ Saved in your build log: DA08.ipynb with 14 sales, 90000 shillings and a sentenc
 
 Question: Which item earns the most, and what is a typical sale in a small practice shop?
 
-Where this is used: Retail chains compare their branches by grouping sales and finding the best sellers. A typical sale and an unusually large one tell different stories. Which branch would you visit first, and why?
+Where this is used: Retail chains compare their branches by grouping sales and finding the best sellers. The mean sale and the median sale can tell different stories. Which branch would you visit first, and why?
 
 By the end: you can total a column by group, sort the result, and say when the median describes a column better than the mean.
 
@@ -179,9 +179,9 @@ Product of the week: Spread, distributions and relationships explored, with what
 
 Question: How spread out are the daily customer counts, and which sales are unusually large?
 
-Where this is used: Weather offices and football analysts work with long rows of numbers, such as daily rainfall or distance run. They check how spread out the numbers are and spot unusual days. Which day in a shop would you call unusual?
+Where this is used: Weather offices and football analysts work with long rows of numbers, such as daily rainfall or distance run. They measure the spread with the standard deviation and flag outliers. Which day in a shop would you call an outlier?
 
-By the end: you can turn a column into a NumPy array, calculate its mean, median, spread and percentiles, and find unusually large values.
+By the end: you can turn a column into a NumPy array, calculate its mean, median, standard deviation and percentiles, and find unusually large values.
 
 New library: NumPy.
 
@@ -193,7 +193,7 @@ Saved in your build log: DA13.ipynb with the four numbers from both routes and a
 
 Question: What does a typical sale look like, and does it differ between the three shops?
 
-Where this is used: A histogram shows what a typical day looks like, and a box plot shows how groups differ. Club analysts compare players and teams with plots like these. Which two shops would you compare first?
+Where this is used: A histogram shows the distribution of daily sales, and a box plot compares groups by their median and spread. Club analysts compare players and teams with plots like these. Which two shops would you compare first?
 
 By the end: you can draw a histogram and a box plot with seaborn and describe the shape, the middle and the outliers of a column.
 
@@ -207,7 +207,7 @@ Saved in your build log: DA14.ipynb with a histogram, a box plot, three medians 
 
 Question: Do busier days bring in more money, and does rain keep customers away?
 
-Where this is used: Taxi parks, shops and farms all ask whether rain changes demand. Two things moving together do not prove that one causes the other. Do rainy days keep customers away, or is something else going on?
+Where this is used: Taxi parks, shops and farms all ask whether rain changes demand. A correlation, two things moving together, does not prove that one causes the other. Do rainy days keep customers away, or is something else going on?
 
 By the end: you can draw a scatter plot coloured by group, read a correlation number, and say why a correlation does not prove one thing causes another.
 
@@ -236,7 +236,7 @@ Saved in your build log: DA16.ipynb with the function, two passing asserts, and 
 
 Question: Which product category earns the most, and can we trust the merge that tells us?
 
-Where this is used: Customers, products and sales usually live in separate tables, and analysts join them. A careless join can count one sale twice. How would you check that your total is still right after a join?
+Where this is used: Customers, products and sales usually live in separate tables, and analysts merge them on a shared column. A careless merge can count one sale twice. How would you check that your total is still right after a merge?
 
 By the end: you can merge two tables on a key, check the row count before and after, and spot a duplicated key that inflates a total.
 

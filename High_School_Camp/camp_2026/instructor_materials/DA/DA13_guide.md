@@ -2,11 +2,11 @@
 
 Private. Keep this file out of the student folder.
 
-**Objective.** By the end: you can turn a column into a NumPy array, calculate its mean, median, spread and percentiles, and find unusually large values.
+**Objective.** By the end: you can turn a column into a NumPy array, calculate its mean, median, standard deviation and percentiles, and find unusually large values.
 
 **Question of the day.** How spread out are the daily customer counts, and which sales are unusually large?
 
-**Where this is used.** Weather offices and football analysts work with long rows of numbers, such as daily rainfall or distance run. They check how spread out the numbers are and spot unusual days. Which day in a shop would you call unusual?
+**Where this is used.** Weather offices and football analysts work with long rows of numbers, such as daily rainfall or distance run. They measure the spread with the standard deviation and flag outliers. Which day in a shop would you call an outlier?
 
 Prerequisite: DA12 Show your first chart and explain what it says.
 

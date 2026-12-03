@@ -46,7 +46,7 @@ Open the student sheet and corresponding private instructor guide. Run the examp
 
 ## Build log and showcase operations
 
-References include numeric data summaries, SQL and an ML held-back-set implementation. They help you check that a learner's numbers are right. They are not an upload service and nothing is graded. The organiser must choose and rehearse the way learners share their project folders before it is promised to parents. Use SHOWCASE_GUIDE.md for friendly feedback, one strength and one next step for each learner. Do not copy university roster identifiers or gradebook rules into this camp.
+References include numeric data summaries, SQL and an ML train, validation and test split implementation. They help you check that a learner's numbers are right. They are not an upload service and nothing is graded. The organiser must choose and rehearse the way learners share their project folders before it is promised to parents. Use SHOWCASE_GUIDE.md for friendly feedback, one strength and one next step for each learner. Do not copy university roster identifiers or gradebook rules into this camp.
 
 ## Added ML foundation labs
 

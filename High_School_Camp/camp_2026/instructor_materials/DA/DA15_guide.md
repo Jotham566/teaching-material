@@ -6,7 +6,7 @@ Private. Keep this file out of the student folder.
 
 **Question of the day.** Do busier days bring in more money, and does rain keep customers away?
 
-**Where this is used.** Taxi parks, shops and farms all ask whether rain changes demand. Two things moving together do not prove that one causes the other. Do rainy days keep customers away, or is something else going on?
+**Where this is used.** Taxi parks, shops and farms all ask whether rain changes demand. A correlation, two things moving together, does not prove that one causes the other. Do rainy days keep customers away, or is something else going on?
 
 Prerequisite: DA14 Exploring distributions with seaborn.
 

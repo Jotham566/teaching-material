@@ -19,9 +19,9 @@ Lab: ML03 then F01, Numbers, names and predicting Python output.
 
 By the end: you can say what artificial intelligence, machine learning and data science each mean, tell a rule a person writes from a rule a computer learns from examples, predict a rent on paper, and run a notebook cell. Your starting check tells the instructor where you begin.
 
-Exercise and build log entry: In a new code cell print your nickname and the result of 7 + 4. In another cell estimate the rent for 80 square metres, and write your paper guess beside it in a text cell. In a third cell, a text cell, write one sentence each on artificial intelligence, machine learning and data science in your own words. Save as ML01.ipynb, close it and reopen it. On your progress map, write one topic you love, such as football, music or farming. It will grow into your project. With the instructor, read AI_USE_POLICY.md: in weeks 1 to 6 all core work is your own, with no AI-generated solutions.
+Exercise and build log entry: In a new code cell print your nickname and the result of 7 + 4. In another cell estimate the rent for 80 square metres, and write your paper prediction beside it in a text cell. In a third cell, a text cell, write one sentence each on artificial intelligence, machine learning and data science in your own words. Save as ML01.ipynb, close it and reopen it. On your progress map, write one topic you love, such as football, music or farming. It will grow into your project. With the instructor, read AI_USE_POLICY.md: in weeks 1 to 6 all core work is your own, with no AI-generated solutions.
 
-Online version: 90 minutes live (5 minutes welcome, camera and sound check, and a notebook that opens, 35 minutes Block A (Writing a rule or learning one from examples), 5 minutes break away from the screen, 35 minutes Block B (Your first notebook and a ready-made prediction), 10 minutes close). After class, about an hour: the Modify steps and the Make task above, sent by the route the organiser sets.
+Online version: 90 minutes live (5 minutes welcome, camera and sound check, and a notebook that opens, 35 minutes Block A (A rule from examples), 5 minutes break away from the screen, 35 minutes Block B (Your first notebook), 10 minutes close). After class, about an hour: the Modify steps and the Make task above, sent by the route the organiser sets.
 
 ### ML02. Values, names and types
 
@@ -50,7 +50,7 @@ Lab: ML06 then F02, Lists, vectors and NumPy arrays.
 
 ### ML04. Decisions and a hand-written flower rule
 
-By the end: you can write an if, elif and else decision, combine questions with and, or and not, test a rule at its boundary, and count how often a simple rule is right.
+By the end: you can write an if, elif and else decision, combine questions with and, or and not, test a rule at its boundary, and measure how often a simple rule is right, its accuracy.
 
 Exercise and build log entry: A ticket costs UGX 5000. Write a decision that prints Buy when the budget is at least 5000 and seats_left is more than 0, and Save otherwise. Test budgets of 4999, 5000 and 5001 with 3 seats left, then 5001 with 0 seats left. Then say how many of the eight flowers your flower rule names correctly.
 
@@ -149,23 +149,23 @@ Practice between classes: Explain the baseline and check one prediction error by
 
 By the end: you can name the features and the target in a table, and calculate a baseline error that any model must beat.
 
-Exercise and build log entry: For training values [2000, 4000, 6000], find the baseline guess for a new item. If its real value is 5000, calculate the absolute error. Name one leaked feature if you were predicting a selling price.
+Exercise and build log entry: For training values [2000, 4000, 6000], find the baseline prediction for a new item. If its real value is 5000, calculate the absolute error. Name one leaked feature if you were predicting a selling price.
 
-Online version: 90 minutes live (5 minutes recall, 35 minutes Block A (The baseline guess), 5 minutes break away from the screen, 35 minutes Block B (Open the session 1 model), 10 minutes close). After class, about an hour: the Modify steps and the Make task above, sent by the route the organiser sets.
+Online version: 90 minutes live (5 minutes recall, 35 minutes Block A (The baseline prediction), 5 minutes break away from the screen, 35 minutes Block B (Open the session 1 model), 10 minutes close). After class, about an hour: the Modify steps and the Make task above, sent by the route the organiser sets.
 
-### ML14. Predicting a number with a line
+### ML14. Predicting a number with linear regression
 
-By the end: you can guess a line by hand, measure its error, and compare it with the line scikit-learn fits.
+By the end: you can draw a line by hand, measure its error, and compare it with the line linear regression fits.
 
 Exercise and build log entry: Use X = [[10], [20], [30], [40]] and y = [100, 200, 300, 400]. Fit a line and predict at 35. Explain in your own words what X, y, fit and predict mean, and why predicting at 1000 is risky.
 
-Online version: 90 minutes live (5 minutes recall, 35 minutes Block A (Guess a line, measure the error), 5 minutes break away from the screen, 35 minutes Block B (Let scikit-learn fit the line), 10 minutes close). After class, about an hour: the Modify steps and the Make task above, sent by the route the organiser sets.
+Online version: 90 minutes live (5 minutes recall, 35 minutes Block A (Draw a line by hand, measure the error), 5 minutes break away from the screen, 35 minutes Block B (Let scikit-learn fit the line), 10 minutes close). After class, about an hour: the Modify steps and the Make task above, sent by the route the organiser sets.
 
 ### ML15. A complete regression experiment
 
-By the end: you can split data, fit a model and a baseline on the training part, and compare their errors on held-out homes.
+By the end: you can split data, fit a model and a baseline on the training part, and compare their errors on a test set.
 
-Exercise and build log entry: Run the experiment, record the two errors, and say whether the model beats the baseline on the held-out homes. Keep the split as it is. Do not keep changing random_state to get a better score.
+Exercise and build log entry: Run the experiment, record the two errors, and say whether the model beats the baseline on the test set. Keep the split as it is. Do not keep changing random_state to get a better score.
 
 Online version: 90 minutes live (5 minutes recall, 35 minutes Block A (Split the homes), 5 minutes break away from the screen, 35 minutes Block B (Baseline against model), 10 minutes close). After class, about an hour: the Modify steps and the Make task above, sent by the route the organiser sets.
 
@@ -180,23 +180,23 @@ Practice between classes: Finish ML18. Explain one split or model mistake and re
 
 By the end: you can train a small decision tree on iris, read its first question, and compare its accuracy with a baseline and with the hand rule from session 4.
 
-Exercise and build log entry: Convert both accuracies to percentages. Name the target and one input. Explain why species code 2 is not twice species code 1.
+Exercise and build log entry: Convert both accuracies to percentages. Name the target and one feature. Explain why species code 2 is not twice species code 1.
 
 Online version: 90 minutes live (5 minutes recall, 35 minutes Block A (Train a tree and draw it), 5 minutes break away from the screen, 35 minutes Block B (Back to the hand rule), 10 minutes close). After class, about an hour: the Modify steps and the Make task above, sent by the route the organiser sets.
 
 ### ML17. Mistakes, overfitting and fair comparisons
 
-By the end: you can read a confusion matrix, spot an overfitted tree from its training and test scores, and explain why the held-back set must stay untouched until the end.
+By the end: you can read a confusion matrix, spot an overfitted tree from its training and test scores, and explain why the test set must stay untouched until the end.
 
-Exercise and build log entry: Draw the 2 by 2 matrix for the toy answers and label both axes. Count the right and the wrong predictions. Explain why trying many settings against the held-back set weakens it.
+Exercise and build log entry: Draw the 2 by 2 matrix for the toy labels and label both axes. Count the right and the wrong predictions. Explain why trying many settings against the test set weakens it.
 
 Online version: 90 minutes live (5 minutes recall, 35 minutes Block A (Read a confusion matrix), 5 minutes break away from the screen, 35 minutes Block B (The tree that remembered), 10 minutes close). After class, about an hour: the Modify steps and the Make task above, sent by the route the organiser sets.
 
-### ML18. A fair comparison: does your model beat the plain guess?
+### ML18. A fair comparison: does your model beat the baseline?
 
-By the end: you can split data into training, validation and held-back parts, choose a model on validation only, and report one held-back result with its limits.
+By the end: you can split data into a training set, a validation set and a test set, choose a final model on the validation set only, and report one test result with its limits.
 
-Exercise and build log entry: Save ML18.ipynb with: the split sizes, the baseline, two validation scores, the chosen depth, the held-back accuracy, the confusion matrix and two limitations. Explain your decision without claiming that the highest score proves one depth is best in general.
+Exercise and build log entry: Save ML18.ipynb with: the split sizes, the baseline, two validation scores, the chosen max_depth, the test accuracy, the confusion matrix and two limitations. Explain your decision without claiming that the highest score proves one max_depth is best in general.
 
 Online version: 90 minutes live (5 minutes recall, 35 minutes Block A (A three-way split), 5 minutes break away from the screen, 35 minutes Block B (Choose on validation, test once), 10 minutes close). After class, about an hour: the Modify steps and the Make task above, sent by the route the organiser sets.
 
@@ -217,7 +217,7 @@ Online version: 90 minutes live (5 minutes recall, 35 minutes Block A (Tour the 
 
 ### ML20. Build the project baseline
 
-By the end: you can split data into training, validation and held-back parts, fit a baseline on training only, and draw one descriptive chart.
+By the end: you can split data into a training set, a validation set and a test set, fit a baseline on the training set only, and draw one descriptive chart.
 
 Exercise and build log entry: Complete the three-way split, the baseline and one labelled chart for your own project dataset. Save the notebook, your data dictionary and the cleaning log. If no cleaning was needed, record the checks that found nothing.
 
@@ -225,7 +225,7 @@ Online version: 90 minutes live (5 minutes recall, 35 minutes Block A (Split and
 
 ### ML21. Compare, explain and critique
 
-By the end: you can compare candidate models on the same validation rows, explain why one input is excluded, and check a coding assistant's advice with tests.
+By the end: you can compare candidate models on the same validation set, explain why one feature is excluded, and check a coding assistant's advice with tests.
 
 Exercise and build log entry: Add model code, the validation error and a short decision to project.ipynb. Ask a partner to name your target and baseline from the notebook alone. Record any assistance in AI_USE_LOG.md or write No AI assistance used.
 
@@ -238,13 +238,13 @@ Product of the week: The final run, the report and the parent showcase.
 
 Practice between classes: Rerun and save the project at session 22; rehearse your talk and a small code change.
 
-### ML22. The final run: your project, ready to share
+### ML22. Final evaluation: your project, ready to share
 
-By the end: you can run the held-back check once, report it separately from validation, and share a project that reruns from a restarted kernel.
+By the end: you can run the final evaluation on the test set once, report it separately from validation, and share a project that reruns from a restarted kernel.
 
 Exercise and build log entry: Use the project checklist. Reopen all your files. Save project.ipynb, your data dictionary and report.pdf or report.docx together in your project folder, and share the folder with the instructor by the route in START_HERE.md.
 
-Online version: 90 minutes live (5 minutes recall, 35 minutes Block A (Run the held-back check once), 5 minutes break away from the screen, 35 minutes Block B (The handover checklist), 10 minutes close). After class, about an hour: the Modify steps and the Make task above, sent by the route the organiser sets.
+Online version: 90 minutes live (5 minutes recall, 35 minutes Block A (Run the final evaluation once), 5 minutes break away from the screen, 35 minutes Block B (The handover checklist), 10 minutes close). After class, about an hour: the Modify steps and the Make task above, sent by the route the organiser sets.
 
 ### ML23. Explain the project to a parent
 

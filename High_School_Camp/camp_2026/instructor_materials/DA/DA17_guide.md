@@ -6,7 +6,7 @@ Private. Keep this file out of the student folder.
 
 **Question of the day.** Which product category earns the most, and can we trust the merge that tells us?
 
-**Where this is used.** Customers, products and sales usually live in separate tables, and analysts join them. A careless join can count one sale twice. How would you check that your total is still right after a join?
+**Where this is used.** Customers, products and sales usually live in separate tables, and analysts merge them on a shared column. A careless merge can count one sale twice. How would you check that your total is still right after a merge?
 
 Prerequisite: DA16 Cleaning the raw export.
 

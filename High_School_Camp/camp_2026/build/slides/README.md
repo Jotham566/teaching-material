@@ -1,6 +1,6 @@
 # Slides build
 
-Decks are generated, one PPTX per session, lab and the extension (`camp_2026/slides/`). Edit the lessons or the
+Decks are generated, one PPTX per session, lab and the extension (`camp_2026/Camp_Files/{ML,DA}/Slides/`). Edit the lessons or the
 authored content below, then rebuild.
 
 ```

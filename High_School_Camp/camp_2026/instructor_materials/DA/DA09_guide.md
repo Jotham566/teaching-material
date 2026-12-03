@@ -6,7 +6,7 @@ Private. Keep this file out of the student folder.
 
 **Question of the day.** Which item earns the most, and what is a typical sale in a small practice shop?
 
-**Where this is used.** Retail chains compare their branches by grouping sales and finding the best sellers. A typical sale and an unusually large one tell different stories. Which branch would you visit first, and why?
+**Where this is used.** Retail chains compare their branches by grouping sales and finding the best sellers. The mean sale and the median sale can tell different stories. Which branch would you visit first, and why?
 
 Prerequisite: DA08 Select, filter and calculate a revenue column.
 

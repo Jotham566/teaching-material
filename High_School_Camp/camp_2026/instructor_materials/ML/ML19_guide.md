@@ -8,7 +8,7 @@ Private. Keep this file out of the student folder.
 
 **Where this is used.** Real projects start with a written plan: the question, the data, and the column that would give the answer away. Data teams also protect private information. Which question could your data answer fairly?
 
-Prerequisite: ML18 A fair comparison: does your model beat the plain guess?.
+Prerequisite: ML18 A fair comparison: does your model beat the baseline?.
 
 ## The 180 minutes
 
@@ -41,8 +41,8 @@ Correct result: The table has 150 rows and 6 columns. Distance has a correlation
 
 Investigate, with answers:
 
-- Why can tip_ugx not be an input? Answer: It is known only after the ride, and it is calculated from the fare. The model would be given the answer.
-- Which columns are sensible inputs? Answer: distance_km, rush_hour and raining. All three are known before the ride starts.
+- Why can tip_ugx not be a feature? Answer: It is known only after the ride, and it is calculated from the fare. The model would be given the target.
+- Which columns are sensible features? Answer: distance_km, rush_hour and raining. All three are known before the ride starts.
 
 Modify: Print the correlation of the fare with the trip_id column. Answer: It is close to zero: trip_id is only a label.
 
@@ -52,29 +52,29 @@ id_corr = fares["trip_id"].corr(fares["fare_ugx"])
 
 ## Block B. A plan needs seven headings
 
-The plan has seven headings: question, dataset, target, inputs, baseline, evaluation and limits. Write one sentence under each. Begin with the topic on your progress map and the supplied dataset that fits it best.
+The plan has seven headings: question, dataset, target, features, baseline, evaluation and limits. Write one sentence under each. Begin with the topic on your progress map and the supplied dataset that fits it best.
 
-Ask for the prediction first: Write the target and two inputs for your project before looking at the example.
+Ask for the prediction first: Write the target and two features for your project before looking at the example.
 
-Correct result: An example plan: question, can distance and rush hour predict a boda-boda fare; dataset, synthetic_fares.csv; target, fare_ugx; inputs, distance_km, rush_hour and raining; baseline, the mean fare of the training trips; evaluation, mean absolute error in shillings on a held-back set; limits, invented data and 150 trips. The options are synthetic_homes.csv (rent from area and rooms), synthetic_fares.csv and the iris flowers. Real people's records are not used. Repeat the AI rules: any assisted step is logged in AI_USE_LOG.md after your own attempt, or the log says No AI assistance used.
+Correct result: An example plan: question, can distance and rush hour predict a boda-boda fare; dataset, synthetic_fares.csv; target, fare_ugx; features, distance_km, rush_hour and raining; baseline, a model that always predicts the mean fare of the training trips; evaluation, mean absolute error in shillings on a test set; limits, invented data and 150 trips. The options are synthetic_homes.csv (rent from area and rooms), synthetic_fares.csv and the iris flowers. Real people's records are not used. Repeat the AI rules: any assisted step is logged in AI_USE_LOG.md after your own attempt, or the log says No AI assistance used.
 
 Investigate, with answers:
 
-- Which heading stops you using the test answers to choose a model? Answer: Evaluation. It states which rows are held back and which metric is used.
-- Why is the home_id column not an input for homes? Answer: It is only a label. It carries no information about rent.
+- Which heading stops you using the test set to choose a model? Answer: Evaluation. It states which rows are held out as the test set and which metric is used.
+- Why is the home_id column not a feature for homes? Answer: It is only a label. It carries no information about rent.
 
 Modify: Write the leakage column you will exclude and why. Answer: For fares: tip_ugx, because it is known only after the trip.
 
 ## Make: reference
 
-An approved plan has a narrow question, a supplied dataset, a target present in the file, inputs known beforehand, a baseline fitted on training data, a metric and a held-back set, and two stated limits.
+An approved plan has a narrow question, a supplied dataset, a target present in the file, features known beforehand, a baseline fitted on the training set, a metric and a test set, and two stated limits.
 
 Build log entry to look for: PROJECT_PLAN.md with seven headings, one named leakage column, and the instructor's approval.
 
 ## Misconceptions to listen for
 
-- A highly correlated column is always a good input.
-- The plan can change after I see the held-back result.
+- A highly correlated column is always a good feature.
+- The plan can change after I see the test result.
 - The biggest model is the best project.
 
 ## Questions to ask, with expected answers

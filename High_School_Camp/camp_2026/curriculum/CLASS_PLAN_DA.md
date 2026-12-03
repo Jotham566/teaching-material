@@ -139,7 +139,7 @@ Practice between classes: Explain one chart and one correlation in your own word
 
 ### DA13. NumPy: the numbers underneath pandas
 
-By the end: you can turn a column into a NumPy array, calculate its mean, median, spread and percentiles, and find unusually large values.
+By the end: you can turn a column into a NumPy array, calculate its mean, median, standard deviation and percentiles, and find unusually large values.
 
 Exercise and build log entry: Take the revenue_ugx column of the daily summary as a NumPy array. Find its mean, median and the 25th and 75th percentiles with NumPy. Then find the same four numbers with pandas and check that the two routes agree.
 

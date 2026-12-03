@@ -21,6 +21,11 @@ __pycache__/
 # the file is closed, and one of them once got reported as a stale deck.
 ~$*
 .~lock.*#
+# Google Drive for desktop writes these inside synced folders while uploading.
+.tmp.driveupload/
+.tmp.drivedownload/
+# macOS custom folder icons (Google Drive adds them); the name ends in a carriage return.
+Icon
 *.tmp
 *.swp
 .idea/

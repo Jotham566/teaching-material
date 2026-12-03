@@ -1,7 +1,7 @@
 """My_Progress_Map.pdf: one A4 page per track for the learner (KLAi brand).
 
   python3 build_progress_map.py            # both tracks
-Output: student_materials/{ML,DA}/PDF/My_Progress_Map.pdf (build_pdfs.student() also calls build()).
+Output: Camp_Files/{ML,DA}/Student_Sheets/My_Progress_Map.pdf (build_pdfs.student() also calls build()).
 
 Eight week rows, each with a badge name, the week's product and three stamp circles (ML adds a small fourth
 stamp for the lab in weeks 1 to 4), then a finish line for the showcase and a big 'My project' box.
@@ -58,7 +58,8 @@ def hexagon(c, cx, cy, r, fill, stroke=INK):
 
 
 def build(code):
-    out = CAMP / 'student_materials' / code / 'PDF' / 'My_Progress_Map.pdf'
+    from common import track_dir
+    out = track_dir(code, 'Student_Sheets') / 'My_Progress_Map.pdf'
     out.parent.mkdir(parents=True, exist_ok=True)
     c = canvas.Canvas(str(out), pagesize=A4)
     c.setTitle(f'My Progress Map: {TRACK_NAMES[code]}')

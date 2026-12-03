@@ -25,7 +25,7 @@ The same shape every time, with the instructor in the room.
 
 ## An online class (about 90 minutes live, then your own build time)
 
-The live part is on video with screen sharing. You do the guess, the run and the questions with the instructor. You finish the building in your own time.
+The live part is on video with screen sharing. You do the prediction, the run and the questions with the instructor. You finish the building in your own time.
 
 | Minutes | What happens live |
 |---|---|
@@ -52,7 +52,7 @@ Check each item at least a day before. Ask the instructor if anything fails.
 3. Headphones, so you can hear clearly and your family can work nearby.
 4. The camp notebook installed and tested. Open the first notebook (DA01), run one cell and save it. Run preflight_stack.py once.
 5. A backup if the connection drops: the PDF sheet for the class and the notebook are already on your laptop. If the call drops, keep working from the sheet, rejoin when you can, and send your work as usual.
-6. A notebook and pen, because every guess is written on paper first.
+6. A notebook and pen, because every prediction is written on paper first.
 
 ## Staying safe online
 
@@ -61,7 +61,7 @@ Under-18s learn safely when everyone follows the same rules.
 - A parent or guardian knows the class link and is told the class times.
 - All messages stay in the agreed channel. No private messages outside it, in either direction.
 - No recording without written consent from a parent or guardian. Nobody takes screenshots of other learners.
-- Your camera is on for the live part, so the instructor can see your paper guesses and help you.
+- Your camera is on for the live part, so the instructor can see your paper predictions and help you.
 - Choose a calm space, ideally in a shared part of the home. You can leave the call at any time and tell your guardian.
 - If something makes you uncomfortable, tell a parent or guardian and the organiser. Nobody gets into trouble for telling.
 

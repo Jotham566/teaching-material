@@ -1,8 +1,8 @@
 """Master timetable: the ML and DA calendars and the evening professional trainings on one page, with a clash check.
 
-Run from build/ after make_calendar.py has written student_calendars/data/*.json for both tracks:
+Run from build/ after make_calendar.py has written build/calendar_data/*.json for both tracks:
   python3 make_master_timetable.py --pro "tue,wed,fri@17:00-23:00;mon@10:00-13:00" --holidays 2026-12-25,2026-12-26,2027-01-01,2027-01-26
-Output: ../student_calendars/KLAi_Master_Timetable_Dec_2026_Jan_2027.pdf (instructor only). Exits with an error if two classes overlap, a class
+Output: ../Camp_Files/Both_Tracks/KLAi_Master_Timetable_Dec_2026_Jan_2027.pdf (instructor only). Exits with an error if two classes overlap, a class
 runs into a professional training, or a class falls on a public holiday that is not a class day for that track.
 """
 import argparse, datetime as dt, json, sys
@@ -14,6 +14,7 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 
 CAMP = Path(__file__).resolve().parents[1]
+HERE = CAMP / 'build'
 for n, f in [('Lato', 'Lato-Regular.ttf'), ('LatoB', 'Lato-Bold.ttf'), ('LatoBlack', 'Lato-Black.ttf')]:
     pdfmetrics.registerFont(TTFont(n, str(CAMP / 'brand' / 'fonts' / f)))
 INK = HexColor('#111111'); MUTE = HexColor('#666666'); HAIR = HexColor('#CFCFCF'); RED = HexColor('#AE2525'); GOLD = HexColor('#E0BE36')
@@ -39,7 +40,7 @@ def main():
     ap.add_argument('--holidays', default='2026-12-25,2026-12-26,2027-01-01,2027-01-26')
     ap.add_argument('--teach-on', default='2027-01-26', help='public holidays the owner has decided to teach on')
     ap.add_argument('--gap', type=int, default=30, help='minimum minutes between two classes or before a training')
-    ap.add_argument('--out', default=str(CAMP / 'student_calendars' / 'KLAi_Master_Timetable_Dec_2026_Jan_2027.pdf'))
+    ap.add_argument('--out', default=str(CAMP / 'Camp_Files' / 'Both_Tracks' / 'KLAi_Master_Timetable_Dec_2026_Jan_2027.pdf'))
     a = ap.parse_args()
     pro = []  # (weekday, start, end)
     for part in a.pro.split(';'):
@@ -50,7 +51,7 @@ def main():
     hol = {dt.date.fromisoformat(x) for x in a.holidays.split(',') if x}
     teach_on = {dt.date.fromisoformat(x) for x in a.teach_on.split(',') if x}
     data = []  # one entry per track calendar; personal copies (with a learner name) are skipped
-    for f in sorted((CAMP / 'student_calendars' / 'data').glob('KLAi_*_Study_Calendar_*.json')):
+    for f in sorted((HERE / 'calendar_data').glob('KLAi_*_Study_Calendar_*.json')):
         j = json.loads(f.read_text())
         if j.get('learner'):
             continue
@@ -77,6 +78,7 @@ def main():
             if y[1] < e + a.gap and y[2] + a.gap > s:
                 problems.append(f'{d} {code} and {y[4]} are less than {a.gap} minutes apart or overlap')
     W, H = landscape(A4)
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     c = canvas.Canvas(a.out, pagesize=(W, H))
     c.setTitle('KLAi master timetable, December 2026 to January 2027')
     M = 28

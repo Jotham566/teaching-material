@@ -2,7 +2,7 @@
 
 S13 = dict(
     title='NumPy: the numbers underneath pandas',
-    objective='By the end: you can turn a column into a NumPy array, calculate its mean, median, spread and percentiles, and find unusually large values.',
+    objective='By the end: you can turn a column into a NumPy array, calculate its mean, median, standard deviation and percentiles, and find unusually large values.',
     question='How spread out are the daily customer counts, and which sales are unusually large?',
     words=[
         ('NumPy', 'The library of fast number tools that pandas is built on. We load it as np.', 'The calculator inside the register.'),

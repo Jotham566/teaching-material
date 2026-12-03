@@ -2,7 +2,7 @@
 import re
 import shutil
 import zipfile
-from common import ROOT, HANDBOOK, PROGRAMME, PACKS
+from common import ROOT, HANDBOOK, PROGRAMME, track_dir
 import build_pdfs
 
 POLICY = ['AI_USE_POLICY.md', 'AI_CODING_ASSISTANTS_LAB.md', 'SHOWCASE_GUIDE.md', 'BUILD_LOG_AND_SHOWCASE.md', 'MODERN_AI_ORIENTATION.md']
@@ -26,13 +26,14 @@ for code in ['ML', 'DA']:
         (folder / 'STARTING_CHECK.md').write_text(resolve((HANDBOOK / 'STARTING_CHECK.md').read_text(), code), encoding='utf-8')
     shutil.copy2(PROGRAMME / 'requirements-tested.txt', folder / 'requirements-tested.txt')
     shutil.copy2(PROGRAMME / 'preflight_stack.py', folder / 'preflight_stack.py')
-    PACKS.mkdir(exist_ok=True)
     build_pdfs.student(code)          # PDFs are what students receive; the Markdown stays in the repository
-    zpath = PACKS / f'{code}_Beginner_Student_Pack.zip'
+    zpath = track_dir(code, 'Student_Pack') / f'{code}_Beginner_Student_Pack.zip'
     with zipfile.ZipFile(zpath, 'w', zipfile.ZIP_DEFLATED) as z:
         for p in sorted(folder.rglob('*')):
             if p.is_file() and p.name != '.DS_Store' and p.suffix != '.md':
                 z.write(p, code + '/' + str(p.relative_to(folder)))
+        for p in sorted(track_dir(code, 'Student_Sheets').glob('*.pdf')):
+            z.write(p, f'{code}/PDF/{p.name}')     # inside the ZIP the sheets keep their PDF/ folder
     with zipfile.ZipFile(zpath) as z:
         names = z.namelist()
         assert not any('instructor' in n or 'reference_values' in n or n.endswith('_guide.md') or 'keras_demo' in n for n in names), 'instructor file in student zip'

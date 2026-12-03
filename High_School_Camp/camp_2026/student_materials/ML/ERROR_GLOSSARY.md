@@ -30,19 +30,19 @@ Start list, one row per error card. Students add the errors they meet.
 | The totals do not agree | A filter or a typo dropped rows before grouping. | Compare the row counts before and after each step. | ML12 |
 | NameError: name 'X' is not defined | The cell that creates X has not run yet. | Run the cells in order from the top. | ML13 |
 | KeyError: 'area' | The column is called area_m2 in this file. | Print homes.columns and copy the exact name. | ML13 |
-| ValueError: Expected 2D array, got 1D array instead | The model needs a table of inputs, with rows and columns, and got a flat list. | Use double brackets, such as [[35]], or select with homes[["area_m2"]]. | ML14 |
+| ValueError: Expected 2D array, got 1D array instead | The model needs a table of features, with rows and columns, and got a flat list. | Use double brackets, such as [[35]], or select with homes[["area_m2"]]. | ML14 |
 | ModuleNotFoundError: No module named 'sklearn' | The prepared camp environment is not active. | Tell the instructor. Do not install packages. | ML14 |
 | KeyError: "['rooms'] not in index" | The column name is spelled differently from the header. | Print homes.columns and copy the exact name. | ML15 |
 | The two errors are the same | The model and baseline were scored on the same predictions, or the wrong table was used. | Check that each uses its own predict call on X_test. | ML15 |
-| ValueError: could not convert string to float | A category name was passed where numbers are needed. | Use iris.target for the labels and iris.data for the inputs. | ML16 |
+| ValueError: could not convert string to float | A category name was passed where numbers are needed. | Use iris.target for the labels and iris.data for the features. | ML16 |
 | NameError: name 'iris' is not defined | The cell that loads iris has not run. | Run the cells in order from the top. | ML16 |
 | The two kinds of mistake sit in the wrong cells | The axes were read the wrong way round: rows are actual, columns are predicted. | Label both axes before reading any cell. | ML17 |
 | The matrix has actual and predicted swapped | The two lists were passed to confusion_matrix in the wrong order. It expects the actual values first and the predicted values second. | Write confusion_matrix(actual, predicted) and check that the row totals match the real class counts. | ML17 |
-| The final accuracy was calculated before the choice | The held-back set was used while deciding the depth. | Mark that result as validation and use the instructor's alternate holdout for the final. | ML18 |
+| The final accuracy was calculated before the choice | The test set was used while choosing max_depth. | Mark that result as validation and use the instructor's spare test set for the final evaluation. | ML18 |
 | ValueError: The least populated class in y has only 1 members | stratify was given labels that are too few. | Check that y is the full label list. | ML18 |
 | KeyError: 'tip' | The column is called tip_ugx. | Print fares.columns and copy the exact names. | ML19 |
 | The plan promises too much | It asks for real people's data, an app or a neural network. | Reduce it to one supplied table, one target and one baseline. | ML19 |
-| Baseline and model score exactly the same | Both scores were computed from the same predictions, so the baseline is not a separate guess. | Build the baseline from the training mean alone and score the model with its own predict, both on X_val and y_val. | ML20 |
+| Baseline and model score exactly the same | Both scores were computed from the same predictions, so the baseline is not a separate model. | Build the baseline from the training mean alone and score the model with its own predict, both on X_val and y_val. | ML20 |
 | ValueError: Found input variables with inconsistent numbers of samples | X and y have different lengths because one was filtered and not the other. | Create X and y from the same table at the same step. | ML20 |
 | The with-tip score looks like the best | A leakage column made the model look better. | Remove the column that is only known after the answer. | ML21 |
 | The comparison changes every time I run it | The split uses different random_state values or none at all. | Use the same split settings for every model. | ML21 |

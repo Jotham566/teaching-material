@@ -2,7 +2,7 @@
 
 Run from build/ (needs reportlab):
   python3 make_school_da_calendar.py
-Writes ../student_calendars/KLAi_DA_Schools_Study_Calendar_from_7_Dec_2026.pdf and a data file that
+Writes ../Camp_Files/DA/Calendars/KLAi_DA_Schools_Study_Calendar_from_7_Dec_2026.pdf and a data file that
 make_master_timetable.py reads for the clash check. The schedule is fixed below; edit the lists and rerun
 make_master_timetable.py afterwards to confirm nothing overlaps.
 
@@ -25,6 +25,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import Image, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 CAMP = Path(__file__).resolve().parents[1]
+HERE = CAMP / 'build'
 FONTS = CAMP / 'brand' / 'fonts'
 for name, f in [('Lato', 'Lato-Regular.ttf'), ('LatoB', 'Lato-Bold.ttf'), ('LatoBlack', 'Lato-Black.ttf')]:
     pdfmetrics.registerFont(TTFont(name, str(FONTS / f)))
@@ -85,7 +86,7 @@ def main():
     rows = []
     for n, (iso, s, e, w) in enumerate(SESSIONS, 1):
         rows.append(dict(date=iso, kind='core', code=f'S{n:02d}', time=f'{s}-{e}', where=w, timeText=when(s, e)))
-    out_data = CAMP / 'student_calendars' / 'data' / f'{FILE_STEM}.json'
+    out_data = HERE / 'calendar_data' / f'{FILE_STEM}.json'
     out_data.parent.mkdir(parents=True, exist_ok=True)
     out_data.write_text(json.dumps(dict(track=TRACK, learner='', rows=rows), indent=1))
 
@@ -138,7 +139,8 @@ def main():
         c.drawRightString(A4[0] - 18 * mm, 10 * mm, f'Page {doc.page}')
         c.restoreState()
 
-    doc = SimpleDocTemplate(str(CAMP / 'student_calendars' / f'{FILE_STEM}.pdf'), pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm, topMargin=16 * mm, bottomMargin=18 * mm,
+    (CAMP / 'Camp_Files' / 'DA' / 'Calendars').mkdir(parents=True, exist_ok=True)
+    doc = SimpleDocTemplate(str(CAMP / 'Camp_Files' / 'DA' / 'Calendars' / f'{FILE_STEM}.pdf'), pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm, topMargin=16 * mm, bottomMargin=18 * mm,
                             title='KLAi Data Analysis schools track calendar, December 2026 to January 2027', author='KLAi')
     doc.build(story, onFirstPage=footer, onLaterPages=footer)
     print('wrote', FILE_STEM + '.pdf', 'and data file;', len(rows), 'sessions')

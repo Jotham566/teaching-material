@@ -98,6 +98,18 @@ class Scene:
             self.text(tx, y + h / 2, text, size=size, weight=weight, color=color, mono=mono, ha=ha, z=z + 1)
         return p
 
+    def image(self, path, cx, cy, max_w, max_h, z=4):
+        """Place a picture centred at (cx, cy), as large as fits in max_w x max_h inches, keeping its proportions."""
+        import matplotlib.image as mpimg
+        im = mpimg.imread(str(path))
+        ih, iw = im.shape[0], im.shape[1]
+        sc = min(max_w / iw, max_h / ih)
+        w, h = iw * sc, ih * sc
+        self.ax.imshow(im, extent=(cx - w / 2, cx + w / 2, cy - h / 2, cy + h / 2), zorder=z, interpolation='antialiased')
+        self.ax.set_xlim(0, self.w)
+        self.ax.set_ylim(0, self.h)
+        return w, h
+
     def circle(self, x, y, r, fill=PAPER, edge=INK, lw=1.6, z=2):
         self.ax.add_patch(Circle((x, y), r, fc=fill, ec=edge, lw=lw, zorder=z))
 

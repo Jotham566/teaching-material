@@ -2,11 +2,11 @@
 
 Private. Keep this file out of the student folder.
 
-**Objective.** By the end: you can compare candidate models on the same validation rows, explain why one input is excluded, and check a coding assistant's advice with tests.
+**Objective.** By the end: you can compare candidate models on the same validation set, explain why one feature is excluded, and check a coding assistant's advice with tests.
 
-**Question of the day.** Does my model beat the baseline fairly, and can I defend each input?
+**Question of the day.** Does my model beat the baseline fairly, and can I defend each feature?
 
-**Where this is used.** When a model helps decide something about people, such as a loan, others ask why. The team must explain which inputs it used and defend them. Can you defend every input in your model?
+**Where this is used.** When a model helps decide something about people, such as a loan, others ask why. The team must explain which features it used and defend them. Can you defend every feature in your model?
 
 Prerequisite: ML20 Build the project baseline.
 
@@ -25,7 +25,7 @@ Where it overruns: The 20-minute critique replaces part of the practice block. C
 
 ## Block A. A fair comparison
 
-Compare four options on the same 30 validation trips: the plain guess, distance only, three inputs, and three inputs plus tip. A small function keeps every comparison the same.
+Compare four options on the same 30 validation trips: the baseline, distance only, three features, and three features plus tip. A small function keeps every comparison the same.
 
 Ask for the prediction first: Predict which option has the lowest error, and whether you may use it.
 
@@ -52,11 +52,11 @@ with_tip = validation_mae(["distance_km", "rush_hour", "raining", "tip_ugx"], Li
 print(round(base), round(distance_only), round(three), round(with_tip))
 ```
 
-Correct result: The cell prints 4361, 2415, 2255 and 1317. The model with the tip has the lowest error, and it must not be used, because the tip is known only after the trip. Among the allowed models the three-input line wins: it misses by about UGX 2255, against 4361 for the plain guess. Every option used the same split, the same 30 validation trips and the same measure, which is what makes the comparison fair. The held-back set is untouched.
+Correct result: The cell prints 4361, 2415, 2255 and 1317. The model with the tip has the lowest error, and it must not be used, because the tip is known only after the trip. Among the allowed models the three-input line wins: it misses by about UGX 2255, against 4361 for the baseline. Every option used the same split, the same 30 validation trips and the same measure, which is what makes the comparison fair. The test set is untouched.
 
 Investigate, with answers:
 
-- Why is the lowest error not the winner here? Answer: The tip column leaks the answer. A model that cheats scores well and predicts nothing in real use.
+- Why is the lowest error not the winner here? Answer: The tip column leaks the target. A model that cheats scores well and predicts nothing in real use.
 - What stays the same in a fair comparison? Answer: The rows, the split, and the measure of error.
 
 Modify: Try distance and raining only, and print the validation error. Answer: About UGX 2262, slightly worse than with rush hour too.

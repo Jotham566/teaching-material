@@ -9,17 +9,17 @@ Product of the week: A first prediction run, a small calculation notebook and F0
 
 ### Session 1. Welcome: AI, machine learning and where you start
 
-Question: Can a computer guess a rent after seeing 120 homes?
+Question: Can a model predict a rent after seeing 120 homes?
 
-Where this is used: Phones recognise your face, music apps suggest the next song and property agents guess a fair rent, and each of these learned from examples. Today you map the field, show where you are starting and make your first prediction. Which AI have you already used this week?
+Where this is used: Phones recognise your face, music apps suggest the next song and property agents predict a fair rent, and each of these learned from examples. Today you map the field, show where you are starting and make your first prediction. Which AI have you already used this week?
 
 By the end: you can say what artificial intelligence, machine learning and data science each mean, tell a rule a person writes from a rule a computer learns from examples, predict a rent on paper, and run a notebook cell. Your starting check tells the instructor where you begin.
 
 New library: pandas, sklearn.
 
-Words: artificial intelligence, machine learning, data science, notebook, code cell, prediction.
+Words: artificial intelligence, machine learning, data science, notebook, model, prediction.
 
-Saved in your build log: ML01.ipynb with a nickname, 11, a rent estimate for 80 square metres beside a paper guess, and three own-words definitions, reopened and saved. The starting check sheet is handed in.
+Saved in your build log: ML01.ipynb with a nickname, 11, a rent estimate for 80 square metres beside a paper prediction, and three own-words definitions, reopened and saved. The starting check sheet is handed in.
 
 ### Session 2. Values, names and types
 
@@ -56,9 +56,9 @@ Product of the week: A flower rule, a loop and a checked function, plus F02.
 
 Question: How often does a three-line rule name the right flower?
 
-Where this is used: Apps decide with rules such as: if the balance is too low, refuse the payment. Botanists also tell flowers apart by measuring petals, and today you write a three-line rule that does it. Can your rule beat a guess?
+Where this is used: Apps decide with rules such as: if the balance is too low, refuse the payment. Botanists also tell flowers apart by measuring petals, and today you write a three-line rule that does it. How often will your rule be right?
 
-By the end: you can write an if, elif and else decision, combine questions with and, or and not, test a rule at its boundary, and count how often a simple rule is right.
+By the end: you can write an if, elif and else decision, combine questions with and, or and not, test a rule at its boundary, and measure how often a simple rule is right, its accuracy.
 
 Words: comparison, Boolean, if, else, elif, indentation.
 
@@ -182,7 +182,7 @@ Where this is used: Every data job starts with one clear question and a table. A
 
 By the end: you can load a table, check it, total it, chart it, write two findings and a limitation, and ask one prediction question a table could answer.
 
-Words: show-and-tell, reproducible, data dictionary, target, input, limitation.
+Words: dataset, reproducible, data dictionary, target, feature, limitation.
 
 Saved in your build log: ML12.ipynb: totals, one labelled chart, two findings, one limitation, a missing-value check, a restarted-kernel run, and a three-sentence project question.
 
@@ -193,45 +193,45 @@ Product of the week: A baseline and a fitted line with their errors compared.
 
 ### Session 13. Features, targets and an honest baseline
 
-Question: What did the session 1 model learn from, and how well would a plain guess do?
+Question: What was the session 1 model trained on, and how well would a baseline do?
 
-Where this is used: Banks and mobile lenders use models to flag unusual payments, and they first ask whether the model beats a plain rule. That plain rule is the baseline. What plain guess would you make for tomorrow's weather?
+Where this is used: Banks and mobile lenders use models to flag unusual payments, and they first ask whether the model beats a simple rule called the baseline. What baseline prediction would you make for tomorrow's weather?
 
 By the end: you can name the features and the target in a table, and calculate a baseline error that any model must beat.
 
 New library: sklearn.
 
-Words: feature, training data, test data, leakage, baseline.
+Words: training, training set, test set, leakage, baseline, error.
 
 Saved in your build log: ML13.ipynb with baseline 4000.0, error 1000.0, and one named leaked feature.
 
-### Session 14. Predicting a number with a line
+### Session 14. Predicting a number with linear regression
 
 Question: How close does a straight line get to the rents of eight homes?
 
 Where this is used: Rents, fares and crop prices often rise in a steady way with size, distance or season, and a straight line is the simplest model of that. Ride-hailing apps show a fare estimate before the trip starts. How far can one line take you?
 
-By the end: you can guess a line by hand, measure its error, and compare it with the line scikit-learn fits.
+By the end: you can draw a line by hand, measure its error, and compare it with the line linear regression fits.
 
 New library: sklearn.
 
-Words: regression, slope, intercept, fit, predict, error.
+Words: regression, linear regression, slope, intercept, fit, predict.
 
 Saved in your build log: ML14.ipynb with the prediction 350, the four definitions in the student's own words, and the reason 1000 is risky.
 
 ### Session 15. A complete regression experiment
 
-Question: Does the rent model beat a plain guess on homes it has never seen?
+Question: Does the rent model beat the baseline on homes it has never seen?
 
-Where this is used: A model can look perfect on the homes it learned from and still fail on a new one. Teams that build tools for lending, fares or weather test on cases kept aside. Would you trust a model that was only tested on its own homework?
+Where this is used: A model can look perfect on the homes it learned from and still fail on a new one. Teams that build tools for lending, fares or weather check it on a test set of cases held out from training. Would you trust a model that was only tested on its own homework?
 
-By the end: you can split data, fit a model and a baseline on the training part, and compare their errors on held-out homes.
+By the end: you can split data, fit a model and a baseline on the training part, and compare their errors on a test set.
 
 New library: sklearn.
 
-Words: train and test split, held-out records, test_size, random_state, baseline model, mean absolute error.
+Words: train and test split, test_size, random_state, algorithm, mean absolute error.
 
-Saved in your build log: ML15.ipynb with both errors, the sentence that the model beats the baseline on held-out homes, and the split unchanged.
+Saved in your build log: ML15.ipynb with both errors, the sentence that the model beats the baseline on the test set, and the split unchanged.
 
 
 ## Week 6. Trees and fair comparisons (badge: Fair Judge)
@@ -242,15 +242,15 @@ Product of the week: A tree compared fairly with the plain guess on held-back da
 
 Question: Does a tree that learned its questions beat my hand-written flower rule?
 
-Where this is used: Doctors and farm advisers sort cases into groups by asking questions in order: is there a fever, are the leaves spotted? A decision tree learns which questions to ask. Can your tree out-guess your own rule?
+Where this is used: Doctors and farm advisers sort cases into groups by asking questions in order: is there a fever, are the leaves spotted? A decision tree learns which questions to ask. Can your tree beat your own rule?
 
 By the end: you can train a small decision tree on iris, read its first question, and compare its accuracy with a baseline and with the hand rule from session 4.
 
 New library: sklearn.
 
-Words: classification, decision tree, class label, accuracy, majority baseline, depth.
+Words: classification, decision tree, label, accuracy, majority baseline, hyperparameter.
 
-Saved in your build log: ML16.ipynb with both accuracies as percentages, the target and one input named, and the sentence about codes.
+Saved in your build log: ML16.ipynb with both accuracies as percentages, the target and one feature named, and the sentence about codes.
 
 ### Session 17. Mistakes, overfitting and fair comparisons
 
@@ -258,27 +258,27 @@ Question: When is a very high score a warning sign?
 
 Where this is used: A fraud alert that blocks a real payment upsets a customer, and one that misses fraud costs money. Teams count both kinds of mistake. When would a very high score make you suspicious?
 
-By the end: you can read a confusion matrix, spot an overfitted tree from its training and test scores, and explain why the held-back set must stay untouched until the end.
+By the end: you can read a confusion matrix, spot an overfitted tree from its training and test scores, and explain why the test set must stay untouched until the end.
 
 New library: sklearn, matplotlib.
 
-Words: overfitting, confusion matrix, actual and predicted, validation records, held-back set, peeking.
+Words: overfitting, confusion matrix, actual and predicted, validation set, peeking.
 
 Saved in your build log: ML17.ipynb with the labelled matrix, 3 right and 2 wrong, and the explanation about tuning on the test.
 
-### Session 18. A fair comparison: does your model beat the plain guess?
+### Session 18. A fair comparison: does your model beat the baseline?
 
-Question: Which tree depth is better, and does it beat the plain guess on the held-back flowers?
+Question: Which max_depth is better, and does the tree beat the baseline on the test set?
 
-Where this is used: A football coach tests two formations on matches the team has not practised for. You do the same with two tree depths. Would you pick a formation after one lucky match?
+Where this is used: A football coach tests two formations on matches the team has not practised for. You do the same with two tree settings. Would you pick a formation after one lucky match?
 
-By the end: you can split data into training, validation and held-back parts, choose a model on validation only, and report one held-back result with its limits.
+By the end: you can split data into a training set, a validation set and a test set, choose a final model on the validation set only, and report one test result with its limits.
 
 New library: sklearn.
 
-Words: stratify, validation score, frozen choice, split sizes.
+Words: stratify, validation score, final model, split sizes.
 
-Saved in your build log: ML18.ipynb: split sizes 90, 30 and 30, baseline, two validation scores, the chosen depth, one held-back accuracy, a confusion matrix and two limitations.
+Saved in your build log: ML18.ipynb: split sizes 90, 30 and 30, baseline, two validation scores, the chosen max_depth, one test accuracy, a confusion matrix and two limitations.
 
 
 ## Week 7. Your project (badge: Project Builder)
@@ -295,31 +295,31 @@ By the end: you can describe a supplied dataset, spot a leakage column, and writ
 
 New library: pandas.
 
-Words: project plan, leakage column, inputs, limits.
+Words: project plan, leakage column, limits.
 
 Saved in your build log: PROJECT_PLAN.md with seven headings, one named leakage column, and the instructor's approval.
 
 ### Session 20. Build the project baseline
 
-Question: How much does a plain guess miss by, before any model helps?
+Question: How large is the baseline's error, before any model helps?
 
-Where this is used: A trader guessing next week's maize price might simply repeat this week's price. A model has to do better than that plain guess to be useful. What is the plain guess for your project?
+Where this is used: A trader predicting next week's maize price might simply repeat this week's price. That simple rule is a baseline, and a model must beat it to be useful. What is the baseline for your project?
 
-By the end: you can split data into training, validation and held-back parts, fit a baseline on training only, and draw one descriptive chart.
+By the end: you can split data into a training set, a validation set and a test set, fit a baseline on the training set only, and draw one descriptive chart.
 
 New library: sklearn, seaborn.
 
-Words: three-way split, baseline error, scatter plot, training only, protected rows.
+Words: three-way split, baseline error, scatter plot.
 
 Saved in your build log: project.ipynb with the split, the baseline error on validation, one labelled chart, a data dictionary and a cleaning log.
 
 ### Session 21. Compare, explain and critique
 
-Question: Does my model beat the baseline fairly, and can I defend each input?
+Question: Does my model beat the baseline fairly, and can I defend each feature?
 
-Where this is used: When a model helps decide something about people, such as a loan, others ask why. The team must explain which inputs it used and defend them. Can you defend every input in your model?
+Where this is used: When a model helps decide something about people, such as a loan, others ask why. The team must explain which features it used and defend them. Can you defend every feature in your model?
 
-By the end: you can compare candidate models on the same validation rows, explain why one input is excluded, and check a coding assistant's advice with tests.
+By the end: you can compare candidate models on the same validation set, explain why one feature is excluded, and check a coding assistant's advice with tests.
 
 New library: sklearn.
 
@@ -332,19 +332,19 @@ Saved in your build log: project.ipynb with the baseline error, one candidate mo
 
 Product of the week: The final run, the report and the parent showcase.
 
-### Session 22. The final run: your project, ready to share
+### Session 22. Final evaluation: your project, ready to share
 
-Question: How well does my frozen model do on rows nobody has used?
+Question: How well does my final model do on the test set?
 
-Where this is used: Before a model goes live, a team freezes it, tests it once on untouched data and packs the work so someone else can rerun it. Today you do the same. Could a stranger rerun your project tomorrow?
+Where this is used: Before a model goes live, a team fixes the final model, tests it once on an untouched test set and packs the work so someone else can rerun it. Today you do the same. Could a stranger rerun your project tomorrow?
 
-By the end: you can run the held-back check once, report it separately from validation, and share a project that reruns from a restarted kernel.
+By the end: you can run the final evaluation on the test set once, report it separately from validation, and share a project that reruns from a restarted kernel.
 
 New library: sklearn.
 
-Words: held-back run, frozen model, handover, restart and run all, limit.
+Words: final evaluation, handover, restart and run all, limit.
 
-Saved in your build log: A complete local project folder and a clean rerun from a restarted kernel, with the held-back result reported once.
+Saved in your build log: A complete local project folder and a clean rerun from a restarted kernel, with the test result reported once.
 
 ### Session 23. Explain the project to a parent
 

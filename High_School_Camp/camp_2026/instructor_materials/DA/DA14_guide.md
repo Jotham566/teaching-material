@@ -6,7 +6,7 @@ Private. Keep this file out of the student folder.
 
 **Question of the day.** What does a typical sale look like, and does it differ between the three shops?
 
-**Where this is used.** A histogram shows what a typical day looks like, and a box plot shows how groups differ. Club analysts compare players and teams with plots like these. Which two shops would you compare first?
+**Where this is used.** A histogram shows the distribution of daily sales, and a box plot compares groups by their median and spread. Club analysts compare players and teams with plots like these. Which two shops would you compare first?
 
 Prerequisite: DA13 NumPy: the numbers underneath pandas.
 

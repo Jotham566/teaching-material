@@ -1057,7 +1057,7 @@ def c_scatter_line(w, h, area=50, with_line=True):
 def c_prediction_pipeline(w, h):
     s = Scene(w, h)
     cw = (w - 0.4) / 3
-    stages = [('120 homes we know', False, None), ('the computer learns a line', True, None), ('a guess for a new home', True, 50)]
+    stages = [('120 homes we know', False, None), ('the model fits a line', True, None), ('a prediction for a new home', True, 50)]
     for i, (cap, line, mark) in enumerate(stages):
         x = 0.2 + i * cw
         if i < 2:
@@ -1084,7 +1084,7 @@ def c_model_code_map(w, h):
             'print("Estimated rent for 50 square metres:", round(pred))']
     s = Scene(w, h)
     cb = Code(s, 2.55, h - 0.2, code, size=15, lead=2.6)
-    jobs = [((0, 1), 'get the tools'), ((2, 2), 'read the data'), ((3, 3), 'learn'), ((4, 4), 'guess'), ((5, 5), 'show it')]
+    jobs = [((0, 1), 'get the tools'), ((2, 2), 'read the data'), ((3, 3), 'train'), ((4, 4), 'predict'), ((5, 5), 'show it')]
     for (a, b), lab in jobs:
         y0, y1 = cb.y(a) + cb.lh * 0.4, cb.y(b) - cb.lh * 0.4
         s.line(2.4, y0, 2.4, y1, color=RED, lw=3.0)
@@ -1414,4 +1414,77 @@ def c_starting_scale(w, h):
     s.line(0.4, h - 3.25, w - 0.4, h - 3.25, color=HAIR, lw=1.2)
     s.text(w / 2, h - 3.7, 'Python  ·  data and charts  ·  machine learning  ·  AI tools', size=16)
     s.text(w / 2, 0.4, 'There are no marks. An honest 0 helps more than a hopeful 3.', size=16, color=MUTE)
+    return s
+
+
+# ------------------------------------------------------------------ ML01 opening: why this camp is worth it
+def _card(s, x, y, w, h, icon, title, sub, fill=PAPER, icon_kw=None, title_size=18):
+    s.box(x, y, w, h, '', fill=fill, edge=INK, lw=2, r=0.12)
+    s.icon(icon, x + w / 2, y + h - 1.25, 1.6, **(icon_kw or {}))
+    s.text(x + w / 2, y + 1.05, title, size=title_size, weight='bold')
+    s.text(x + w / 2, y + 0.55, sub, size=15, color=BODY)
+
+
+@fig('c_everyday_ai')
+def c_everyday_ai(w, h):
+    s = Scene(w, h)
+    cards = [('phone', 'Your phone', 'knows your face'), ('pin', 'Maps', 'predict the traffic'), ('bike', 'Ride apps', 'predict the fare'),
+             ('plant', 'Farm apps', 'spot a sick leaf'), ('clinic', 'Clinics', 'flag a risky case'), ('laptop', 'Chat assistants', 'answer questions')]
+    gap = 0.18
+    cw = (w - 0.2 - gap * (len(cards) - 1)) / len(cards)
+    for i, (ic, t, sub) in enumerate(cards):
+        _card(s, 0.1 + i * (cw + gap), 0.55, cw, h - 0.75, ic, t, sub, fill=GOLD if i == 2 else PAPER, title_size=17)
+    s.text(w / 2, 0.22, 'Each one learned from examples. That is machine learning.', size=16, color=MUTE)
+    return s
+
+
+@fig('c_camp_outcomes')
+def c_camp_outcomes(w, h):
+    s = Scene(w, h)
+    cards = [('home', 'Predict a rent', 'from the size of a home', {}), ('bike', 'Predict a boda fare', 'from distance and rain', {}),
+             ('flower', 'Name a flower', 'from its petals', {}), ('person', 'Your own project', 'on a topic you love', {'shirt': GOLD})]
+    gap = 0.25
+    cw = (w - 0.2 - gap * 3) / 4
+    for i, (ic, t, sub, kw) in enumerate(cards):
+        _card(s, 0.1 + i * (cw + gap), 1.15, cw, h - 1.3, ic, t, sub, fill=GOLD if i == 3 else PAPER, icon_kw=kw)
+    s.box(0.1, 0.1, w - 0.2, 0.8, 'Week 8: you show your project to your family at the parent showcase', size=19, weight='bold', fill=INK, edge=INK, color=PAPER, r=0.1)
+    return s
+
+
+@fig('c_badge_journey')
+def c_badge_journey(w, h):
+    from common import BADGES
+    s = Scene(w, h)
+    names = BADGES['ML']
+    n = len(names)
+    step = (w - 0.6) / n
+    y = h * 0.5
+    s.line(0.3 + step / 2, y, w - 0.3 - step / 2, y, color=GREY, lw=4, z=1)
+    for i, name in enumerate(names):
+        cx = 0.3 + step * (i + 0.5)
+        s.text(cx, y + 0.95, 'Week 1: today' if i == 0 else f'Week {i + 1}', size=15, color=RED if i == 0 else MUTE, weight='bold' if i == 0 else 'normal')
+        s.circle(cx, y, 0.42, fill=GOLD if i in (0, n - 1) else PAPER, edge=INK, lw=2.4, z=3)
+        s.text(cx, y, str(i + 1), size=22, weight='bold', z=4)
+        s.text(cx, y - 0.95, name.replace(' ', '\n', 1), size=15, weight='bold', va='center')
+    s.text(w / 2, 0.25, 'One badge a week on your progress map', size=16, color=MUTE)
+    return s
+
+
+@fig('c_toolkit')
+def c_toolkit(w, h):
+    logos = CAMP / 'brand' / 'tool_logos'
+    s = Scene(w, h)
+    tools = [('Python', 'python.png', 'the language\nyou write'), ('Jupyter', 'jupyter.png', 'the notebook page\nyou work in'),
+             ('pandas', 'pandas.png', 'tables you\ncan command'), ('matplotlib', 'matplotlib.png', 'charts from\nyour numbers'),
+             ('scikit-learn', 'scikit-learn.png', 'models that learn\nfrom examples')]
+    gap = 0.2
+    cw = (w - 0.2 - gap * 4) / 5
+    for i, (name, f, sub) in enumerate(tools):
+        x = 0.1 + i * (cw + gap)
+        s.box(x, 0.1, cw, h - 0.2, '', fill=PAPER, edge=INK, lw=2, r=0.12)
+        ly = h - 1.15
+        cx = x + cw / 2
+        s.image(logos / f, cx, ly, cw - 0.5, 1.3)
+        s.text(cx, h - 2.6, name, size=19, weight='bold')
+        s.text(cx, h - 3.4, sub, size=15, color=BODY)
     return s

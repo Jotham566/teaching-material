@@ -36,7 +36,7 @@ from content import ML, DA, LABS, EXTENSION
 
 PPTX_SKILL_SCRIPTS = os.environ.get('PPTX_SKILL_SCRIPTS', '/sessions/focused-youthful-einstein/mnt/.claude/skills/pptx/scripts')
 SPEC_DIR = HERE / '_specs'
-OUT_DIR = ROOT / 'slides'
+from common import track_dir  # noqa: E402
 AUTO = B.FIG_DIR / 'auto'
 VENUE = 'The National ICT Innovation Hub, Nakawa'
 WEEK_THEMES = {
@@ -382,7 +382,7 @@ def add_plan(d, l):
     p = fig_plan(d.ident, parts, 11.9, min(4.55, 0.72 * n + 0.2))
     objs = [K.image_obj(p, 0.7, 1.75, 11.9, min(4.55, 0.72 * n + 0.2), alt='The plan for the session: start time, minutes and what we do')]
     if l['mode'] == 'python':
-        cap, title = 'Most of our time is spent doing, in small steps, with a guess before every run.', 'In person: three hours, mostly doing'
+        cap, title = 'Most of our time is spent doing, in small steps, with a prediction before every run.', 'In person: three hours, mostly doing'
     else:
         cap, title = PLAN_CAPTION.get(d.ident, 'The numbers in the bars are minutes.'), "Today's plan in minutes"
     objs.append(K.text_obj(0.7, 6.4, 11.9, 0.5, text=cap, size=22, color=B.BODY))
@@ -417,7 +417,7 @@ def add_online(d, l):
     d.add('light', 'Online today: 90 minutes live, then your build', objs, N.online_note(parts, cap, d.seed))
 
 
-FALLBACK_ICONS = {'integer': 'book', 'float': 'coin', 'expression': 'calculator', 'order of operations': 'clock', 'seaborn': 'bars',
+FALLBACK_ICONS = {'dataset': 'folder', 'training': 'gear', 'error': 'cross', 'algorithm': 'gear', 'peeking': 'magnifier', 'integer': 'book', 'float': 'coin', 'expression': 'calculator', 'order of operations': 'clock', 'seaborn': 'bars',
                   'normalise': 'tag', 'disclosure': 'notebook', 'protected rows': 'folder'}
 
 
@@ -584,26 +584,26 @@ def add_block(d, l, bi, letter, concepts):
             if k == 0:
                 msg = [prompt, 'The rest of the code is on the next slide.']
             else:
-                msg = ['This is the rest of the code. Keep your guess in mind.', 'Write your guess on paper before we run it.']
+                msg = ['This is the rest of the code. Keep your prediction in mind.', 'Write your prediction on paper before we run it.']
             po, _ = K.fitted_paras(0.7, bottom, 8.8, 6.85 - bottom, msg, size_max=24, size_min=19, lead=1.2, gap=0.14)
             ob.append(po)
             ob.append(K.image_obj(fig_paper_pen(1.5, 1.3), 11.1, max(bottom, 5.45), 1.5, 1.3, alt='A page and a pen'))
             d.add('light', f'Predict: {idea} ({k + 1} of 2)', ob, N.predict_note(blk['intro'], prompt, seed) if k == 0 else
-                  'Here is the rest of the code. Read it through once. Then write your guess on paper before we run anything.', section=f'Block {letter}')
+                  'Here is the rest of the code. Read it through once. Then write your prediction on paper before we run anything.', section=f'Block {letter}')
         placed = 'done'
     if placed == 'done':
         pass
     elif placed is True:
-        po, _ = K.fitted_paras(tx, 1.9, tw, 2.8, [prompt, 'Write your guess on paper before we run it.'], size_max=30, size_min=18, lead=1.2, gap=0.3)
+        po, _ = K.fitted_paras(tx, 1.9, tw, 2.8, [prompt, 'Write your prediction on paper before we run it.'], size_max=30, size_min=18, lead=1.2, gap=0.3)
         objs.append(po)
-        objs.append(K.image_obj(fig_paper_pen(2.4, 2.1), tx + 0.9, 4.75, 2.4, 2.0, alt='A page and a pen: write your guess first'))
+        objs.append(K.image_obj(fig_paper_pen(2.4, 2.1), tx + 0.9, 4.75, 2.4, 2.0, alt='A page and a pen: write your prediction first'))
     elif placed == 'wide':
         ph_bottom = 1.8 + ph + 0.2
-        po, _ = K.fitted_paras(0.7, ph_bottom, 8.8, 6.85 - ph_bottom, [prompt, 'Write your guess on paper before we run it.'], size_max=26, size_min=19, lead=1.2, gap=0.14)
+        po, _ = K.fitted_paras(0.7, ph_bottom, 8.8, 6.85 - ph_bottom, [prompt, 'Write your prediction on paper before we run it.'], size_max=26, size_min=19, lead=1.2, gap=0.14)
         objs.append(po)
         objs.append(K.image_obj(fig_paper_pen(1.3, 1.15), 11.2, min(max(ph_bottom, 5.5), 5.7), 1.3, 1.15, alt='A page and a pen'))
     else:
-        po, _ = K.fitted_paras(0.7, 1.9, 7.4, 4.5, [prompt, 'Write your guess on paper before we run it.'], size_max=32, size_min=22, lead=1.2, gap=0.3)
+        po, _ = K.fitted_paras(0.7, 1.9, 7.4, 4.5, [prompt, 'Write your prediction on paper before we run it.'], size_max=32, size_min=22, lead=1.2, gap=0.3)
         objs.append(po)
         objs.append(K.image_obj(fig_paper_pen(3.6, 3.4), 8.9, 2.0, 3.6, 3.4, alt='A page and a pen'))
     if placed != 'done':
@@ -637,7 +637,7 @@ def add_block(d, l, bi, letter, concepts):
         else:
             so, _ = K.fitted_paras(0.7, 1.9, 8.2, 4.8, shown, size_max=30, size_min=20, lead=1.2, gap=0.25)
             objs.append(so)
-            objs.append(K.image_obj(fig_icon('check', 2.6, 2.6, 1.6), 9.6, 2.4, 2.6, 2.6, alt='Compare with your guess'))
+            objs.append(K.image_obj(fig_icon('check', 2.6, 2.6, 1.6), 9.6, 2.4, 2.6, 2.6, alt='Compare with your prediction'))
     d.add('light', f'Run it: {idea}', objs, N.run_note(blk['shows'], seed), section=f'Block {letter}')
     # ---- investigate
     objs = []
@@ -679,7 +679,7 @@ def add_break(d, l):
         if 'break' in lab.lower():
             mins = m
     objs = [K.text_obj(0.7, 3.45, 7.5, 1.0, text=f'{mins} minutes away from your screen', size=34, color='FFFFFF', bold=True),
-            K.text_obj(0.7, 4.6, 7.0, 1.6, text='Stand up. Drink some water. Tell someone what you guessed in the first half.', size=24, color='D8D8D8', lead=1.25),
+            K.text_obj(0.7, 4.6, 7.0, 1.6, text='Stand up. Drink some water. Tell someone what you predicted in the first half.', size=24, color='D8D8D8', lead=1.25),
             K.image_obj(fig_clock_dark(3.2, 3.2), 9.1, 3.0, 3.2, 3.2, alt='A clock')]
     sl = {'layout': 'dark', 'section': 'Break', 'title': {'text': 'Break', 'size': 54, 'lead': 60.0}, 'objects': objs,
           'notes': N.break_note(mins, 'the second idea', d.seed)}
@@ -805,6 +805,7 @@ def build_one(track, idx, lesson, ident, concepts, kind='session'):
     add_title(d, lesson, idx, lesson['title'], week)
     add_question(d, concepts)
     add_hook(d, lesson, kind, idx)
+    add_concepts(d, concepts, 'open')     # optional opening slides, before the plan (ML01 uses them to show where the camp leads)
     add_plan(d, lesson) if kind == 'session' else None
     add_online(d, lesson) if kind == 'session' and idx != 24 else None
     add_words(d, lesson, concepts)
@@ -820,7 +821,7 @@ def build_one(track, idx, lesson, ident, concepts, kind='session'):
     add_make(d, lesson)
     add_errors(d, lesson)
     add_exit(d, lesson)
-    spec = {'out': str(OUT_DIR / track / f'{ident}.pptx'), 'title': f'{ident} {lesson["title"]}', 'subject': TRACK_NAMES.get(track, 'Machine Learning'),
+    spec = {'out': str(track_dir(track, 'Slides') / f'{ident}.pptx'), 'title': f'{ident} {lesson["title"]}', 'subject': TRACK_NAMES.get(track, 'Machine Learning'),
             'footer': d.footer, 'fonts': {'head': B.HEAD_FONT, 'body': B.BODY_FONT, 'mono': B.MONO_FONT}, 'brand': {}, 'logo': _logo_dims(),
             'slides': d.slides}
     # dark-slide title sizing for the break slide is fixed; the placeholder sits at y 2.3, so move it up for the break

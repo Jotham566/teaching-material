@@ -27,7 +27,7 @@ import traceback
 os.environ['MPLBACKEND'] = 'Agg'
 import warnings
 warnings.filterwarnings('ignore', message='FigureCanvasAgg is non-interactive')
-from common import ROOT, CURRICULUM, ALLOWED_IMPORTS, BANNED_TERMS, DEFAULT_CLOCK, DATA_DA, DATA_ML, HOOK_MAX_WORDS, BADGES
+from common import track_dir, ROOT, CURRICULUM, ALLOWED_IMPORTS, BANNED_TERMS, DEFAULT_CLOCK, DATA_DA, DATA_ML, HOOK_MAX_WORDS, BADGES
 from content import ML, DA, LABS, EXTENSION
 
 try:
@@ -309,7 +309,7 @@ def main():
                 fail(f'{track}: badge {bd} missing from curriculum or class plan headings')
         if 'Online version:' not in plan:
             fail(f'{track}: class plan has no Online version lines')
-        mp = STUDENT[track] / 'PDF' / 'My_Progress_Map.pdf'
+        mp = track_dir(track, 'Student_Sheets') / 'My_Progress_Map.pdf'
         if not mp.exists():
             fail(f'{track}: My_Progress_Map.pdf missing')
     for n in range(1, 5):

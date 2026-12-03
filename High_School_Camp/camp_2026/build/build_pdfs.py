@@ -7,8 +7,8 @@
 Sources are never edited. A student session sheet adds a ruled "Your guess" box after every Predict line, because the
 guess is written on paper before anything runs.
 Output:
-  instructor_materials/PDF/Instructor_Guide_{DA,ML}.pdf
-  student_materials/{DA,ML}/PDF/*.pdf
+  Camp_Files/{DA,ML}/Instructor_Guide/Instructor_Guide_{DA,ML}.pdf
+  Camp_Files/{DA,ML}/Student_Sheets/*.pdf
 """
 import re
 import sys
@@ -316,7 +316,8 @@ def instructor(track):
         body = md.split('\n', 1)[1] if md.startswith('# ') else md
         flow.append(Paragraph(inline(i + ': ' + short), ST['h1']))
         flow += md_to_flow(body, bookmark_levels={2: 1}, key_prefix=f'{i}_', shift=0)
-    out = CAMP / 'instructor_materials' / 'PDF' / f'Instructor_Guide_{track}.pdf'
+    from common import track_dir
+    out = track_dir(track, 'Instructor_Guide') / f'Instructor_Guide_{track}.pdf'
     build_doc(out, f'{name}: instructor guide', f'{name}  |  Instructor guide  |  private', flow,
               'Session-by-session plans, answers and checks for all 24 classes' + (', the four labs and the optional extension.' if track == 'ML' else '.'))
     print('wrote', out.relative_to(CAMP))
@@ -324,7 +325,8 @@ def instructor(track):
 
 def student(track):
     sm = CAMP / 'student_materials' / track
-    outdir = sm / 'PDF'
+    from common import track_dir
+    outdir = track_dir(track, 'Student_Sheets')
     name = 'Python for Data Analysis' if track == 'DA' else 'Machine Learning'
     made = 0
     STUDENT_MODE[0] = True

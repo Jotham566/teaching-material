@@ -57,7 +57,17 @@ REPO = ROOT.parents[1]
 CURRICULUM = ROOT / 'curriculum'          # generated: curricula, plans, glossaries, labs
 HANDBOOK = ROOT / 'handbook'              # written by hand: policies, showcase guide, start guide
 PROGRAMME = ROOT / 'programme'            # organiser material: decisions, setup, preflight
-PACKS = ROOT / 'student_packs'            # the two student ZIPs
+FILES = ROOT / 'Camp_Files'               # generated handouts: FILES/<ML|DA>/<part>, plus FILES/Both_Tracks
+CAL_DATA = BUILD / 'calendar_data'        # machine-readable calendars read by make_master_timetable.py
+
+
+def track_dir(track, part):
+    """Camp_Files/<track>/<part>, where part is Slides, Student_Sheets, Instructor_Guide, Calendars or Student_Pack."""
+    d = FILES / track / part
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+
 DATA = ROOT / 'data'
 SUNRISE_DIR = DATA / 'sunrise'
 

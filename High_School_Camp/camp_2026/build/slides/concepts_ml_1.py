@@ -5,17 +5,36 @@ Figures come from figs_common.py. `at` places a slide: 0 before Block A, 1 befor
 
 CONCEPTS = {}
 
-FLOWER_LADDER = {'conds': [['petal_length < 2.5', 'guess = "setosa"'], ['petal_length < 4.8', 'guess = "versicolor"']], 'else_text': 'guess = "virginica"', 'code': None}
+FLOWER_LADDER = {'conds': [['petal_length < 2.5', 'prediction = "setosa"'], ['petal_length < 4.8', 'prediction = "versicolor"']], 'else_text': 'prediction = "virginica"', 'code': None}
 
 # ------------------------------------------------------------------ session 1
 CONCEPTS[1] = {
-    'question': {'fig': 'ml_r3_pipeline', 'alt': 'Homes we know, a line learned from them, and a guess for a new home',
+    'question': {'fig': 'ml_r3_pipeline', 'alt': 'Homes we know, a line fitted to them, and a prediction for a new home',
                  'say': 'Welcome to the camp. Here is the whole programme in one picture. On the left are one hundred and twenty homes. For each one we know the floor area and the rent. '
-                        'In the middle the computer draws a line through those dots. On the right a new home appears, fifty square metres, and we ask the line to guess its rent. '
-                        'That guess is a prediction. Today you make one on paper first, then you run the computer version in your own notebook. Session thirteen opens it up.'},
-    'word_icons': {'artificial intelligence': 'gear', 'machine learning': ('ml_icon', {'kind': 'line'}), 'data science': 'magnifier', 'notebook': 'notebook', 'code cell': ('c_icon_cell',), 'prediction': 'home'},
+                        'In the middle a model fits a line through those dots. On the right a new home appears, fifty square metres, and we ask the model to predict its rent. '
+                        'That number is a prediction. Today you make one on paper first, then you run the computer version in your own notebook. Session thirteen opens it up.'},
+    'word_icons': {'artificial intelligence': 'gear', 'machine learning': ('ml_icon', {'kind': 'line'}), 'data science': 'magnifier', 'notebook': 'notebook', 'code cell': ('c_icon_cell',), 'prediction': 'home', 'model': ('ml_icon', {'kind': 'line'}), 'dataset': ('ml_icon', {'kind': 'grid'}), 'training': ('ml_r4_icon', {'kind': 'tr_table'}), 'algorithm': ('ml_r4_icon', {'kind': 'fit_arrow'})},
     'slides': [
-        {'at': 0, 'kind': 'concept', 'title': 'Where are you starting?', 'fig': 'c_starting_scale',
+        {'at': 'open', 'kind': 'wide', 'title': 'You already use machine learning every day', 'fig': 'c_everyday_ai',
+         'points': ['Hands up: which of these did you use this week?'],
+         'say': 'Before any code, look at this. Your phone opens when it sees your face. Maps warn you about traffic before you reach it. A ride app shows the fare before the boda arrives. '
+                'A farm app can spot a sick cassava leaf from a photo, and a clinic system can flag a patient who needs a doctor first. Chat assistants answer questions.\n\n'
+                'None of these was given a full list of rules by a person. Each one learned from many examples. That is machine learning, and in this camp you build small versions of it yourself. '
+                'Hands up: which of these have you used this week? Which one surprises you?'},
+        {'at': 'open', 'kind': 'wide', 'title': 'By the showcase you will have built these', 'fig': 'c_camp_outcomes',
+         'points': ['Three practice models together, then one project of your own.'],
+         'say': 'Here is where the eight weeks lead. Together we build three small models. One predicts the rent of a home from its size. One predicts a boda fare from the distance, the time of day and the rain. One names a flower from the size of its petals.\n\n'
+                'Then you build your own project on a topic you love: football, music, farming, fashion, anything a table of data can describe. '
+                'In week eight you show it to your family at the parent showcase, and you explain how well it works and where it can go wrong. What topic would you pick today?'},
+        {'at': 'open', 'kind': 'wide', 'title': 'Eight weeks, one badge each week', 'fig': 'c_badge_journey',
+         'points': ['Today earns your first badge: First Prediction.'],
+         'say': 'This is the road. Each week has a badge on your progress map. Week one is First Prediction, and you earn it today. Week two is the Python you need. Weeks three and four turn you into a data detective who can clean data and draw charts.\n\n'
+                'Weeks five and six are about building models and judging them fairly. Weeks seven and eight are your project and the showcase. Nobody is expected to know any of this yet. You only need to come, try, and ask.'},
+        {'at': 'open', 'kind': 'wide', 'title': 'The tools you will use', 'fig': 'c_toolkit',
+         'points': ['The same free tools data scientists use at work.'],
+         'say': 'These are your tools. Python is the language you write. Jupyter is the notebook page you write it in. pandas handles tables, like a spreadsheet you give instructions to. matplotlib draws charts. scikit-learn builds models that learn from examples.\n\n'
+                'All five are free, and the same tools are used by data scientists in banks, hospitals, universities and tech companies. You do not need to remember these names today. You will meet them one at a time.'},
+        {'at': 'open', 'kind': 'concept', 'title': 'Where are you starting?', 'fig': 'c_starting_scale',
          'points': ['Fill in the starting check on paper.', 'Rate each topic from 0 to 3.', 'Write not sure when you do not know.'],
          'say': 'Before we learn anything, I want to know where each of you is starting. Some of you have written code before, and some of you have never opened a notebook. Both are fine. '
                 'The starting check has three parts: a little about you, a rating from zero to three on each topic, and ten short questions. There are no marks, and nobody else sees your sheet.\n\n'
@@ -23,17 +42,17 @@ CONCEPTS[1] = {
         {'at': 0, 'kind': 'concept', 'title': 'Artificial intelligence, machine learning and data science', 'fig': 'c_field_map',
          'points': ['Artificial intelligence is the goal.', 'Machine learning is the main way to reach it.', 'Data science gets trustworthy answers from data.'],
          'say': 'People use these three words as if they meant the same thing. They do not. Artificial intelligence is the big box: machines doing tasks we would call intelligent, such as recognising a face or answering a question. '
-                'Inside it is machine learning, where the computer works out a rule from examples. Inside that is deep learning, which uses very large networks and powers chat assistants.\n\n'
+                'Inside it is machine learning, where a model learns a rule from examples. Inside that is deep learning, which uses very large networks and powers chat assistants.\n\n'
                 'Data science is the dashed box. It overlaps machine learning, and it is the craft of getting a trustworthy answer out of data: finding it, cleaning it, questioning it and showing it. '
                 'Which box does a chat assistant sit in? Which box does a shop owner checking last week\'s sales sit in?'},
-        {'at': 0, 'kind': 'concept', 'title': 'Write the rule, or let the computer learn it', 'fig': 'c_rule_vs_learn',
+        {'at': 0, 'kind': 'concept', 'title': 'Write the rule, or train a model to learn it', 'fig': 'c_rule_vs_learn',
          'points': ['Ordinary programs follow a rule a person wrote.', 'Machine learning finds the rule in examples.', 'A person still decides whether to trust it.'],
          'say': 'There are two ways to make a computer decide. On the left, a person works out the rule and writes it down. The computer applies it to a new home and gives a rent. '
-                'On the right, nobody knows the rule. We have examples, homes with their rents, and the computer works out a rule from them. That is machine learning.\n\n'
+                'On the right, nobody knows the rule. We have examples, homes with their rents, and an algorithm, a recipe of steps, works out a rule from them. The rule it produces is called a model, and working it out is called training. That is machine learning.\n\n'
                 'Writing the rule is better when the rule is known and simple. Learning it is better when the pattern is hidden in many examples. Either way, a person checks the result.'},
         {'at': 0, 'kind': 'concept', 'title': 'Predict home 13 on paper', 'fig': 'c_twelve_homes',
-         'points': ['Find the homes closest in size.', 'Use their rents to guess.', 'Write one sentence saying which rows helped.'],
-         'say': 'Here are twelve homes with their floor areas and rents. Home thirteen has fifty square metres, and nobody has told us its rent. Put the laptops aside. On paper, write your guess for home thirteen, and one sentence on which rows helped you.\n\n'
+         'points': ['Find the homes closest in size.', 'Use their rents to predict.', 'Write one sentence saying which rows helped.'],
+         'say': 'Here are twelve homes with their floor areas and rents. Home thirteen has fifty square metres, and nobody has told us its rent. Put the laptops aside. On paper, write your prediction for home thirteen, and one sentence on which rows helped you.\n\n'
                 'Look for the homes closest in size. Homes one and twelve have forty nine and fifty two square metres. What does that tell you? '
                 'You have just done what a machine learning model does: you found a pattern in examples and used it on a case you had not seen.'},
         {'at': 1, 'kind': 'concept', 'title': 'A notebook has text cells, code cells and output', 'fig': 'c_notebook_anatomy',
@@ -50,17 +69,16 @@ CONCEPTS[1] = {
          'points': ['Words go between quotation marks.', 'A sum with no quotation marks is worked out.', 'The result appears under the cell.'],
          'say': 'The first instruction you will use is print. It shows something on the screen. Whatever you want shown goes inside the brackets. '
                 'Words need quotation marks around them, so Hello, data comes out exactly as written. Three plus two has no quotation marks, so Python does the sum and shows five.\n\n'
-                'Write down what you expect under each line before you press Shift and Enter. A guess that turns out wrong is useful, because it shows you what to look at.'},
-        {'at': 1, 'kind': 'concept', 'title': 'The computer draws a line through 120 homes', 'fig': 'c_scatter_line',
-         'points': ['Each grey dot is one home.', 'The red line is the pattern the computer found.', 'The gold dot is its guess for 50 square metres.'],
-         'say': 'You used twelve homes. The computer uses all one hundred and twenty. Each grey dot is one home, placed by its area across the bottom and its rent up the side. Larger homes cost more, so the dots climb. The computer draws one straight line that runs as close as it can to all the dots.\n\n'
-                'To guess for a new home, we go up from fifty square metres until we hit the line, then across to the rent axis. That gold dot is the prediction: about three hundred and nine thousand shillings a month. '
-                'How close was your paper guess? These homes are invented, so the number tells us nothing about real rents.'},
-        {'at': 2, 'kind': 'wide', 'title': 'Six lines of code do five jobs', 'fig': 'c_model_code_map',
-         'points': ['You do not need to understand every word yet.'],
-         'say': 'Here are the six model lines you just ran, with the jobs of each line marked on the left. The first two lines fetch the tools we need. The third line reads the homes file. '
-                'The fourth line is where the learning happens: the computer fits a line to the homes. The fifth line asks that line for a guess at fifty square metres. The last line shows the answer.\n\n'
-                'In session thirteen we take this apart one job at a time. Sessions two to six teach the Python that makes it readable.'},
+                'Write down what you expect under each line before you press Shift and Enter. A prediction that turns out wrong is useful, because it shows you what to look at.'},
+        {'at': 1, 'kind': 'wide', 'title': 'Run the model lines now, read them later', 'fig': 'c_model_code_map',
+         'points': ['Each line does one plain job. By session 13 you will read every word.'],
+         'say': 'Your cell has two short lines at the top, which are yours to read, and then a ready-made model. Here is what the model lines do, in plain words on the left: get the tools, read the homes file, fit a line to the homes, predict the rent for fifty square metres, and show it.\n\n'
+                'You do not need to read the code today, and nobody expects you to. A driver learns to drive before learning how the engine works. Press Shift and Enter and watch what comes out.'},
+        {'at': 1, 'kind': 'concept', 'title': 'The model fits a line through 120 homes', 'fig': 'c_scatter_line',
+         'points': ['Each grey dot is one home.', 'The red line is the pattern the model found.', 'The gold dot is its prediction for 50 square metres.'],
+         'say': 'You used twelve homes. The model is trained on all one hundred and twenty. Each grey dot is one home, placed by its area across the bottom and its rent up the side. Larger homes cost more, so the dots climb. The model fits one straight line that runs as close as it can to all the dots.\n\n'
+                'To predict for a new home, we go up from fifty square metres until we hit the line, then across to the rent axis. That gold dot is the prediction: about three hundred and nine thousand shillings a month. '
+                'How close was your paper prediction? These homes are invented, so the number tells us nothing about real rents.'},
     ],
 }
 
@@ -180,7 +198,7 @@ CONCEPTS[4] = {
                 'If you forget the spaces, Python stops with an IndentationError. Which lines run when the answer is True?'},
         {'at': 1, 'kind': 'concept', 'title': 'An elif asks a second question when the first is False', 'fig': ('ml_r3_flow', FLOWER_LADDER),
          'points': ['Python asks the questions from the top down.', 'It stops at the first True answer.', 'else catches every flower that is left.'],
-         'say': 'This is the flower rule as a ladder of questions. First: is the petal shorter than two and a half? If yes, the guess is setosa and we stop. If no, we drop to the next question: is it shorter than four point eight? If yes, versicolor. '
+         'say': 'This is the flower rule as a ladder of questions. First: is the petal shorter than two and a half? If yes, the prediction is setosa and we stop. If no, we drop to the next question: is it shorter than four point eight? If yes, versicolor. '
                 'Only when both answers are no do we reach the last box, virginica.\n\n'
                 'Try a petal of four point seven. Which box do you reach?'},
         {'at': 2, 'kind': 'wide', 'title': 'The rule names seven of the eight flowers correctly', 'fig': ('ml_r3_zones', {'verdict': True}),
@@ -231,7 +249,7 @@ CONCEPTS[5] = {
 
 # ------------------------------------------------------------------ session 6
 CONCEPTS[6] = {
-    'question': {'fig': ('ml_r3_machine', {'name': 'guess_species', 'params': ['petal_length'], 'args': [4.7], 'body': 'the flower rule', 'result': '"versicolor"', 'show_code': False}),
+    'question': {'fig': ('ml_r3_machine', {'name': 'predict_species', 'params': ['petal_length'], 'args': [4.7], 'body': 'the flower rule', 'result': '"versicolor"', 'show_code': False}),
                  'alt': 'The flower rule drawn as a machine: a petal length goes in and a species comes out',
                  'say': 'Last session you wrote a rule that names a flower from its petal length. Every time you wanted to use it, you had to retype the questions. '
                         'A function packages the rule as a machine. You drop in a petal length, four point seven, and out comes a name. Today you build that machine, and then write the checks that test it on flowers whose names we already know.'},
@@ -276,7 +294,7 @@ F01_CODE = ['money = " 4,500 "', 'clean = money.strip().replace(",", "")', 'prin
 CONCEPTS['F01'] = {
     'question': {'fig': ('ml_r3_predict_paper', {'code': F01_CODE}), 'alt': 'Code on the left and a paper for predicted output on the right',
                  'say': 'In this lab you work like a computer. On the left is a short program. On the right is a sheet of paper with numbered lines, one for each thing the program will print. '
-                        'Your job is to fill in the paper before you run anything. The numbers on the paper mark one line for each thing the program prints. Then run the code and check your paper. A wrong guess is the best kind of lesson.'},
+                        'Your job is to fill in the paper before you run anything. The numbers on the paper mark one line for each thing the program prints. Then run the code and check your paper. A wrong prediction is the best kind of lesson.'},
     'word_icons': {'remainder': 'calculator', 'name': 'tag', 'top to bottom': ('ml_r3_wicon', {'kind': 'topdown'}), 'update': ('ml_r3_wicon', {'kind': 'update'}), 'method': ('c_icon_quotes',), 'prediction on paper': 'notebook'},
     'slides': [
         {'at': 0, 'kind': 'concept', 'title': 'UGX 4,500 buys 4 pens with UGX 500 left over', 'fig': ('ml_r3_trace', {'code': ['cash = 4500', 'price = 1000', 'pens = cash // price', 'change = cash % price'], 'names': ['pens', 'change']}),

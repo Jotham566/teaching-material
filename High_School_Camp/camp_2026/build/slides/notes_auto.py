@@ -83,10 +83,10 @@ def words_note(words, page, pages, seed):
 READ_FIRST = ['Look at this code with me before we run it.', 'Read this code slowly first, quietly, in your head.',
               'Let us read these lines together before anything runs.', 'Here is the code. Read it line by line.',
               'Before we run anything, read the code once through.']
-GUESS = ['Now your guess.', 'Time to commit to an answer.', 'This is the part where you decide.', 'Your turn to guess.', 'Make a prediction.']
+GUESS = ['Now your prediction.', 'Time to commit to an answer.', 'This is the part where you decide.', 'Your turn to predict.', 'Make a prediction.']
 ON_PAPER = ['Write it on paper. It does not have to be right.', 'Put it on paper first. We will check it together in a moment.',
-            'Put your guess on paper now, even if you are unsure.', 'Write one line on paper. I will give you a minute.', 'Jot it on paper before anyone speaks.',
-            'Guess on paper first. Surprises are useful.']
+            'Put your prediction on paper now, even if you are unsure.', 'Write one line on paper. I will give you a minute.', 'Jot it on paper before anyone speaks.',
+            'Predict on paper first. Surprises are useful.']
 PAUSE = ['Think about it for a moment, then tell the person next to you.', 'Have a go in your head first.', 'Write your answer in one line before we compare.',
          'Say it quietly to yourself before anyone answers.', 'Give it thirty seconds and then we will hear a few answers.', 'Talk it over with your neighbour for a minute.']
 INSTRUCTION = re.compile(r'\b(press|click|open|type|shift|enter|run the|save)\b', re.I)
@@ -98,9 +98,9 @@ def predict_note(intro, predict, seed):
     return f'{body}\n\n{pick(GUESS, seed + 1)} {predict} {pick(ON_PAPER, seed + 2)}'
 
 
-RUN_LEAD = ['Now we run it.', 'Let us see what happens.', 'I will run it, and you compare with your guess.', 'Running it now.', 'Watch the output as it appears.']
-RUN_CLOSE = ['Tell the person next to you whether your guess matched.', 'If your guess was off, find the line that surprised you.',
-             'Which line of the output matches which line of the code? Point to each pair.', 'Check your paper. Were you close?', 'Keep your guess. We use it in the next step.']
+RUN_LEAD = ['Now we run it.', 'Let us see what happens.', 'I will run it, and you compare with your prediction.', 'Running it now.', 'Watch the output as it appears.']
+RUN_CLOSE = ['Tell the person next to you whether your prediction matched.', 'If your prediction was off, find the line that surprised you.',
+             'Which line of the output matches which line of the code? Point to each pair.', 'Check your paper. Were you close?', 'Keep your prediction. We use it in the next step.']
 
 
 def run_note(shows, seed):
@@ -165,7 +165,7 @@ def exit_note(exit_ticket, question, seed):
 
 
 def break_note(minutes, nxt, seed):
-    return (f'Break time. {minutes} minutes away from your screens. Stand up, drink some water and tell someone what you guessed in the first half.\n\n'
+    return (f'Break time. {minutes} minutes away from your screens. Stand up, drink some water and tell someone what you predicted in the first half.\n\n'
             f'When we come back we start {lower_first(nxt)}.')
 
 

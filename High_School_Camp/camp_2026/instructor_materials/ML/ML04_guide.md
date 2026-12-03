@@ -2,11 +2,11 @@
 
 Private. Keep this file out of the student folder.
 
-**Objective.** By the end: you can write an if, elif and else decision, combine questions with and, or and not, test a rule at its boundary, and count how often a simple rule is right.
+**Objective.** By the end: you can write an if, elif and else decision, combine questions with and, or and not, test a rule at its boundary, and measure how often a simple rule is right, its accuracy.
 
 **Question of the day.** How often does a three-line rule name the right flower?
 
-**Where this is used.** Apps decide with rules such as: if the balance is too low, refuse the payment. Botanists also tell flowers apart by measuring petals, and today you write a three-line rule that does it. Can your rule beat a guess?
+**Where this is used.** Apps decide with rules such as: if the balance is too low, refuse the payment. Botanists also tell flowers apart by measuring petals, and today you write a three-line rule that does it. How often will your rule be right?
 
 Prerequisite: ML03 Arithmetic, converting text and handling errors.
 
@@ -70,12 +70,12 @@ Ask for the prediction first: Look at the rule. Predict which species it names f
 ```python
 petal_length = 4.7
 if petal_length < 2.5:
-    guess = "setosa"
+    prediction = "setosa"
 elif petal_length < 4.8:
-    guess = "versicolor"
+    prediction = "versicolor"
 else:
-    guess = "virginica"
-print(guess)
+    prediction = "virginica"
+print(prediction)
 ```
 
 Correct result: The cell prints versicolor. elif asks a second question only when the first answer was False. Try the eight petal lengths. The true species are setosa twice, versicolor three times and virginica three times. The rule gets seven right and misses the 4.9 flower.
@@ -91,11 +91,11 @@ Modify: Set petal_length to 4.9 and run the rule. Answer: It prints virginica, w
 ```python
 petal_length = 4.9
 if petal_length < 2.5:
-    guess = "setosa"
+    prediction = "setosa"
 elif petal_length < 4.8:
-    guess = "versicolor"
+    prediction = "versicolor"
 else:
-    guess = "virginica"
+    prediction = "virginica"
 ```
 
 ## Make: reference

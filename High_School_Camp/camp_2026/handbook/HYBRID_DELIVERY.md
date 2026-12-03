@@ -27,7 +27,7 @@ The same shape every time, with the instructor in the room.
 
 ## An online class (about 90 minutes live, then your own build time)
 
-The live part is on video with screen sharing. You do the guess, the run and the questions with the instructor. You finish the building in your own time.
+The live part is on video with screen sharing. You do the prediction, the run and the questions with the instructor. You finish the building in your own time.
 
 | Minutes | What happens live |
 |---|---|
@@ -59,7 +59,7 @@ Check each item at least a day before. Ask the instructor if anything fails.
 3. Headphones, so you can hear clearly and your family can work nearby.
 4. The camp notebook installed and tested. Open the first notebook (<!--ML-->ML01<!--/ML--><!--DA-->DA01<!--/DA-->), run one cell and save it. Run preflight_stack.py once.
 5. A backup if the connection drops: the PDF sheet for the class and the notebook are already on your laptop. If the call drops, keep working from the sheet, rejoin when you can, and send your work as usual.
-6. A notebook and pen, because every guess is written on paper first.
+6. A notebook and pen, because every prediction is written on paper first.
 
 ## Staying safe online
 
@@ -68,7 +68,7 @@ Under-18s learn safely when everyone follows the same rules.
 - A parent or guardian knows the class link and is told the class times.
 - All messages stay in the agreed channel. No private messages outside it, in either direction.
 - No recording without written consent from a parent or guardian. Nobody takes screenshots of other learners.
-- Your camera is on for the live part, so the instructor can see your paper guesses and help you.
+- Your camera is on for the live part, so the instructor can see your paper predictions and help you.
 - Choose a calm space, ideally in a shared part of the home. You can leave the call at any time and tell your guardian.
 - If something makes you uncomfortable, tell a parent or guardian and the organiser. Nobody gets into trouble for telling.
 
@@ -80,9 +80,9 @@ If an online class is not working for a learner, the instructor will invite them
 A teenager drifts when the screen is the only thing in the room. These habits keep the live part alive.
 
 - Short turns. Nobody listens for more than two minutes. Ask a question, then stop.
-- Predict before run. Every code cell starts with a written guess. Ask learners to hold the paper guess up to the camera, then run it.
+- Predict before run. Every code cell starts with a written prediction. Ask learners to hold the paper prediction up to the camera, then run it.
 - Share the screen often. In each block, ask each learner to share their screen and change something while the others watch.
-- Change the activity about every 10 minutes: talk, guess, run, investigate, share, break. Never two long talks in a row.
+- Change the activity about every 10 minutes: talk, predict, run, investigate, share, break. Never two long talks in a row.
 - Use names. Ask by name, kindly, and give a few seconds. Offer the chat for a first answer to a shy learner.
 - Say the exit sentence aloud, one learner at a time. It takes 10 minutes at most with five learners.
 - End on something they built. If it is small, say so and name what is next.
@@ -105,7 +105,7 @@ Do this once before the first online class and again whenever the platform chang
 
 1. The link, the time and these rules are sent to every parent or guardian in writing.
 2. The organiser has confirmed the return route for build tasks, the platform and the consent form for recording.
-3. Test screen sharing, sound and the paper-guess-to-camera habit with a learner.
+3. Test screen sharing, sound and the paper-prediction-to-camera habit with a learner.
 4. Keep the PDF sheet and notebook for each class in a folder you can share or print at short notice.
 5. Keep a list of which learners returned each build task. It shows who needs a Saturday visit.
 6. Never use a private account or message to contact a learner.

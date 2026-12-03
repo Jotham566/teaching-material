@@ -6,20 +6,22 @@ Two beginner tracks for S.4 to S.6 students and school leavers: **Machine Learni
 
 | I want to | Go to |
 |---|---|
+| Find any finished file (decks, sheets, guides, calendars, ZIPs) | [Camp_Files/](Camp_Files/README.md): one folder per track, ML and DA, then one folder per kind of file. |
 | Teach a session | [instructor_materials/](instructor_materials/README.md): one guide per session with the 180-minute clock, answers, misconceptions and questions to ask. Keep it private. |
-| Hand out the course | [student_packs/](student_packs/README.md): one ZIP per track, ready to share. |
+| Hand out the course | `Camp_Files/{ML,DA}/Student_Pack/`: one ZIP per track, ready to share. |
 | See what each session teaches | [curriculum/](curriculum/README.md): the 24-session curriculum and eight-week plan for each track, glossaries and the foundation labs. |
 | Check a rule (AI use, the build log, the progress map, the showcase, the certificate, what to tell students) | [handbook/](handbook/README.md) |
 | Run in-person and online classes | [handbook/HYBRID_DELIVERY.md](handbook/HYBRID_DELIVERY.md): the weekly pattern, the 90-minute online clock, tech checks, safeguarding. Each instructor guide ends with an Online version section. |
-| Give learners their progress map | `student_materials/{ML,DA}/PDF/My_Progress_Map.pdf` (one A4 page, eight badges, stamps, a project box). It is also inside the student ZIPs. |
+| Give learners their progress map | `Camp_Files/{ML,DA}/Student_Sheets/My_Progress_Map.pdf` (one A4 page, eight badges, stamps, a project box). It is also inside the student ZIPs. |
 | Prepare laptops and the room, or see the organiser's decisions | [programme/](programme/README.md): setup, preflight script, decisions, benchmarks. |
 | Find or rebuild a dataset | [data/](data/README.md) |
 | Edit a lesson, rebuild or verify the pack | [build/](build/README.md) |
-| See the student sheets and notebooks | [student_materials/](student_materials/README.md) (the same files are inside the ZIPs) |
-| Project a session | `slides/DA/` and `slides/ML/`: 53 KLAi-branded decks (one per session, lab and the extension, each with a "Where this is used" slide after the question) with a spoken script in the speaker notes. Instructor only, not in the student ZIPs. Install the Lato fonts from `brand/fonts/` on the teaching laptop first. |
+| See the student sheets and notebooks | PDF sheets in `Camp_Files/{ML,DA}/Student_Sheets/`; notebooks and their Markdown sources in [student_materials/](student_materials/README.md). The same files are inside the ZIPs. |
+| Project a session | `Camp_Files/DA/Slides/` and `Camp_Files/ML/Slides/`: 53 KLAi-branded decks (one per session, lab and the extension, each with a "Where this is used" slide after the question) with a spoken script in the speaker notes. Instructor only, not in the student ZIPs. Install the Lato fonts from `brand/fonts/` on the teaching laptop first. |
 | Brand files (logos, fonts, colours) | `brand/` |
 | Send parents a short outline | `marketing/parent_outlines/KLAi_Camp_Parent_Outline_DA.pdf` and `_ML.pdf` (2 pages each, fee and venue included) |
-| Teach from a printed guide | `instructor_materials/PDF/Instructor_Guide_DA.pdf` and `_ML.pdf` |
+| Teach from a printed guide | `Camp_Files/{DA,ML}/Instructor_Guide/` |
+| Share a study calendar or the master timetable | `Camp_Files/{ML,DA}/Calendars/` and `Camp_Files/Both_Tracks/` |
 | Share flyers and posts | [marketing/](marketing/README.md) |
 
 ## One session in a sentence

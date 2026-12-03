@@ -3,7 +3,7 @@
 Run from build/:
   python3 make_calendar.py --track ML --start 2026-12-03 --days tue,thu,sat --physical sat --lab-day fri \
       --holidays 2026-12-25:Christmas Day,2026-12-26:Boxing Day,2027-01-01:New Year's Day --showcase 2027-01-30 \
-      --out ../student_calendars
+      (writes to ../Camp_Files/<track>/Calendars unless --out is given)
 
 Rules: core sessions fall on the class days in order, skipping the holidays. The first class and every class on the physical
 weekday are in person (3 hours, 2:00 to 5:00 pm); the other classes are online (90 minutes, 2:00 to 3:30 pm). ML labs (F01 to F04)
@@ -88,7 +88,7 @@ def main():
     ap.add_argument('--in-time', default='14:00-17:00', help='in-person class, 24-hour HH:MM-HH:MM')
     ap.add_argument('--on-time', default='14:00-15:30', help='online class')
     ap.add_argument('--lab-time', default='14:00-16:00', help='online lab (ML)')
-    ap.add_argument('--out', default=str(CAMP / 'student_calendars'))
+    ap.add_argument('--out', default='', help='default: Camp_Files/<track>/Calendars')
     ap.add_argument('--name', default='')
     ap.add_argument('--move', action='append', default=[], help='CODE=YYYY-MM-DD, e.g. ML04=2026-12-09: one session on a new date (personal calendars)')
     a = ap.parse_args()
@@ -157,14 +157,14 @@ def main():
                holidayText=hol_text, movedText=moved_text, physicalName=DAYN[phys_wd], logo=str(CAMP / 'brand' / 'logos' / 'klai_logo_on_black_cropped.png'),
                lastClassText=long_date(end), hasSpare=bool(spare), inTime=time_text(a.in_time), onTime=time_text(a.on_time), labTime=time_text(a.lab_time),
                holidayHits=any(h.weekday() in days or (track == 'ML' and h.weekday() == WD[a.lab_day]) for h in hol_in))
-    out = Path(a.out)
+    out = Path(a.out) if a.out else common.track_dir(track, 'Calendars')
     out.mkdir(parents=True, exist_ok=True)
     stem = f'KLAi_{track}_Study_Calendar_from_{start.day}_{MONTHS[start.month - 1]}_{start.year}' + (f'_{a.name.replace(" ", "_")}' if a.name else '')
     import tempfile
     cfgp = Path(tempfile.mkdtemp()) / 'calendar.json'
     cfgp.write_text(json.dumps(cfg, indent=1))
-    (out / 'data').mkdir(exist_ok=True)
-    (out / 'data' / f'{stem}.json').write_text(json.dumps(dict(track=track, learner=a.name, rows=rows), indent=1))
+    common.CAL_DATA.mkdir(exist_ok=True)
+    (common.CAL_DATA / f'{stem}.json').write_text(json.dumps(dict(track=track, learner=a.name, rows=rows), indent=1))
     docx = out / f'{stem}.docx'
     r = subprocess.run(['node', str(HERE / 'calendar_docx.js'), str(cfgp), str(docx)], capture_output=True, text=True)
     print(r.stdout.strip(), r.stderr.strip()[:400])

@@ -41,7 +41,7 @@ Modify: Say one thing your model gets wrong and why. Answer: For example: it mis
 
 ## Block B. A small change, live
 
-The instructor suggests one small change to your code, such as a different split size or one more input. Make it and say what you expect.
+The instructor suggests one small change to your code, such as a different split size or one more feature. Make it and say what you expect.
 
 Ask for the prediction first: Before the change, predict whether your error will go up or down.
 

@@ -42,8 +42,8 @@ CONCEPTS = {13: {'question': {'fig': 'da_hero_numpy',
                          'one point five. The seventy fifth percentile is two hundred and three point seven five, the value that three quarters of '
                          'the days fall below.\n'
                          '\n'
-                         'The gap between the first and third quartile holds the middle half of the days. That gap is a fair measure of the usual '
-                         'spread.'},
+                         'The gap between the first and third quartile holds the middle half of the days. That gap is called the interquartile range, or IQR, and it is a fair '
+                         'measure of the usual spread.'},
                  {'at': 1,
                   'kind': 'concept',
                   'title': 'Standard deviation is the typical gap to the mean',
@@ -58,11 +58,11 @@ CONCEPTS = {13: {'question': {'fig': 'da_hero_numpy',
                          'A small standard deviation means the days are all alike. A big one means the days vary a lot.'},
                  {'at': 2,
                   'kind': 'wide',
-                  'title': 'A fence at 9,450 flags 137 unusually large sales',
+                  'title': 'A fence at 9,450 flags 137 outlier sales',
                   'fig': 'da_outlier_fence',
-                  'points': ['Fence: the third quartile plus one and a half times the quartile gap.'],
+                  'points': ['Fence: the third quartile plus one and a half times the IQR.'],
                   'say': 'How big is unusually big? We use a fence. Take the third quartile, four thousand five hundred shillings, and add one and a '
-                         'half times the distance between the quartiles. That puts the fence at nine thousand four hundred and fifty shillings. One '
+                         'half times the interquartile range, the IQR. That puts the fence at nine thousand four hundred and fifty shillings. One '
                          'hundred and thirty seven sales land above it, and the largest is one hundred and eight thousand.\n'
                          '\n'
                          'An outlier is a value to look at before you decide anything. Check whether the sale is real.'}]},
@@ -288,7 +288,7 @@ CONCEPTS = {13: {'question': {'fig': 'da_hero_numpy',
                   'points': ['The key is the column both tables share.',
                              'In the lookup table each key appears once.',
                              'A repeated key causes trouble.'],
-                  'say': 'To join two tables we need a column they share, and we call it the merge key. For sales and products the key is the '
+                  'say': 'To merge two tables we need a column they share, and we call it the merge key. For sales and products the key is the '
                          'product id. The products table works like a phone book. Each id should appear once, so that each lookup gives exactly one '
                          'answer.\n'
                          '\n'

@@ -33,7 +33,7 @@ Your final project folder includes project.ipynb, your data dictionary, report.p
 
 ## How each class works
 
-Every class follows the same steps. Read the words for today. Predict what a small example will do and write your guess on paper. Run it and compare. Investigate by answering two or three questions about the output. Modify one value and explain the new result. Then do the independent Make task, save it, and add a line about it to your build log. Each sheet ends with an error card for the two errors most likely that day and an exit ticket sentence. Ask whenever a word, symbol or instruction is unclear. The instructor checks each learner's work in the small group.
+Every class follows the same steps. Read the words for today. Predict what a small example will do and write your prediction on paper. Run it and compare. Investigate by answering two or three questions about the output. Modify one value and explain the new result. Then do the independent Make task, save it, and add a line about it to your build log. Each sheet ends with an error card for the two errors most likely that day and an exit ticket sentence. Ask whenever a word, symbol or instruction is unclear. The instructor checks each learner's work in the small group.
 
 Each sheet starts with a "Where this is used" box. It tells you where the day's idea shows up in real life, and asks one question to think about.
 

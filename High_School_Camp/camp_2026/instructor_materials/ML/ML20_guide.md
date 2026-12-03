@@ -2,11 +2,11 @@
 
 Private. Keep this file out of the student folder.
 
-**Objective.** By the end: you can split data into training, validation and held-back parts, fit a baseline on training only, and draw one descriptive chart.
+**Objective.** By the end: you can split data into a training set, a validation set and a test set, fit a baseline on the training set only, and draw one descriptive chart.
 
-**Question of the day.** How much does a plain guess miss by, before any model helps?
+**Question of the day.** How large is the baseline's error, before any model helps?
 
-**Where this is used.** A trader guessing next week's maize price might simply repeat this week's price. A model has to do better than that plain guess to be useful. What is the plain guess for your project?
+**Where this is used.** A trader predicting next week's maize price might simply repeat this week's price. That simple rule is a baseline, and a model must beat it to be useful. What is the baseline for your project?
 
 Prerequisite: ML19 Project data and a safe plan.
 
@@ -25,7 +25,7 @@ Where it overruns: Learners on other datasets need the same steps. Check the spl
 
 ## Block A. Split and fit the baseline
 
-Use the fares as the worked example, then repeat with your own dataset. Hold 20% back, take 25% of the rest for validation, and fit the mean guess on training only.
+Use the fares as the worked example, then repeat with your own dataset. Hold 20% out as the test set, take 25% of the rest as the validation set, and fit a baseline that predicts the mean on the training set only.
 
 Ask for the prediction first: Predict the three sizes and whether the baseline will miss fares by more than UGX 3000 on average.
 
@@ -44,11 +44,11 @@ val_baseline_mae = mean_absolute_error(y_val, baseline.predict(X_val))
 print(len(X_train), len(X_val), len(X_test), round(val_baseline_mae))
 ```
 
-Correct result: The cell prints 90, 30, 30 and 4361. The plain guess misses the validation fares by about UGX 4361 on average. Any model you build must beat that on the same validation trips. The baseline was fitted on the 90 training trips only. The 30 held-back trips stay untouched.
+Correct result: The cell prints 90, 30, 30 and 4361. The baseline's mean absolute error on the validation set is about UGX 4361. Any model you build must beat that on the same validation trips. The baseline was fitted on the 90 training trips only. The 30 test trips stay untouched.
 
 Investigate, with answers:
 
-- Why is the baseline fitted on training only? Answer: Fitting it on all rows would let it see the validation and test answers.
+- Why is the baseline fitted on training only? Answer: Fitting it on all rows would let it see the validation and test target values.
 - What would make the baseline number meaningless? Answer: Computing it on rows that were used to fit it.
 
 Modify: Print the share of the 150 trips used for training. Answer: 0.6, which is 90 out of 150.
@@ -81,7 +81,7 @@ Correct result: The dots rise from left to right with a lot of scatter. The corr
 Investigate, with answers:
 
 - What does the scatter around the rising pattern tell you? Answer: Distance is not the whole story, so the model will make errors.
-- Why plot only the training trips? Answer: Looking at validation or test answers while choosing would leak information about them.
+- Why plot only the training trips? Answer: Looking at validation or test rows while choosing would leak information about them.
 
 Modify: Colour the dots by rush_hour by adding hue="rush_hour" to the plot. Answer: Two colours appear, and they overlap a lot: rush hour changes the fare little.
 
@@ -92,7 +92,7 @@ plt.show()
 
 ## Make: reference
 
-Check the source, the split sizes, a baseline fitted only on training rows, a metric in the target's unit, and a labelled chart. The learner explains every column used.
+Check the source, the split sizes, a baseline fitted only on the training set, a metric in the target's unit, and a labelled chart. The learner explains every column used.
 
 Build log entry to look for: project.ipynb with the split, the baseline error on validation, one labelled chart, a data dictionary and a cleaning log.
 
@@ -105,7 +105,7 @@ Build log entry to look for: project.ipynb with the split, the baseline error on
 ## Questions to ask, with expected answers
 
 - What is the baseline error for the fares example? Expected: About UGX 4361 on validation.
-- Which rows may the chart use? Expected: Training rows.
+- Which rows may the chart use? Expected: The training set.
 
 ## Online version
 

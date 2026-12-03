@@ -63,7 +63,7 @@ CONCEPTS = {7: {'question': {'fig': 'ml_csv_to_table',
  8: {'question': {'fig': 'ml_who_earns_most',
                   'alt': 'Book, pen and juice with their prices and units sold, and a question mark where the money earned belongs',
                   'say': 'Three items, three prices, three counts of how many were sold. The book has the highest price, but the pen and the juice '
-                         'sold more. Which one brought in the most money? Make a guess now. By the end of this session you will have the answer from '
+                         'sold more. Which one brought in the most money? Make a prediction now. By the end of this session you will have the answer from '
                          'the data, and you will know how to get it with code.'},
      'word_icons': {'select a column': ('ml_icon', {'kind': 'grid_col'}),
                     'filter': ('ml_r3_wicon', {'kind': 'funnel'}),
@@ -305,6 +305,7 @@ CONCEPTS = {7: {'question': {'fig': 'ml_csv_to_table',
                      'data dictionary': 'book',
                      'target': ('ml_icon', {'kind': 'target'}),
                      'input': ('ml_r3_wicon', {'kind': 'input'}),
+                    'feature': ('ml_r3_wicon', {'kind': 'input'}),
                      'limitation': ('ml_r3_wicon', {'kind': 'limit'})},
       'slides': [{'at': 0,
                   'kind': 'concept',
@@ -317,11 +318,11 @@ CONCEPTS = {7: {'question': {'fig': 'ml_csv_to_table',
                          'Do this before you hand anything in. What do you expect to find?'},
                  {'at': 1,
                   'kind': 'concept',
-                  'title': 'A project question names an input, a target and a check',
+                  'title': 'A project question names features, a target and a check',
                   'fig': 'ml_question_target_input',
-                  'points': ['The target is the answer you want.', 'Inputs must be known before the answer.', 'The question ends with a mark.'],
+                  'points': ['The target is the value you want to predict.', 'Features must be known before the target.', 'The question ends with a mark.'],
                   'say': 'A good project question says what you will predict and from what. Can area and rooms predict monthly rent? The rent is the '
-                         'target. Area and rooms are the inputs. Every input has to be known before the rent is.\n'
+                         'target. Area and rooms are the features, the inputs to the model. Every feature has to be known before the rent is.\n'
                          '\n'
                          'Write your own question in this shape before the end of the session.'},
                  {'at': 1,
@@ -337,8 +338,8 @@ CONCEPTS = {7: {'question': {'fig': 'ml_csv_to_table',
                   'kind': 'concept',
                   'title': 'A data dictionary lets a stranger read your file',
                   'fig': 'ml_data_dictionary',
-                  'points': ['One line for each column.', 'Say what each column means.', 'Mark which column is a label only.'],
+                  'points': ['One line for each column.', 'Say what each column means.', 'Mark which column is only an ID.'],
                   'say': 'A data dictionary is a short list that explains every column. It means someone who has never seen the file can still read '
-                         'it. Note that home underscore id is only a label, so it is never used as an input.\n'
+                         'it. Note that home underscore id is only an identifier, so it is never used as a feature.\n'
                          '\n'
                          'Write the dictionary once, and it saves everybody time later.'}]}}

@@ -8,7 +8,7 @@ Private. Keep this file out of the student folder.
 
 **Where this is used.** Part of every data job is explaining results to people who do not code, such as managers, farmers or clinic staff. Can you explain your model to a parent in words a ten-year-old would follow?
 
-Prerequisite: ML22 The final run: your project, ready to share.
+Prerequisite: ML22 Final evaluation: your project, ready to share.
 
 ## The 180 minutes
 
@@ -35,7 +35,7 @@ Correct result: A listener should be able to say what was predicted, how it was 
 Investigate, with answers:
 
 - What makes a slide too crowded? Answer: More than one idea, or code the audience cannot read from the back.
-- What belongs on the limit slide? Answer: That the data is invented, the held-back set is small, and the model is a demonstration.
+- What belongs on the limit slide? Answer: That the data is invented, the test set is small, and the model is a demonstration.
 
 Modify: Time yourself giving the five slides without looking at notes. Answer: Five minutes is enough for one question, one demonstration and one chart. Cut anything that takes more.
 

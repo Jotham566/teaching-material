@@ -36,7 +36,7 @@ Write a number from 0 to 3 beside each topic.
 3. Python runs `x = 4`, then `x = x + 1`. What is `x` now?
 4. What is the mean (average) of 2, 4 and 9?
 5. Is `"2000"`, with quotation marks, a number or text?
-6. A table lists homes with their floor area and their monthly rent. You want to guess the rent of a new home. Which column do you want to guess?
+6. A table lists homes with their floor area and their monthly rent. You want to predict the rent of a new home. Which column do you want to predict?
 7. Name one app or device you think uses artificial intelligence.
 8. True or false: an answer from an AI tool is always correct.
 9. Is "tomorrow's temperature" a number or a category?
