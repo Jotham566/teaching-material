@@ -1,12 +1,12 @@
-# ML03 Instructor guide: Arithmetic, converting text and reading errors
+# ML03 Instructor guide: Arithmetic, converting text and handling errors
 
 Private. Keep this file out of the student folder.
 
-**Objective.** By the end: you can calculate with Python's arithmetic operators, convert between text and numbers, round a result, and find the line an error points to.
+**Objective.** By the end: you can calculate with Python's arithmetic operators, convert between text and numbers, round a result, find the line an error points to, and use try and except so one bad value does not stop your program.
 
 **Question of the day.** How do I turn the text of a price into a number I can calculate with?
 
-**Where this is used.** Anything you type into a form arrives as text. The app has to turn it into a number before it can add, compare or charge. Where in the apps you use does text quietly become a number?
+**Where this is used.** Anything you type into a form arrives as text. The app has to turn it into a number before it can add, compare or charge, and it must not crash when someone types a letter. What should an app do when you type a letter where a price should go?
 
 Prerequisite: ML02 Values, names and types.
 
@@ -60,7 +60,7 @@ basket = 3 * 3000 + 2 * 1000
 
 A price and a quantity arrive as text from a form. Run the cell and read the results.
 
-Ask for the prediction first: Predict the three lines. Can Python multiply text by text?
+Ask for the prediction first: Predict the four lines. Can Python multiply text by text?
 
 ```python
 # The price and the quantity came in as text
@@ -72,14 +72,19 @@ total = price * quantity
 print(total)
 print("Total: " + str(total))
 print(round(10 / 3, 2))
+try:
+    bad = float("12,5")
+except ValueError:
+    bad = None
+    print("Could not read 12,5")
 ```
 
-Correct result: The cell prints 50.0, then Total: 50.0, then 3.33. float turns the text 12.5 into a decimal number and int turns the text 4 into a whole number. str turns a number back into text, so plus can join it to other text. round(10 / 3, 2) keeps two decimal places. The line starting with # is a comment, which Python ignores. If the text were abc, float would stop with a ValueError and the last line of the error would name the problem.
+Correct result: The cell prints 50.0, then Total: 50.0, then 3.33, then Could not read 12,5. float turns the text 12.5 into a decimal number and int turns the text 4 into a whole number. str turns a number back into text, so plus can join it to other text. round(10 / 3, 2) keeps two decimal places. The line starting with # is a comment, which Python ignores. float("12,5") raises a ValueError, because Python does not accept a comma inside a number. Without help that error would stop the cell, and the last line of the error message would name the problem. try runs the lines under it, and when one raises the error named after except, the except lines run instead. Here bad becomes None, Python's value for nothing, the cell prints Could not read 12,5, and the program carries on. Real data has bad values, so programs that read data use try and except to deal with them.
 
 Investigate, with answers:
 
 - Which line of an error message do you read first? Answer: The last line. It names the kind of error and what went wrong.
-- What does float("12,5") do? Answer: It stops with a ValueError, because Python does not accept a comma inside a number.
+- What would happen to the cell without try and except? Answer: It would stop at float("12,5") with a ValueError, and the lines below would never run.
 - What happens with "Total: " + total, without str? Answer: A TypeError. Plus cannot join text to a number until str turns the number into text.
 
 Modify: Change the text price to "20" and run the cell again. Answer: The total becomes 80.0.
@@ -99,9 +104,14 @@ books = money // price
 change = money % price
 print(f"{books} books and {change} shillings change")
 # 7 books and 500 shillings change. Dividing by zero asks how many times zero fits into a number, and there is no answer.
+try:
+    second = int("abc")
+except ValueError:
+    second = None
+    print("Not a price")
 ```
 
-Build log entry to look for: ML03.ipynb with both predictions written first, 7 books and 500 shillings change, and a sentence on division by zero.
+Build log entry to look for: ML03.ipynb with both predictions written first, 7 books and 500 shillings change, a sentence on division by zero, and a try and except that prints Not a price.
 
 ## Misconceptions to listen for
 
@@ -110,12 +120,14 @@ Build log entry to look for: ML03.ipynb with both predictions written first, 7 b
 - Text that looks like a number can be multiplied.
 - // rounds to the nearest whole number.
 - Plus can join text and a number.
+- An error always has to stop the whole program.
 
 ## Questions to ask, with expected answers
 
 - What is the difference between 12.5 and "12.5"? Expected: The first is a number. The second is text.
 - Where do you start reading an error? Expected: At the last line, then the line number it names.
 - What does % give? Expected: The remainder: what is left after dividing as many whole times as possible.
+- When do the except lines run? Expected: Only when a line under try raises the error named after except.
 
 ## Online version
 
@@ -135,7 +147,7 @@ For a hybrid group. The live class is 90 minutes on video with screen sharing. T
 
 1. Modify, Block A (The arithmetic operators): Write the calculation for 3 books at UGX 3000 plus 2 pens at UGX 1000 in one line.
 2. Modify, Block B (Text becomes a number, and a number becomes text): Change the text price to "20" and run the cell again.
-3. Make: A learner has UGX 25000. An exercise book costs UGX 3500, and the price arrives as the text "3500". Convert it with int, then work out how many books she can buy with // and her change with %. Print one sentence with an f-string, such as 7 books and 500 shillings change. Predict both numbers before you run. Then explain why nobody can divide by zero.
+3. Make: A learner has UGX 25000. An exercise book costs UGX 3500, and the price arrives as the text "3500". Convert it with int, then work out how many books she can buy with // and her change with %. Print one sentence with an f-string, such as 7 books and 500 shillings change. Predict both numbers before you run. Then explain why nobody can divide by zero. Last, a second price arrives as the text "abc". Use try and except so that converting it prints Not a price instead of stopping the cell.
 
 When you finish, write two sentences: what you changed and how you checked it. Add a build log entry. Send a photo of your work or the notebook by the route the organiser sets, before the next class.
 

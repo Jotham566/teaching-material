@@ -8,6 +8,7 @@ Every word in the course, with the session where it first appears. This list is 
 | actual and predicted | Rows show what really happened; columns show what the model said. | The real result against the guess. | ML17 |
 | AI use log | A record of any assistance, advice taken or rejected, and tests run. | A signed note of who helped. | ML21 |
 | argument | The actual value you give the function when you use it. | What you write in the blank. | ML06 |
+| artificial intelligence | Machines doing tasks we would call intelligent, such as recognising a face or answering a question. | A phone that opens when it recognises your face. | ML01 |
 | assert | Stops with an error if a statement is false. | A friend checking that an answer is right. | ML06 |
 | audience | The people listening and what they already know. | The parents in the room. | ML23 |
 | axis label | Words that name what an axis measures, with its unit. | The heading on a column in a register. | ML11 |
@@ -33,6 +34,7 @@ Every word in the course, with the session where it first appears. This list is 
 | convert | Change a value from one type to another, such as text to a number. | Changing shillings into dollars before adding. | ML03 |
 | CSV file | A plain text file where each line is a row and commas split the columns. | A register copied as text. | ML07 |
 | data dictionary | A list of each column with its meaning and unit. | The key at the bottom of a map. | ML12 |
+| data science | Getting a trustworthy answer out of data: finding it, cleaning it, questioning it and showing it. | A detective checking every clue before naming a suspect. | ML01 |
 | DataFrame | The pandas name for a table inside Python. | A spreadsheet that lives in the notebook. | ML07 |
 | decision tree | A chain of yes or no questions about the features that ends in a category. | A flow chart that sorts the flowers. | ML16 |
 | demonstration | Showing your own work running or explaining its steps. | Showing the dish you cooked. | ML23 |
@@ -47,7 +49,6 @@ Every word in the course, with the session where it first appears. This list is 
 | fair comparison | Same rows, same measure, same split for every model. | Every runner on the same track. | ML21 |
 | feature | An input known before you predict. | The clues in a puzzle. | ML13 |
 | feedback | A strength and a next step from the instructor. | A coach's tip after training. | ML24 |
-| file | A named container for your work on the laptop. | A paper file in a folder. | ML01 |
 | filter | Keep only the rows where a comparison is True. | Picking out the sales of 5 units or more. | ML08 |
 | finding | A claim a chart supports, with a number. | Book earns the most money: UGX 297000. | ML11 |
 | fit | Let the computer find the best slope and intercept from examples. | Practising until the throws land close. | ML14 |
@@ -81,6 +82,7 @@ Every word in the course, with the session where it first appears. This list is 
 | list | Several values kept in order inside square brackets. | A queue of customers. | ML05 |
 | live change | One small edit to your own code, made while people watch. | Adjusting a recipe while friends look on. | ML24 |
 | loop | A for statement that repeats indented lines for every item. | Giving each pupil in a row a book. | ML05 |
+| machine learning | A computer working out a rule from examples, instead of a person writing the rule. | Learning a recipe by tasting many dishes. | ML01 |
 | majority baseline | A model that always names the most common category. | Always answering the most popular option. | ML16 |
 | mean | The total shared out equally: add the values and divide by how many. | Sharing a bag of mandazi equally. | ML09 |
 | mean absolute error | The average size of the misses, in the target's own unit. | The average distance of your darts from the bullseye. | ML15 |
@@ -91,15 +93,13 @@ Every word in the course, with the session where it first appears. This list is 
 | notebook | A page made of text cells that explain and code cells that run. | An exercise book where the answers can run themselves. | ML01 |
 | operator | A symbol that tells Python which calculation to do. | The plus and minus keys on a calculator. | ML03 |
 | outlier | A value far from the rest. | One huge order in a week of small sales. | ML09 |
-| output | What Python shows under a cell after it runs. | The answer a calculator shows after you press equals. | ML01 |
 | overfitting | Learning the quirks of the training examples so well that new examples are predicted worse. | Learning one route by heart and getting lost on a new road. | ML17 |
 | parameter | The name inside the function for the value it receives. | The blank on a form. | ML06 |
 | parentheses | Brackets that make Python calculate the inside first. | Doing the part in brackets first in maths. | ML03 |
 | peeking | Looking at the held-back set while you choose settings, which spoils it. | Reading the last page of a mystery first. | ML17 |
 | percentile | The value below which a given share of the data falls. | The mark that 75 out of 100 pupils did not beat. | ML09 |
 | predict | Use the fitted line on a new input. | Reading the answer off the line. | ML14 |
-| prediction | A number or label a computer guesses for something it has not seen yet. | A fundi estimating a job before measuring it. | ML01 |
-| print | A ready-made instruction that shows a value on the screen. | Reading a number out loud. | ML01 |
+| prediction | A number or label guessed for something not yet seen. | A fundi estimating a job before measuring it. | ML01 |
 | project folder | The folder of your own project files, your build log and your feedback. | Your best work in one box. | ML24 |
 | project plan | A short page that fixes the question, data, target, inputs, baseline, held-back set and limits before any building. | A drawing of the house before laying bricks. | ML19 |
 | proportion | A part divided by the whole; times 100 it becomes a percentage. | 12 pupils out of 20 passed. | ML09 |
@@ -129,10 +129,10 @@ Every word in the course, with the session where it first appears. This list is 
 | three-way split | Training, validation and held-back parts. | Practise, rehearse, then perform. | ML20 |
 | title | One line saying what the chart shows. | The heading of a notice. | ML11 |
 | to_csv | Saves a table into a CSV file. | Copying the register to a new page. | ML10 |
-| traceback | The list of lines Python followed before the error. | A trail of footprints that ends at the problem. | ML03 |
 | train and test split | Divide the rows into homes to learn from and homes to try the model on. | One pile to practise on and one pile kept for trying it out. | ML15 |
 | training data | The examples the model learns from. | The worked examples in a recipe book. | ML13 |
 | training only | Fit anything only on the training part. | Practising only with your own pile of examples. | ML20 |
+| try and except | try runs some lines; if they raise an error, the except lines run instead of the program stopping. | Trying the front door, and using the back door when it is locked. | ML03 |
 | type | The kind of value: integer, float, string or Boolean (True or False). | Knowing whether a box holds pens or juice. | ML02 |
 | validation error | The average miss on validation rows. | The score from a trial run. | ML21 |
 | validation records | Held-out rows used to choose between models. | A trial run used to decide which plan to follow. | ML17 |

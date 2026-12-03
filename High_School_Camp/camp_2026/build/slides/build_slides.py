@@ -158,7 +158,9 @@ def plan_label(label):
 
 def fig_plan(ident, parts, w=11.9, h=4.55):
     """The session as rows: start time, a bar as long as the minutes, and the full name of the part."""
-    path = AUTO / f'plan2_{ident}_{w:.2f}x{h:.2f}.png'
+    import hashlib
+    key = hashlib.md5(repr(parts).encode()).hexdigest()[:8]
+    path = AUTO / f'plan2_{ident}_{key}_{w:.2f}x{h:.2f}.png'
     if path.exists():
         return path
     s = figkit.Scene(w, h)

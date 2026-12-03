@@ -15,13 +15,13 @@ Practice between classes: Change two quantities in the arithmetic example, predi
 
 Lab: ML03 then F01, Numbers, names and predicting Python output.
 
-### ML01. Your first instruction and your first prediction
+### ML01. Welcome: AI, machine learning and where you start
 
-By the end: you can run, save and reopen a notebook, and you can say what a prediction is using the rent example.
+By the end: you can say what artificial intelligence, machine learning and data science each mean, tell a rule a person writes from a rule a computer learns from examples, predict a rent on paper, and run a notebook cell. Your starting check tells the instructor where you begin.
 
-Exercise and build log entry: In a new code cell print your nickname and the result of 7 + 4. In another cell estimate the rent for 80 square metres. Save as ML01.ipynb, close it and reopen it. On your progress map, write one topic you love, such as football, music or farming. It will grow into your project. With the instructor, read AI_USE_POLICY.md: in weeks 1 to 6 all core work is your own, with no AI-generated solutions.
+Exercise and build log entry: In a new code cell print your nickname and the result of 7 + 4. In another cell estimate the rent for 80 square metres, and write your paper guess beside it in a text cell. In a third cell, a text cell, write one sentence each on artificial intelligence, machine learning and data science in your own words. Save as ML01.ipynb, close it and reopen it. On your progress map, write one topic you love, such as football, music or farming. It will grow into your project. With the instructor, read AI_USE_POLICY.md: in weeks 1 to 6 all core work is your own, with no AI-generated solutions.
 
-Online version: 90 minutes live (5 minutes welcome, camera and sound check, and a notebook that opens, 35 minutes Block A (Run your first instruction), 5 minutes break away from the screen, 35 minutes Block B (Run a ready-made prediction), 10 minutes close). After class, about an hour: the Modify steps and the Make task above, sent by the route the organiser sets.
+Online version: 90 minutes live (5 minutes welcome, camera and sound check, and a notebook that opens, 35 minutes Block A (Writing a rule or learning one from examples), 5 minutes break away from the screen, 35 minutes Block B (Your first notebook and a ready-made prediction), 10 minutes close). After class, about an hour: the Modify steps and the Make task above, sent by the route the organiser sets.
 
 ### ML02. Values, names and types
 
@@ -31,11 +31,11 @@ Exercise and build log entry: A tuck shop sells exercise books. Store the item "
 
 Online version: 90 minutes live (5 minutes recall, 35 minutes Block A (Four kinds of value), 5 minutes break away from the screen, 35 minutes Block B (A name keeps its value until you change it), 10 minutes close). After class, about an hour: the Modify steps and the Make task above, sent by the route the organiser sets.
 
-### ML03. Arithmetic, converting text and reading errors
+### ML03. Arithmetic, converting text and handling errors
 
-By the end: you can calculate with Python's arithmetic operators, convert between text and numbers, round a result, and find the line an error points to.
+By the end: you can calculate with Python's arithmetic operators, convert between text and numbers, round a result, find the line an error points to, and use try and except so one bad value does not stop your program.
 
-Exercise and build log entry: A learner has UGX 25000. An exercise book costs UGX 3500, and the price arrives as the text "3500". Convert it with int, then work out how many books she can buy with // and her change with %. Print one sentence with an f-string, such as 7 books and 500 shillings change. Predict both numbers before you run. Then explain why nobody can divide by zero.
+Exercise and build log entry: A learner has UGX 25000. An exercise book costs UGX 3500, and the price arrives as the text "3500". Convert it with int, then work out how many books she can buy with // and her change with %. Print one sentence with an f-string, such as 7 books and 500 shillings change. Predict both numbers before you run. Then explain why nobody can divide by zero. Last, a second price arrives as the text "abc". Use try and except so that converting it prints Not a price instead of stopping the cell.
 
 Online version: 90 minutes live (5 minutes recall, 35 minutes Block A (The arithmetic operators), 5 minutes break away from the screen, 35 minutes Block B (Text becomes a number, and a number becomes text), 10 minutes close). After class, about an hour: the Modify steps and the Make task above, sent by the route the organiser sets.
 

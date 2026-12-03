@@ -7,19 +7,19 @@ Eight weeks, three core sessions a week, 24 core sessions, each proposed at thre
 
 Product of the week: A first prediction run, a small calculation notebook and F01.
 
-### Session 1. Your first instruction and your first prediction
+### Session 1. Welcome: AI, machine learning and where you start
 
 Question: Can a computer guess a rent after seeing 120 homes?
 
-Where this is used: Property apps and agents guess a fair rent from the size and area of a home. A model does the same after studying homes that were already rented, and today you build the smallest version. What rent would you guess for a home you know?
+Where this is used: Phones recognise your face, music apps suggest the next song and property agents guess a fair rent, and each of these learned from examples. Today you map the field, show where you are starting and make your first prediction. Which AI have you already used this week?
 
-By the end: you can run, save and reopen a notebook, and you can say what a prediction is using the rent example.
+By the end: you can say what artificial intelligence, machine learning and data science each mean, tell a rule a person writes from a rule a computer learns from examples, predict a rent on paper, and run a notebook cell. Your starting check tells the instructor where you begin.
 
 New library: pandas, sklearn.
 
-Words: file, notebook, code cell, output, print, prediction.
+Words: artificial intelligence, machine learning, data science, notebook, code cell, prediction.
 
-Saved in your build log: ML01.ipynb with a nickname, 11, and a rent estimate for 80 square metres, reopened and saved.
+Saved in your build log: ML01.ipynb with a nickname, 11, a rent estimate for 80 square metres beside a paper guess, and three own-words definitions, reopened and saved. The starting check sheet is handed in.
 
 ### Session 2. Values, names and types
 
@@ -33,17 +33,17 @@ Words: value, integer, float, string, variable, type.
 
 Saved in your build log: ML02.ipynb with the totals 6000 and 9000, the four types, two f-string sentences, and a sentence explaining the quotation marks.
 
-### Session 3. Arithmetic, converting text and reading errors
+### Session 3. Arithmetic, converting text and handling errors
 
 Question: How do I turn the text of a price into a number I can calculate with?
 
-Where this is used: Anything you type into a form arrives as text. The app has to turn it into a number before it can add, compare or charge. Where in the apps you use does text quietly become a number?
+Where this is used: Anything you type into a form arrives as text. The app has to turn it into a number before it can add, compare or charge, and it must not crash when someone types a letter. What should an app do when you type a letter where a price should go?
 
-By the end: you can calculate with Python's arithmetic operators, convert between text and numbers, round a result, and find the line an error points to.
+By the end: you can calculate with Python's arithmetic operators, convert between text and numbers, round a result, find the line an error points to, and use try and except so one bad value does not stop your program.
 
-Words: operator, parentheses, comment, convert, error message, traceback.
+Words: operator, parentheses, comment, convert, error message, try and except.
 
-Saved in your build log: ML03.ipynb with both predictions written first, 7 books and 500 shillings change, and a sentence on division by zero.
+Saved in your build log: ML03.ipynb with both predictions written first, 7 books and 500 shillings change, a sentence on division by zero, and a try and except that prints Not a price.
 
 Then lab F01, Numbers, names and predicting Python output.
 

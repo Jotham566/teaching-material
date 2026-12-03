@@ -8,7 +8,7 @@ Start list, one row per error card. Students add the errors they meet.
 | ModuleNotFoundError: No module named 'sklearn' | This laptop is not using the prepared camp environment. | Tell the instructor. Do not install anything yourself. | ML01 |
 | NameError: name 'price' is not defined | Python has not run a line that creates that name in this session. | Run the cell that creates the name first, and check the spelling and capital letters. | ML02 |
 | TypeError: can't multiply sequence by non-int of type 'str' | You tried to multiply two pieces of text. | Remove the quotation marks around the number. | ML02 |
-| ValueError: could not convert string to float | The text has letters, a comma or a currency symbol inside it. | Remove everything except digits and one decimal point. | ML03 |
+| ValueError: could not convert string to float | The text has letters, a comma or a currency symbol inside it. | Remove everything except digits and one decimal point, or catch the error with try and except ValueError. | ML03 |
 | ZeroDivisionError: division by zero | The calculation divides by zero. | Check the number you divide by; it must not be 0. | ML03 |
 | IndentationError: expected an indented block | The line after if, elif or else does not start with spaces. | Add four spaces at the start of each line inside the block. | ML04 |
 | SyntaxError: invalid syntax | A colon is missing at the end of an if, elif or else line. | Put a colon at the end of the line. | ML04 |

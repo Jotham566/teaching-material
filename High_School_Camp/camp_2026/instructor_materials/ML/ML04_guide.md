@@ -8,7 +8,7 @@ Private. Keep this file out of the student folder.
 
 **Where this is used.** Apps decide with rules such as: if the balance is too low, refuse the payment. Botanists also tell flowers apart by measuring petals, and today you write a three-line rule that does it. Can your rule beat a guess?
 
-Prerequisite: ML03 Arithmetic, converting text and reading errors.
+Prerequisite: ML03 Arithmetic, converting text and handling errors.
 
 ## The 180 minutes
 

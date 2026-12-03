@@ -10,41 +10,57 @@ FLOWER_LADDER = {'conds': [['petal_length < 2.5', 'guess = "setosa"'], ['petal_l
 # ------------------------------------------------------------------ session 1
 CONCEPTS[1] = {
     'question': {'fig': 'ml_r3_pipeline', 'alt': 'Homes we know, a line learned from them, and a guess for a new home',
-                 'say': 'Here is the whole camp in one picture. On the left are one hundred and twenty homes. For each one we know the floor area and the rent. '
+                 'say': 'Welcome to the camp. Here is the whole programme in one picture. On the left are one hundred and twenty homes. For each one we know the floor area and the rent. '
                         'In the middle the computer draws a line through those dots. On the right a new home appears, fifty square metres, and we ask the line to guess its rent. '
-                        'That guess is a prediction. By the end of today you will have run it yourself, in your own notebook. You do not need to understand it yet. Session thirteen opens it up.'},
-    'word_icons': {'file': 'folder', 'notebook': 'notebook', 'code cell': ('c_icon_cell',), 'output': ('c_icon_output',), 'print': ('c_icon_run',), 'prediction': ('ml_icon', {'kind': 'line'})},
+                        'That guess is a prediction. Today you make one on paper first, then you run the computer version in your own notebook. Session thirteen opens it up.'},
+    'word_icons': {'artificial intelligence': 'gear', 'machine learning': ('ml_icon', {'kind': 'line'}), 'data science': 'magnifier', 'notebook': 'notebook', 'code cell': ('c_icon_cell',), 'prediction': 'home'},
     'slides': [
-        {'at': 0, 'kind': 'concept', 'title': 'A notebook has text cells, code cells and output', 'fig': 'c_notebook_anatomy',
+        {'at': 0, 'kind': 'concept', 'title': 'Where are you starting?', 'fig': 'c_starting_scale',
+         'points': ['Fill in the starting check on paper.', 'Rate each topic from 0 to 3.', 'Write not sure when you do not know.'],
+         'say': 'Before we learn anything, I want to know where each of you is starting. Some of you have written code before, and some of you have never opened a notebook. Both are fine. '
+                'The starting check has three parts: a little about you, a rating from zero to three on each topic, and ten short questions. There are no marks, and nobody else sees your sheet.\n\n'
+                'Take fifteen minutes. If you do not know an answer, write not sure. That tells me more than a guess. I use your sheets to pair you up and to plan the next sessions.'},
+        {'at': 0, 'kind': 'concept', 'title': 'Artificial intelligence, machine learning and data science', 'fig': 'c_field_map',
+         'points': ['Artificial intelligence is the goal.', 'Machine learning is the main way to reach it.', 'Data science gets trustworthy answers from data.'],
+         'say': 'People use these three words as if they meant the same thing. They do not. Artificial intelligence is the big box: machines doing tasks we would call intelligent, such as recognising a face or answering a question. '
+                'Inside it is machine learning, where the computer works out a rule from examples. Inside that is deep learning, which uses very large networks and powers chat assistants.\n\n'
+                'Data science is the dashed box. It overlaps machine learning, and it is the craft of getting a trustworthy answer out of data: finding it, cleaning it, questioning it and showing it. '
+                'Which box does a chat assistant sit in? Which box does a shop owner checking last week\'s sales sit in?'},
+        {'at': 0, 'kind': 'concept', 'title': 'Write the rule, or let the computer learn it', 'fig': 'c_rule_vs_learn',
+         'points': ['Ordinary programs follow a rule a person wrote.', 'Machine learning finds the rule in examples.', 'A person still decides whether to trust it.'],
+         'say': 'There are two ways to make a computer decide. On the left, a person works out the rule and writes it down. The computer applies it to a new home and gives a rent. '
+                'On the right, nobody knows the rule. We have examples, homes with their rents, and the computer works out a rule from them. That is machine learning.\n\n'
+                'Writing the rule is better when the rule is known and simple. Learning it is better when the pattern is hidden in many examples. Either way, a person checks the result.'},
+        {'at': 0, 'kind': 'concept', 'title': 'Predict home 13 on paper', 'fig': 'c_twelve_homes',
+         'points': ['Find the homes closest in size.', 'Use their rents to guess.', 'Write one sentence saying which rows helped.'],
+         'say': 'Here are twelve homes with their floor areas and rents. Home thirteen has fifty square metres, and nobody has told us its rent. Put the laptops aside. On paper, write your guess for home thirteen, and one sentence on which rows helped you.\n\n'
+                'Look for the homes closest in size. Homes one and twelve have forty nine and fifty two square metres. What does that tell you? '
+                'You have just done what a machine learning model does: you found a pattern in examples and used it on a case you had not seen.'},
+        {'at': 1, 'kind': 'concept', 'title': 'A notebook has text cells, code cells and output', 'fig': 'c_notebook_anatomy',
          'points': ['Text cells hold words for people.', 'Code cells hold instructions for Python.', 'Shift and Enter runs the cell you clicked.'],
-         'say': 'Everything we do this term happens in a notebook. It is a page made of boxes called cells. '
+         'say': 'Now the computer. Everything we do in this camp happens in a notebook. It is a page made of boxes called cells. '
                 'A text cell holds words, like a title or a note to yourself. A code cell holds instructions for Python. Click a code cell, press Shift and Enter together, and the answer appears underneath it.\n\n'
                 'Which part of this page can Python read, and which part is only for you?'},
-        {'at': 0, 'kind': 'concept', 'title': 'The notebook needs its data file in the same folder', 'fig': ('c_folder_files', {'files': [['ML01.ipynb', 'notebook'], ['synthetic_homes.csv', 'table']]}),
+        {'at': 1, 'kind': 'concept', 'title': 'The notebook needs its data file in the same folder', 'fig': ('c_folder_files', {'files': [['ML01.ipynb', 'notebook'], ['synthetic_homes.csv', 'table']]}),
          'points': ['A file is saved work with a name.', 'A folder keeps files together.', 'Keep the notebook and the homes data in one folder.'],
          'say': 'Before we run anything, find your camp folder. Inside it you should see this notebook and a file called synthetic_homes.csv. A file is saved work with a name, and a folder is where files are kept together. '
                 'Python looks for data files in the same folder as the notebook, so keep them side by side.\n\n'
                 'Open your folder now and check that both files are there. Put your hand up if one is missing.'},
-        {'at': 0, 'kind': 'concept', 'title': 'print shows whatever sits inside its brackets', 'fig': 'ml_r3_print',
+        {'at': 1, 'kind': 'concept', 'title': 'print shows whatever sits inside its brackets', 'fig': 'ml_r3_print',
          'points': ['Words go between quotation marks.', 'A sum with no quotation marks is worked out.', 'The result appears under the cell.'],
          'say': 'The first instruction you will use is print. It shows something on the screen. Whatever you want shown goes inside the brackets. '
                 'Words need quotation marks around them, so Hello, data comes out exactly as written. Three plus two has no quotation marks, so Python does the sum and shows five.\n\n'
-                'Write down what you expect under each cell before you press Shift and Enter. A guess that turns out wrong is useful, because it shows you what to look at.'},
-        {'at': 1, 'kind': 'concept', 'title': 'A prediction is a guess about a home we have not seen', 'fig': 'c_prediction_guess',
-         'points': ['We know the rent of these homes.', 'The new home has an area but no rent yet.', 'The computer looks for a pattern to guess it.'],
-         'say': 'A prediction is an informed guess about something that has not happened or has not been measured. On the left we have homes whose rents we know. '
-                'On the right is a new home of fifty square metres, and nobody has told us its rent. The computer studies the homes it knows, looks for a pattern between area and rent, and uses that pattern to guess.\n\n'
-                'Before we run the model, write your own guess for the rent of a fifty square metre home. We will compare it with the computer.'},
+                'Write down what you expect under each line before you press Shift and Enter. A guess that turns out wrong is useful, because it shows you what to look at.'},
         {'at': 1, 'kind': 'concept', 'title': 'The computer draws a line through 120 homes', 'fig': 'c_scatter_line',
          'points': ['Each grey dot is one home.', 'The red line is the pattern the computer found.', 'The gold dot is its guess for 50 square metres.'],
-         'say': 'Each grey dot is one home, placed by its area across the bottom and its rent up the side. Larger homes cost more, so the dots climb. The computer draws one straight line that runs as close as it can to all the dots.\n\n'
+         'say': 'You used twelve homes. The computer uses all one hundred and twenty. Each grey dot is one home, placed by its area across the bottom and its rent up the side. Larger homes cost more, so the dots climb. The computer draws one straight line that runs as close as it can to all the dots.\n\n'
                 'To guess for a new home, we go up from fifty square metres until we hit the line, then across to the rent axis. That gold dot is the prediction: about three hundred and nine thousand shillings a month. '
-                'These homes are invented, so the number tells us nothing about real rents.'},
+                'How close was your paper guess? These homes are invented, so the number tells us nothing about real rents.'},
         {'at': 2, 'kind': 'wide', 'title': 'Six lines of code do five jobs', 'fig': 'c_model_code_map',
          'points': ['You do not need to understand every word yet.'],
-         'say': 'Here is the code you just ran, with the jobs of each line marked on the left. The first two lines fetch the tools we need. The third line reads the homes file. '
+         'say': 'Here are the six model lines you just ran, with the jobs of each line marked on the left. The first two lines fetch the tools we need. The third line reads the homes file. '
                 'The fourth line is where the learning happens: the computer fits a line to the homes. The fifth line asks that line for a guess at fifty square metres. The last line shows the answer.\n\n'
-                'In session thirteen we take this apart one job at a time. For now, notice that five jobs fit in six lines.'},
+                'In session thirteen we take this apart one job at a time. Sessions two to six teach the Python that makes it readable.'},
     ],
 }
 
@@ -98,7 +114,7 @@ CONCEPTS[3] = {
     'question': {'fig': ('c_text_to_number', {'text': '12.5', 'mult': 4}), 'alt': 'The text 12.5 is converted with float and multiplied by four to give 50.0',
                  'say': 'Data often arrives as text. A price might be stored as the characters one, two, a point and five, with quotation marks around them. Python cannot multiply text. '
                         'The picture shows the fix: convert the text into a number first, then calculate with it. Today you learn that conversion, the arithmetic symbols, and how to read the error message when something goes wrong.'},
-    'word_icons': {'operator': 'calculator', 'parentheses': ('ml_r3_wicon', {'kind': 'parens'}), 'comment': ('ml_r3_wicon', {'kind': 'comment'}), 'convert': ('ml_r3_wicon', {'kind': 'convert'}), 'error message': ('ml_r3_wicon', {'kind': 'error'}), 'traceback': ('ml_r3_wicon', {'kind': 'trace'})},
+    'word_icons': {'operator': 'calculator', 'parentheses': ('ml_r3_wicon', {'kind': 'parens'}), 'comment': ('ml_r3_wicon', {'kind': 'comment'}), 'convert': ('ml_r3_wicon', {'kind': 'convert'}), 'error message': ('ml_r3_wicon', {'kind': 'error'}), 'try and except': ('ml_r3_wicon', {'kind': 'trace'})},
     'slides': [
         {'at': 0, 'kind': 'concept', 'title': 'Four symbols do the arithmetic', 'fig': 'c_operators',
          'points': ['Plus adds and minus subtracts.', 'The star multiplies.', 'The slash divides.'],
@@ -120,11 +136,16 @@ CONCEPTS[3] = {
         {'at': 1, 'kind': 'concept', 'title': 'int, float and str convert between text and numbers', 'fig': ('ml_r3_trace', {'code': ['qty = int("4")', 'price = float("12.5")', 'total = price * qty', 'text = str(total)'], 'names': ['qty', 'price', 'text']}),
          'points': ['int and float turn text into numbers.', 'str turns a number back into text.', 'round keeps the decimal places you ask for.'],
          'say': 'Each conversion has its own name. int turns the text four into the whole number four. float turns the text twelve point five into a decimal number. Now Python can multiply them and get fifty.\n\n'
-                'Going the other way, str turns the number back into text, so plus can join it onto the word Total. Without str, plus would stop with a TypeError, because it cannot join text and a number. Last, round keeps two decimal places of ten divided by three. Where else would rounding help?'},
+                'Going the other way, str turns the number back into text, so plus can join it onto the word Total. Without str, plus would stop with a TypeError, because it cannot join text and a number. Then round keeps two decimal places of ten divided by three. Where else would rounding help?'},
         {'at': 1, 'kind': 'concept', 'title': 'A NameError means Python has never met that name', 'fig': ('ml_r3_error', {'error': 'NameError', 'message': "name 'price' is not defined", 'code': 'print(price)', 'hint': 'the name was never created in this session'}),
          'points': ['Read the last line first.', 'The line number says where to look.', 'Run the cell that creates the name, or fix its spelling.'],
          'say': 'An error message looks long, but only two parts matter. At the bottom is the name of the error and a few words about what went wrong. Above it is the line number where Python gave up.\n\n'
                 'Here the bottom line says that price is not defined. Python has never been told what price means. What are the two quick things to check?'},
+        {'at': 1, 'kind': 'concept', 'title': 'try and except deal with a bad value', 'fig': 'c_try_except',
+         'points': ['Python runs the lines under try.', 'A ValueError jumps to the except lines.', 'The cell carries on instead of stopping.'],
+         'say': 'Real data has bad values: a comma in a price, a letter where a number should be. float of twelve comma five raises a ValueError, and on its own that error would stop the whole cell.\n\n'
+                'try and except give Python a backup plan. Python runs the lines under try. If one of them raises the error named after except, Python jumps to the except lines, here storing None and printing a message, and then carries on. '
+                'If nothing goes wrong, the except lines are skipped. What message would you print for a price that cannot be read?'},
         {'at': 2, 'kind': 'concept', 'title': 'Nothing can be shared among zero people', 'fig': 'c_divide_by_zero',
          'points': ['Ten coins among five people gives two each.', 'Ten coins among nobody has no answer.', 'Python stops with a ZeroDivisionError.'],
          'say': 'This is the picture behind one of the practice questions. Share ten coins among five people and everybody gets two. Share ten coins among nobody and the question stops making sense. There is no person to hand a coin to.\n\n'
@@ -249,23 +270,24 @@ CONCEPTS[6] = {
 }
 
 # ------------------------------------------------------------------ foundation labs
-F01_CODE = ['money = "4500"', 'price = 1000', 'cash = int(money)', 'pens = cash // price', 'change = cash % price', 'print(type(money), type(cash))', 'print(pens, change)',
+F01_CODE = ['money = " 4,500 "', 'clean = money.strip().replace(",", "")', 'print(clean, "PEN".lower())', 'price = 1000', 'cash = int(clean)', 'pens = cash // price', 'change = cash % price', 'print(type(money), type(cash))', 'print(pens, change)',
             'print(f"{pens} pens and {change} shillings change")', 'price = 1500', 'print(pens)', 'pens = cash // price', 'print(pens, cash / price)']
 
 CONCEPTS['F01'] = {
     'question': {'fig': ('ml_r3_predict_paper', {'code': F01_CODE}), 'alt': 'Code on the left and a paper for predicted output on the right',
                  'say': 'In this lab you work like a computer. On the left is a short program. On the right is a sheet of paper with numbered lines, one for each thing the program will print. '
                         'Your job is to fill in the paper before you run anything. The numbers on the paper mark one line for each thing the program prints. Then run the code and check your paper. A wrong guess is the best kind of lesson.'},
-    'word_icons': {'remainder': 'calculator', 'name': 'tag', 'top to bottom': ('ml_r3_wicon', {'kind': 'topdown'}), 'update': ('ml_r3_wicon', {'kind': 'update'}), 'string': ('c_icon_quotes',), 'prediction on paper': 'notebook'},
+    'word_icons': {'remainder': 'calculator', 'name': 'tag', 'top to bottom': ('ml_r3_wicon', {'kind': 'topdown'}), 'update': ('ml_r3_wicon', {'kind': 'update'}), 'method': ('c_icon_quotes',), 'prediction on paper': 'notebook'},
     'slides': [
         {'at': 0, 'kind': 'concept', 'title': 'UGX 4,500 buys 4 pens with UGX 500 left over', 'fig': ('ml_r3_trace', {'code': ['cash = 4500', 'price = 1000', 'pens = cash // price', 'change = cash % price'], 'names': ['pens', 'change']}),
          'points': ['// counts the whole pens: 4.', '% gives the remainder: 500.', 'Check Python against paper.'],
          'say': 'Start on paper, before any code. Pens cost one thousand shillings each and you have four thousand five hundred. You can buy four pens, and five hundred shillings is left over.\n\n'
                 'Python has a symbol for each part. Two slashes count the whole pens, and the percent sign gives the remainder. If the paper answer and the Python answer ever disagree, one of them has a mistake, and finding it is the point of the lab.'},
-        {'at': 0, 'kind': 'concept', 'title': 'The quoted 4500 is text until int converts it', 'fig': ('c_text_vs_number', {'number': 4500}),
-         'points': ['money = "4500" is a string.', 'int(money) makes the whole number 4500.', 'type shows which one you have.'],
-         'say': 'The program starts with four thousand five hundred in quotation marks. It looks like money, but it is a string, four characters. Python cannot divide it.\n\n'
-                'int turns the text into the whole number four thousand five hundred, and stores it as cash. The first printed line shows both types side by side. Write both on your paper before you run.'},
+        {'at': 0, 'kind': 'concept', 'title': 'strip and replace clean the text before int converts it', 'fig': ('ml_r3_trace', {'code': ['money = " 4,500 "', 'clean = money.strip()', 'clean = clean.replace(",", "")', 'cash = int(clean)'], 'names': ['clean', 'cash']}),
+         'points': ['strip() removes spaces at both ends.', 'replace(",", "") removes every comma.', 'int then turns the clean text into 4500.'],
+         'say': 'The money arrives from a form as text, with a space at each end and a comma in the middle. int cannot read that, so we clean it first. strip removes the spaces at both ends. replace swaps every comma for nothing. '
+                'These are methods: actions a string carries out, written after a dot.\n\n'
+                'Each method gives back a new string, so money itself never changes. Only the clean copy goes into int, and cash becomes the whole number four thousand five hundred. lower, used on the third line of the lab code, makes every letter small. Where have you seen numbers typed with commas?'},
         {'at': 1, 'kind': 'concept', 'title': 'Python runs lines from the top; pens waits to be recalculated', 'fig': ('ml_r3_trace', {'code': ['cash = 4500', 'price = 1000', 'pens = cash // price', 'print(pens)', 'price = 1500', 'print(pens)', 'pens = cash // price', 'print(pens)'], 'names': ['cash', 'price', 'pens']}),
          'points': ['Gold marks the value that changed on each line.', 'pens stays 4 after price becomes 1500.', 'pens changes only when its own line runs again.'],
          'say': 'Here is every line running in order. Gold marks the value that changed. Print shows a value on the screen without changing anything.\n\n'

@@ -1326,3 +1326,92 @@ def c_icon_key(w, h):
     s.line(1.0, h / 2, 1.0, h / 2 - 0.2, color=INK, lw=3.4)
     s.line(0.85, h / 2, 0.85, h / 2 - 0.15, color=INK, lw=3.4)
     return s
+
+
+# ------------------------------------------------------------------ ML01 welcome: the field, two ways to decide, twelve homes
+@fig('c_field_map')
+def c_field_map(w, h):
+    s = Scene(w, h)
+    aw = w * 0.64
+    s.box(0.15, 0.15, aw, h - 0.3, '', fill=PALE, edge=INK, lw=2.2, r=0.18)
+    s.text(0.15 + aw / 2, h - 0.5, 'artificial intelligence', size=21, weight='bold')
+    s.text(0.15 + aw / 2, h - 0.85, 'machines doing tasks we call intelligent', size=15, color=BODY)
+    mx, my, mw, mh = 0.45, 0.4, aw - 0.6, h - 1.55
+    s.box(mx, my, mw, mh, '', fill=GOLD, edge=INK, lw=2.0, r=0.15)
+    s.text(mx + mw / 2, my + mh - 0.35, 'machine learning', size=20, weight='bold')
+    s.text(mx + mw / 2, my + mh - 0.7, 'a rule learned from examples', size=15, color=INK)
+    dw, dh = mw * 0.6, mh * 0.4
+    s.box(mx + 0.3, my + 0.25, dw, dh, '', fill=PAPER, edge=INK, lw=1.8, r=0.12)
+    s.text(mx + 0.3 + dw / 2, my + 0.25 + dh * 0.64, 'deep learning', size=17, weight='bold')
+    s.text(mx + 0.3 + dw / 2, my + 0.25 + dh * 0.3, 'large neural networks', size=14, color=BODY)
+    sx = 0.15 + aw - 1.25
+    s.box(sx, 0.7, w - 0.12 - sx, h - 2.75, '', fill='none', edge=RED, lw=2.6, r=0.15, dash=True, z=5)
+    tx = (0.15 + aw + w - 0.12) / 2
+    s.text(tx, h / 2 - 0.05, 'data\nscience', size=20, weight='bold', color=RED)
+    s.text(tx, h / 2 - 0.95, 'trustworthy\nanswers\nfrom data', size=14, color=BODY)
+    return s
+
+
+@fig('c_rule_vs_learn')
+def c_rule_vs_learn(w, h):
+    s = Scene(w, h)
+    cw = (w - 0.5) / 2
+    for i, (head, a, b, out, who) in enumerate([
+            ('You write the rule', 'the rule', 'a new home', 'a rent', 'a person thinks'),
+            ('The computer learns it', 'examples', 'their rents', 'a rule', 'machine learning')]):
+        x = 0.15 + i * (cw + 0.2)
+        s.text(x + cw / 2, h - 0.35, head, size=20, weight='bold', color=RED if i else INK)
+        s.box(x + 0.2, h - 1.55, cw - 0.4, 0.75, a, size=18, fill=PAPER, lw=2)
+        s.box(x + 0.2, h - 2.6, cw - 0.4, 0.75, b, size=18, fill=PAPER, lw=2)
+        s.arrow(x + cw / 2, h - 2.7, x + cw / 2, h - 3.35, color=INK, lw=2.2, head=15)
+        s.box(x + 0.2, h - 4.15, cw - 0.4, 0.75, out, size=19, fill=GOLD if i else PALE, lw=2.2, weight='bold')
+        s.text(x + cw / 2, 0.3, who, size=15, color=MUTE)
+    s.line(w / 2, 0.2, w / 2, h - 0.15, color=HAIR, lw=1.4)
+    return s
+
+
+@fig('c_twelve_homes')
+def c_twelve_homes(w, h, area=50):
+    d = homes().head(12)
+    s = Scene(w, h)
+    rows = [['home', 'area_m2', 'rent_ugx']] + [[str(i), str(a), f'{r:,}'] for i, a, r in zip(d.home_id, d.area_m2, d.rent_ugx)]
+    rows.append(['13', str(area), '?'])
+    rh = (h - 0.3) / len(rows)
+    near = {i + 1 for i, a in enumerate(d.area_m2) if abs(a - area) <= 3}
+    s.table(0.25, h - 0.15, [1.0, 1.45, 1.75], rh, rows, size=15, mono_cols=(1, 2), hl_rows=sorted(near) + [len(rows) - 1])
+    x0 = 4.85
+    s.text(x0 + 1.2, h - 0.7, 'Predict home 13', size=20, weight='bold')
+    s.text(x0 + 1.2, h - 1.2, 'on paper, no computer', size=16, color=BODY)
+    draw_house(s, x0 + 1.2, h * 0.45, 1.3)
+    s.text(x0 + 1.2, h * 0.45 - 0.85, f'{area} m²', size=21, mono=True, weight='bold')
+    s.text(x0 + 1.2, 0.45, 'gold rows are the\nclosest in size', size=15, color=MUTE)
+    return s
+
+
+@fig('c_try_except')
+def c_try_except(w, h):
+    s = Scene(w, h)
+    lines = ['try:', '    bad = float("12,5")', 'except ValueError:', '    bad = None', '    print("Could not read 12,5")']
+    cw, ch = s.code(0.15, h - 0.25, lines, size=18, line_h=0.52, w=w * 0.66, pad=0.2)
+    top = h - 0.25 - 0.2
+    s.arrow(0.15 + cw + 0.15, top - 0.5 * 0.52 - 0.52, 0.15 + cw + 0.15, top - 2.5 * 0.52, color=RED, lw=2.4, head=16, rad=-0.6)
+    s.text(0.15 + cw + 0.45, top - 1.5 * 0.52, 'error:\njump here', size=16, weight='bold', color=RED, ha='left')
+    s.text(0.15, h - 0.25 - ch - 0.45, 'No error: Python skips the except lines.', size=17, ha='left')
+    s.text(0.15, h - 0.25 - ch - 0.9, 'A ValueError: the except lines run and the cell carries on.', size=17, ha='left', color=BODY)
+    return s
+
+
+@fig('c_starting_scale')
+def c_starting_scale(w, h):
+    s = Scene(w, h)
+    s.text(w / 2, h - 0.35, 'Rate yourself on each topic', size=20, weight='bold')
+    levels = [('0', 'never heard\nof it'), ('1', 'heard\nof it'), ('2', 'tried\nit'), ('3', 'can explain\nit to a friend')]
+    cw = (w - 0.4) / 4
+    for i, (n, lab) in enumerate(levels):
+        x = 0.2 + i * cw
+        s.box(x + 0.2, h - 1.75, cw - 0.4, 0.95, n, size=30, weight='bold', fill=GOLD if i == 3 else (PALE if i else PAPER), lw=2)
+        s.text(x + cw / 2, h - 2.35, lab, size=15, color=BODY, va='top')
+    s.line(0.4, h - 3.25, w - 0.4, h - 3.25, color=HAIR, lw=1.2)
+    s.text(w / 2, h - 3.7, 'Python  ·  data and charts  ·  machine learning  ·  AI tools', size=16)
+    s.text(w / 2, 0.4, 'There are no marks. An honest 0 helps more than a hopeful 3.', size=16, color=MUTE)
+    return s

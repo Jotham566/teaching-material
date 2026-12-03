@@ -36,9 +36,9 @@ HOOKS_DA = [
 ]
 
 HOOKS_ML = [
-    "Property apps and agents guess a fair rent from the size and area of a home. A model does the same after studying homes that were already rented, and today you build the smallest version. What rent would you guess for a home you know?",
+    "Phones recognise your face, music apps suggest the next song and property agents guess a fair rent, and each of these learned from examples. Today you map the field, show where you are starting and make your first prediction. Which AI have you already used this week?",
     "A mobile money app keeps the amount as a number and the phone number as text. Mixing them up would cause real mistakes. What would go wrong if an app added two phone numbers together?",
-    "Anything you type into a form arrives as text. The app has to turn it into a number before it can add, compare or charge. Where in the apps you use does text quietly become a number?",
+    "Anything you type into a form arrives as text. The app has to turn it into a number before it can add, compare or charge, and it must not crash when someone types a letter. What should an app do when you type a letter where a price should go?",
     "Apps decide with rules such as: if the balance is too low, refuse the payment. Botanists also tell flowers apart by measuring petals, and today you write a three-line rule that does it. Can your rule beat a guess?",
     "A football league table is a list of teams with points, and a program loops over it to add up every match. Your mobile money statement works the same way. What would you loop over in your favourite sport?",
     "A fee calculator is a function: write it once and use it for every payment. Software teams also write checks with known answers, so a mistake shows up before a customer finds it. What check would you write for a fee calculator?",

@@ -8,7 +8,7 @@ Private. Keep this file out of the student folder.
 
 **Where this is used.** A mobile money app keeps the amount as a number and the phone number as text. Mixing them up would cause real mistakes. What would go wrong if an app added two phone numbers together?
 
-Prerequisite: ML01 Your first instruction and your first prediction.
+Prerequisite: ML01 Welcome: AI, machine learning and where you start.
 
 ## The 180 minutes
 

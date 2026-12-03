@@ -22,6 +22,8 @@ for code in ['ML', 'DA']:
     (folder / 'HYBRID_DELIVERY.md').write_text(resolve((HANDBOOK / 'HYBRID_DELIVERY.md').read_text(), code), encoding='utf-8')
     for f in POLICY:
         shutil.copy2(HANDBOOK / f, folder / f)
+    if code == 'ML':
+        (folder / 'STARTING_CHECK.md').write_text(resolve((HANDBOOK / 'STARTING_CHECK.md').read_text(), code), encoding='utf-8')
     shutil.copy2(PROGRAMME / 'requirements-tested.txt', folder / 'requirements-tested.txt')
     shutil.copy2(PROGRAMME / 'preflight_stack.py', folder / 'preflight_stack.py')
     PACKS.mkdir(exist_ok=True)
@@ -48,6 +50,8 @@ for code in ['ML', 'DA']:
         if code == 'ML':
             assert all(f'ML/F{i:02}.ipynb' in names and f'ML/PDF/F{i:02}.pdf' in names for i in range(1, 5))
             assert 'ML/ML25_Extension.ipynb' in names
+            assert 'ML/PDF/STARTING_CHECK.pdf' in names
+            assert 'For the instructor' not in (folder / 'STARTING_CHECK.md').read_text(), 'instructor answers in the student starting check'
             assert 'ML/synthetic_fares.csv' in names and 'ML/synthetic_homes.csv' in names
         else:
             assert all(f'DA/{n}' in names for n in ['sunrise_sales.csv', 'sunrise_sales_raw.csv', 'sunrise_products.csv', 'sunrise_products_practice.csv', 'sunrise_branches.csv', 'sunrise_daily_summary.csv', 'camp_shop.csv'])

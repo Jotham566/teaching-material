@@ -500,7 +500,7 @@ def ml_r3_predict_paper(w, h, code=('units = 3', 'price = 1000', 'total = units 
         exec('\n'.join(code), {})
     n = len(buf.getvalue().strip().split('\n'))
     s = Scene(w, h)
-    cb = Code(s, 0.1, h - 0.15, list(code), size=16, lead=1.45)
+    cb = Code(s, 0.1, h - 0.15, list(code), size=16, lead=min(1.45, (h - 0.35) * 72 / (16 * len(code))))
     px0 = cb.x0 + cb.w + 0.4
     pw = w - px0 - 0.1
     s.box(px0, 0.35, pw, h - 0.65, '', fill=PAPER, lw=2.2, r=0.04)
